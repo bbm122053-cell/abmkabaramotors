@@ -274,7 +274,7 @@
 
       <!-- COUNT & RESET -->
       <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-sm">
-        <p class="text-gray-300">Available / Matching no.: <strong id="vehicleCount" class="gold-text">7</strong> vehicles</p>
+        <p class="text-gray-300">Available / Matching no.: <strong id="vehicleCount" class="gold-text">3</strong> vehicles</p>
         <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-gray-400 hover:text-white underline cursor-pointer">
           Reset Filters
         </button>
@@ -490,8 +490,9 @@
       </div>
 
       <div>
-        <label for="vehPhotoFiles" class="block text-xs font-semibold text-gray-300 mb-1">Upload Vehicle Photos (Up to 10 — Auto-Compressed)</label>
+        <label for="vehPhotoFiles" class="block text-xs font-semibold text-gray-300 mb-1">Upload Vehicle Photos (Up to 10 — Uploaded to Cloud Storage)</label>
         <input id="vehPhotoFiles" type="file" accept="image/*" multiple onchange="handleVehiclePhotoUpload(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#1b212b] file:text-[#E5C158] file:font-semibold hover:file:bg-[#252d3a] cursor-pointer" />
+        <p id="vehUploadStatus" class="text-[11px] text-gray-400 mt-1"></p>
       </div>
 
       <div>
@@ -503,7 +504,7 @@
 
       <div class="flex justify-end gap-2 pt-3 border-t border-gray-800">
         <button type="button" onclick="closeShowroomEditor()" class="px-4 py-2 text-xs text-gray-300 hover:text-white cursor-pointer">Cancel</button>
-        <button type="submit" class="gold-bg px-5 py-2.5 rounded-lg text-xs font-bold cursor-pointer">Save Vehicle</button>
+        <button id="saveVehicleBtn" type="submit" class="gold-bg px-5 py-2.5 rounded-lg text-xs font-bold cursor-pointer">Save Vehicle</button>
       </div>
     </form>
   </div>
@@ -543,8 +544,9 @@
       </div>
 
       <div>
-        <label for="bizPhotoFiles" class="block text-xs font-semibold text-gray-300 mb-1">Upload Product Photos (Auto-Compressed)</label>
+        <label for="bizPhotoFiles" class="block text-xs font-semibold text-gray-300 mb-1">Upload Product Photos (Uploaded to Cloud Storage)</label>
         <input id="bizPhotoFiles" type="file" accept="image/*" multiple onchange="handleBizPhotoUpload(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#1b212b] file:text-[#E5C158] file:font-semibold hover:file:bg-[#252d3a] cursor-pointer" />
+        <p id="bizUploadStatus" class="text-[11px] text-gray-400 mt-1"></p>
       </div>
 
       <div>
@@ -556,7 +558,7 @@
 
       <div class="flex justify-end gap-2 pt-3 border-t border-gray-800">
         <button type="button" onclick="closeBusinessLineEditor()" class="px-4 py-2 text-xs text-gray-300 hover:text-white cursor-pointer">Cancel</button>
-        <button type="submit" class="gold-bg px-5 py-2.5 rounded-lg text-xs font-bold cursor-pointer">Save Business Line</button>
+        <button id="saveBizBtn" type="submit" class="gold-bg px-5 py-2.5 rounded-lg text-xs font-bold cursor-pointer">Save Business Line</button>
       </div>
     </form>
   </div>
@@ -655,11 +657,12 @@
     const STORAGE_KEY = "abm_kabara_motors_data_v1";
     const STAFF_SESSION_KEY = "abm_kabara_staff_session_v1";
 
-    // SUPABASE CLOUD SYNC CONFIG
+    // SUPABASE CLOUD SYNC & STORAGE CONFIG
     const SUPABASE_URL = "https://tkfrugcgxdrizteaqjdo.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YCQr9A8MarGYVELVtfSgrg_gunO39P7";
     const SUPABASE_TABLE = "showroom_data";
     const SUPABASE_ROW_ID = "main";
+    const SUPABASE_BUCKET = "showroom-photos";
 
     const DEFAULT_VEHICLE_CATALOG = {
       "Toyota": ["Camry", "Corolla", "Highlander", "Hilux", "Land Cruiser", "Land Cruiser Prado", "RAV4", "Sienna", "Tacoma", "Venza", "Avalon", "4Runner"],
@@ -745,66 +748,6 @@
           priceNote: "Smooth drive, well maintained",
           photos: [
             createPlaceholderPhoto("2014 Toyota Camry — Sedan View")
-          ]
-        },
-        {
-          id: "v4",
-          make: "Mercedes-Benz",
-          model: "GLE 350",
-          year: 2017,
-          condition: "Tokunbo",
-          body: "SUV",
-          transmission: "Automatic",
-          fuel: "Petrol",
-          status: "Available",
-          priceNote: "Executive showroom unit",
-          photos: [
-            createPlaceholderPhoto("2017 Mercedes-Benz GLE 350 — Front")
-          ]
-        },
-        {
-          id: "v5",
-          make: "Toyota",
-          model: "Hilux",
-          year: 2018,
-          condition: "Tokunbo",
-          body: "Truck",
-          transmission: "Manual",
-          fuel: "Diesel",
-          status: "Available",
-          priceNote: "Heavy-duty utility & fleet ready",
-          photos: [
-            createPlaceholderPhoto("2018 Toyota Hilux — Utility Profile")
-          ]
-        },
-        {
-          id: "v6",
-          make: "Honda",
-          model: "Accord",
-          year: 2013,
-          condition: "Nigerian Used",
-          body: "Sedan",
-          transmission: "Automatic",
-          fuel: "Petrol",
-          status: "Available",
-          priceNote: "Budget-friendly daily sedan",
-          photos: [
-            createPlaceholderPhoto("2013 Honda Accord — Showroom View")
-          ]
-        },
-        {
-          id: "v7",
-          make: "Toyota",
-          model: "Land Cruiser Prado",
-          year: 2016,
-          condition: "Tokunbo",
-          body: "SUV",
-          transmission: "Automatic",
-          fuel: "Petrol",
-          status: "Available",
-          priceNote: "Premium SUV in Kabara showroom",
-          photos: [
-            createPlaceholderPhoto("2016 Toyota Prado — Showroom Angle")
           ]
         }
       ],
@@ -1040,7 +983,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       } catch (err) {
-        // Ignore localStorage quota errors on large local images
+        // Ignore localStorage quota errors
       }
       pushToSupabase(appData);
     }
@@ -1095,13 +1038,13 @@
       return `https://wa.me/${digits}?text=${text}`;
     }
 
-    function compressImageFile(file, maxWidth = 960, quality = 0.72) {
+    function compressToJpegBlob(file, maxWidth = 960, quality = 0.72) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
           const dataUrl = typeof reader.result === "string" ? reader.result : "";
           if (!dataUrl || !dataUrl.startsWith("data:image/")) {
-            resolve(dataUrl);
+            resolve({ blob: file, ext: "jpg", contentType: file.type || "image/jpeg" });
             return;
           }
           const img = new Image();
@@ -1117,19 +1060,52 @@
             canvas.height = targetH;
             const ctx = canvas.getContext("2d");
             if (!ctx) {
-              resolve(dataUrl);
+              resolve({ blob: file, ext: "jpg", contentType: file.type || "image/jpeg" });
               return;
             }
             ctx.drawImage(img, 0, 0, targetW, targetH);
-            const compressed = canvas.toDataURL("image/jpeg", quality);
-            resolve(compressed.length < dataUrl.length ? compressed : dataUrl);
+            canvas.toBlob(
+              (blob) => {
+                if (blob && blob.size < file.size) {
+                  resolve({ blob, ext: "jpg", contentType: "image/jpeg" });
+                } else {
+                  const rawExt = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+                  resolve({ blob: file, ext: rawExt, contentType: file.type || "image/jpeg" });
+                }
+              },
+              "image/jpeg",
+              quality
+            );
           };
-          img.onerror = () => resolve(dataUrl);
+          img.onerror = () => resolve({ blob: file, ext: "jpg", contentType: file.type || "image/jpeg" });
           img.src = dataUrl;
         };
-        reader.onerror = () => resolve("");
+        reader.onerror = () => resolve({ blob: file, ext: "jpg", contentType: file.type || "image/jpeg" });
         reader.readAsDataURL(file);
       });
+    }
+
+    async function uploadPhotoToSupabaseStorage(file, folder = "vehicles") {
+      const { blob, ext, contentType } = await compressToJpegBlob(file);
+      const uniqueName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const uploadUrl = `${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${uniqueName}`;
+
+      const res = await fetch(uploadUrl, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Content-Type": contentType,
+          "x-upsert": "true"
+        },
+        body: blob
+      });
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        throw new Error(`Storage upload failed (${res.status}): ${errText}`);
+      }
+
+      return `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${uniqueName}`;
     }
 
     function ensureSelectOption(selectId, value) {
@@ -1876,6 +1852,7 @@
       if (!isStaff) return;
       const modal = document.getElementById("vehicleEditorModal");
       const titleEl = document.getElementById("vehicleEditorTitle");
+      const statusEl = document.getElementById("vehUploadStatus");
       const veh = vehicleId ? appData.vehicles.find((v) => v.id === vehicleId) : null;
 
       document.getElementById("editVehicleId").value = veh ? veh.id : "";
@@ -1890,6 +1867,7 @@
       document.getElementById("vehPriceNote").value = veh ? (veh.priceNote || "") : "Call / WhatsApp for price";
       document.getElementById("vehPhotoUrls").value = "";
       document.getElementById("vehPhotoFiles").value = "";
+      if (statusEl) statusEl.textContent = "";
 
       editorPhotosTemp = veh ? [...getVehiclePhotos(veh)] : [];
       if (titleEl) titleEl.textContent = veh ? `Edit ${veh.year} ${veh.make} ${veh.model}` : "Add New Showroom Vehicle";
@@ -1904,14 +1882,29 @@
 
     async function handleVehiclePhotoUpload(event) {
       const files = Array.from(event.target.files || []).slice(0, 10 - editorPhotosTemp.length);
-      for (const file of files) {
+      const statusEl = document.getElementById("vehUploadStatus");
+      const saveBtn = document.getElementById("saveVehicleBtn");
+      if (!files.length) return;
+
+      if (saveBtn) saveBtn.disabled = true;
+      for (let i = 0; i < files.length; i++) {
         if (editorPhotosTemp.length >= 10) break;
-        const compressed = await compressImageFile(file);
-        if (compressed) {
-          editorPhotosTemp.push(compressed);
+        if (statusEl) statusEl.textContent = `Uploading photo ${i + 1} of ${files.length} to Supabase Storage...`;
+        try {
+          const publicUrl = await uploadPhotoToSupabaseStorage(files[i], "vehicles");
+          editorPhotosTemp.push(publicUrl);
           renderEditorPhotoPreviews("vehPhotoPreviewList", editorPhotosTemp);
+        } catch (err) {
+          console.error(err);
+          if (statusEl) statusEl.textContent = `Upload error: ${err.message}`;
+          break;
         }
       }
+      if (statusEl && !statusEl.textContent.startsWith("Upload error")) {
+        statusEl.textContent = `${editorPhotosTemp.length} photo(s) ready.`;
+      }
+      if (saveBtn) saveBtn.disabled = false;
+      event.target.value = "";
     }
 
     function renderEditorPhotoPreviews(containerId, list) {
@@ -2062,6 +2055,7 @@
       if (!isStaff) return;
       const modal = document.getElementById("businessLineEditorModal");
       const titleEl = document.getElementById("businessLineEditorTitle");
+      const statusEl = document.getElementById("bizUploadStatus");
       const biz = bizId ? appData.businessLines.find((b) => b.id === bizId) : null;
 
       document.getElementById("editBizId").value = biz ? biz.id : "";
@@ -2071,6 +2065,7 @@
       document.getElementById("bizWhatsapp").value = biz ? (biz.whatsapp || appData.primaryWhatsapp) : appData.primaryWhatsapp;
       document.getElementById("bizPhotoUrls").value = "";
       document.getElementById("bizPhotoFiles").value = "";
+      if (statusEl) statusEl.textContent = "";
 
       bizPhotosTemp = biz ? [...getBizPhotos(biz)] : [];
       if (titleEl) titleEl.textContent = biz ? `Edit ${biz.title}` : "Add Business Line";
@@ -2085,14 +2080,29 @@
 
     async function handleBizPhotoUpload(event) {
       const files = Array.from(event.target.files || []).slice(0, 10 - bizPhotosTemp.length);
-      for (const file of files) {
+      const statusEl = document.getElementById("bizUploadStatus");
+      const saveBtn = document.getElementById("saveBizBtn");
+      if (!files.length) return;
+
+      if (saveBtn) saveBtn.disabled = true;
+      for (let i = 0; i < files.length; i++) {
         if (bizPhotosTemp.length >= 10) break;
-        const compressed = await compressImageFile(file);
-        if (compressed) {
-          bizPhotosTemp.push(compressed);
+        if (statusEl) statusEl.textContent = `Uploading photo ${i + 1} of ${files.length} to Supabase Storage...`;
+        try {
+          const publicUrl = await uploadPhotoToSupabaseStorage(files[i], "business-lines");
+          bizPhotosTemp.push(publicUrl);
           renderEditorPhotoPreviews("bizPhotoPreviewList", bizPhotosTemp);
+        } catch (err) {
+          console.error(err);
+          if (statusEl) statusEl.textContent = `Upload error: ${err.message}`;
+          break;
         }
       }
+      if (statusEl && !statusEl.textContent.startsWith("Upload error")) {
+        statusEl.textContent = `${bizPhotosTemp.length} photo(s) ready.`;
+      }
+      if (saveBtn) saveBtn.disabled = false;
+      event.target.value = "";
     }
 
     function saveBusinessLineForm(event) {
