@@ -72,31 +72,6 @@
 </head>
 <body class="antialiased selection:bg-[#D4AF37] selection:text-black">
 
-  <!-- STAFF ACTION BAR (ONLY SHOWN WHEN SIGNED IN AS STAFF) -->
-  <div id="staffActionBar" class="hidden bg-[#111419] border-b border-gray-800 px-4 py-2.5 text-xs">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2 text-gray-300">
-        <span class="px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#0b0d10] font-bold">
-          Staff Mode (Editing Enabled)
-        </span>
-        <span id="cloudSyncStatusTop" class="px-2 py-0.5 rounded-full bg-[#171c24] text-gray-400 border border-gray-800">
-          Cloud: Connecting...
-        </span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="editSocialsBtn" type="button" onclick="openSocialEditor()" class="px-3 py-1.5 rounded-md bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 font-semibold transition cursor-pointer">
-          Edit Socials &amp; Managers
-        </button>
-        <button id="resetStorageBtn" type="button" onclick="resetSavedData()" class="px-3 py-1.5 rounded-md bg-gray-800 hover:bg-gray-700 text-gray-300 font-medium transition cursor-pointer">
-          Reset Default Data
-        </button>
-        <button id="logoutStaffTopBtn" type="button" onclick="logoutStaff()" class="gold-bg font-semibold px-3.5 py-1.5 rounded-md transition cursor-pointer">
-          Logout Staff
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- MAIN NAVIGATION -->
   <header class="sticky top-0 z-40 bg-[#0b0d10]/95 backdrop-blur border-b border-gray-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -181,9 +156,17 @@
           Use the centered search bar or dropdown menus below. Click any vehicle photo to enlarge and use the arrow controls to browse all angles.
         </p>
       </div>
-      <button id="addVehicleBtn" type="button" onclick="openShowroomEditor(null)" class="hidden gold-bg font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer shrink-0">
-        + Add / Manage Vehicle
-      </button>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="editSocialsBtn" type="button" onclick="openSocialEditor()" class="hidden px-3.5 py-2.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer">
+          Edit Socials &amp; Managers
+        </button>
+        <button id="resetStorageBtn" type="button" onclick="resetSavedData()" class="hidden px-3.5 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold transition cursor-pointer">
+          Reset Default Data
+        </button>
+        <button id="addVehicleBtn" type="button" onclick="openShowroomEditor(null)" class="hidden gold-bg font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer">
+          + Add / Manage Vehicle
+        </button>
+      </div>
     </div>
 
     <div class="card-bg rounded-2xl p-4 sm:p-6 mb-8 space-y-5">
@@ -400,21 +383,18 @@
     </div>
   </section>
 
-  <!-- FOOTER WITH STATUS & STAFF LOGIN -->
+  <!-- BOTTOM BANNER (STATUS + LOGIN / LOGOUT) -->
   <footer class="border-t border-gray-800 py-8 px-4 bg-[#0b0d10]">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
       <div>
         &copy; 2026 <span class="royal-gold-title font-semibold">ABM</span> Kabara <span class="royal-gold-title font-semibold">Motors</span> Ltd. All rights reserved.
       </div>
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span id="footerModeBadge" class="px-2.5 py-0.5 rounded-full bg-[#13171d] text-gray-400 border border-gray-800 font-medium">
-          Visitor Mode
+      <div class="flex items-center gap-3">
+        <span id="footerCloudStatus" class="px-2.5 py-1 rounded-full bg-red-950/80 text-red-400 border border-red-700/50 font-semibold">
+          Local browser
         </span>
-        <span id="footerCloudStatus" class="px-2.5 py-0.5 rounded-full bg-[#13171d] text-gray-400 border border-gray-800">
-          Cloud: Connecting...
-        </span>
-        <button id="footerAuthBtn" type="button" onclick="handleTopAuthButton()" class="px-3 py-1 rounded-md bg-[#171c24] hover:bg-[#222934] text-[#E5C158] border border-[#D4AF37]/30 font-semibold transition cursor-pointer">
-          Staff Login
+        <button id="footerAuthBtn" type="button" onclick="handleTopAuthButton()" class="gold-bg font-bold px-3.5 py-1.5 rounded-md transition cursor-pointer">
+          Login
         </button>
       </div>
     </div>
@@ -512,11 +492,6 @@
             <option value="Sold">Sold</option>
           </select>
         </div>
-      </div>
-
-      <div>
-        <label for="vehPriceNote" class="block text-xs font-semibold text-gray-300 mb-1">Price / Note</label>
-        <input id="vehPriceNote" type="text" placeholder="Call / WhatsApp for price" class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white gold-focus" />
       </div>
 
       <div>
@@ -786,7 +761,6 @@
           color: "Silver",
           priceRange: "₦20M – ₦30M",
           status: "Available",
-          priceNote: "Direct showroom price on WhatsApp",
           photos: [
             createPlaceholderPhoto("2016 Toyota Highlander — Front Angle"),
             createPlaceholderPhoto("2016 Toyota Highlander — Side & Interior")
@@ -805,7 +779,6 @@
           color: "Black",
           priceRange: "₦20M – ₦30M",
           status: "Available",
-          priceNote: "Clean customs & inspection ready",
           photos: [
             createPlaceholderPhoto("2015 Lexus RX 350 — Exterior"),
             createPlaceholderPhoto("2015 Lexus RX 350 — Cabin View")
@@ -824,7 +797,6 @@
           color: "Grey",
           priceRange: "₦5M – ₦10M",
           status: "Available",
-          priceNote: "Smooth drive, well maintained",
           photos: [
             createPlaceholderPhoto("2014 Toyota Camry — Sedan View")
           ]
@@ -1003,22 +975,16 @@
       }
     }
 
-    function setCloudStatus(text, tone = "neutral") {
-      const elements = [
-        document.getElementById("cloudSyncStatusTop"),
-        document.getElementById("footerCloudStatus")
-      ];
-      elements.forEach((el) => {
-        if (!el) return;
-        el.textContent = text;
-        if (tone === "synced") {
-          el.className = "px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50";
-        } else if (tone === "error") {
-          el.className = "px-2.5 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-700/50";
-        } else {
-          el.className = "px-2.5 py-0.5 rounded-full bg-[#13171d] text-gray-400 border border-gray-800";
-        }
-      });
+    function setCloudStatus(isLive) {
+      const el = document.getElementById("footerCloudStatus");
+      if (!el) return;
+      if (isLive) {
+        el.textContent = "Live";
+        el.className = "px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-700/50 font-semibold";
+      } else {
+        el.textContent = "Local browser";
+        el.className = "px-2.5 py-1 rounded-full bg-red-950/80 text-red-400 border border-red-700/50 font-semibold";
+      }
     }
 
     function getSupabaseHeaders() {
@@ -1030,7 +996,6 @@
     }
 
     async function pushToSupabase(payloadData) {
-      setCloudStatus("Cloud: Saving...", "neutral");
       const nowIso = new Date().toISOString();
       const baseHeaders = getSupabaseHeaders();
 
@@ -1071,15 +1036,14 @@
           }
         }
 
-        setCloudStatus("Cloud: Synced Live", "synced");
+        setCloudStatus(true);
       } catch (err) {
         console.error("Supabase sync error:", err);
-        setCloudStatus("Cloud: Local Only (Sync Failed)", "error");
+        setCloudStatus(false);
       }
     }
 
     async function pullFromSupabase() {
-      setCloudStatus("Cloud: Syncing...", "neutral");
       try {
         const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=payload,updated_at`;
         const res = await fetch(endpoint, {
@@ -1115,13 +1079,13 @@
           applyFilters();
           renderBusinessLines();
           renderSocials();
-          setCloudStatus("Cloud: Synced Live", "synced");
+          setCloudStatus(true);
         } else {
           await pushToSupabase(appData);
         }
       } catch (err) {
         console.error("Supabase pull error:", err);
-        setCloudStatus("Cloud: Offline / Local Cache", "error");
+        setCloudStatus(false);
       }
     }
 
@@ -1329,8 +1293,6 @@
     }
 
     function syncStaffUI() {
-      const staffBar = document.getElementById("staffActionBar");
-      const footerBadge = document.getElementById("footerModeBadge");
       const footerAuthBtn = document.getElementById("footerAuthBtn");
       const staffButtonIds = [
         "editSocialsBtn",
@@ -1340,22 +1302,19 @@
         "contactSectionEditSocialsBtn"
       ];
 
-      if (staffBar) staffBar.classList.toggle("hidden", !isStaff);
-
       staffButtonIds.forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle("hidden", !isStaff);
       });
 
-      if (footerBadge) {
-        footerBadge.textContent = isStaff ? "Staff Mode" : "Visitor Mode";
-        footerBadge.className = isStaff
-          ? "px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#0b0d10] font-bold"
-          : "px-2.5 py-0.5 rounded-full bg-[#13171d] text-gray-400 border border-gray-800 font-medium";
-      }
-
       if (footerAuthBtn) {
-        footerAuthBtn.textContent = isStaff ? "Logout Staff" : "Staff Login";
+        if (isStaff) {
+          footerAuthBtn.textContent = "Logout";
+          footerAuthBtn.className = "px-3.5 py-1.5 rounded-md bg-[#1b212b] hover:bg-[#252d3a] text-gray-200 border border-gray-700 font-bold transition cursor-pointer";
+        } else {
+          footerAuthBtn.textContent = "Login";
+          footerAuthBtn.className = "gold-bg font-bold px-3.5 py-1.5 rounded-md transition cursor-pointer";
+        }
       }
 
       renderFilterDropdowns();
@@ -1644,8 +1603,7 @@
             v.fuel,
             v.color,
             v.priceRange,
-            v.status,
-            v.priceNote
+            v.status
           ].join(" ").toLowerCase();
           if (!haystack.includes(mainQuery)) return false;
         }
@@ -1763,8 +1721,6 @@
                   <div><span class="text-gray-500">Color:</span> <strong class="text-white">${escapeHtml(colorLabel)}</strong></div>
                   ${priceRangeLabel ? `<div class="col-span-2 sm:col-span-3 pt-1 border-t border-gray-800/70"><span class="text-gray-500">Price Range:</span> <strong class="gold-text">${escapeHtml(priceRangeLabel)}</strong></div>` : ""}
                 </div>
-
-                <p class="text-xs text-gray-400">${escapeHtml(v.priceNote || "Enquire directly for current showroom price.")}</p>
               </div>
             </div>
 
@@ -2282,7 +2238,6 @@
       populateEditorColorDropdown(veh ? veh.color : "Silver");
       populateEditorPriceRangeDropdown(veh ? veh.priceRange : "₦20M – ₦30M");
       setDropdownValue("vehStatus", veh?.status, "Available");
-      document.getElementById("vehPriceNote").value = veh ? (veh.priceNote || "") : "Call / WhatsApp for price";
       document.getElementById("vehPhotoUrls").value = "";
       document.getElementById("vehPhotoFiles").value = "";
       if (statusEl) statusEl.textContent = "";
@@ -2395,7 +2350,6 @@
         color: savedColor,
         priceRange: savedPriceRange,
         status: document.getElementById("vehStatus").value.trim() || "Available",
-        priceNote: document.getElementById("vehPriceNote").value.trim() || "Call / WhatsApp for price",
         photos: combinedPhotos.length ? combinedPhotos : [createPlaceholderPhoto(`${year} ${savedMake || make} ${model}`)]
       };
 
@@ -2626,7 +2580,7 @@
         badge: `${v.condition} • ${v.status}`,
         title: `${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}`,
         meta: `${bodyLabel} • ${v.transmission} • ${v.fuel} • Color: ${colorLabel}${priceRangeLabel ? ` • ${priceRangeLabel}` : ""}`,
-        specs: v.priceNote || "Inspect in Kano showroom or message on WhatsApp.",
+        specs: priceRangeLabel ? `Price Range: ${priceRangeLabel}` : "Inspect in Kano showroom or message on WhatsApp.",
         whatsappUrl: buildWhatsappLink(
           appData.primaryWhatsapp,
           `Hello ABM Kabara Motors, I would like the price for ${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""} (${colorLabel}).`
@@ -2702,6 +2656,7 @@
 
     // INITIALIZE PAGE
     document.addEventListener("DOMContentLoaded", () => {
+      setCloudStatus(false);
       syncContactsSummary();
       renderFilterDropdowns();
       syncStaffUI();
