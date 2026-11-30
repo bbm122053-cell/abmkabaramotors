@@ -72,18 +72,18 @@
 </head>
 <body class="antialiased selection:bg-[#D4AF37] selection:text-black">
 
-  <!-- TOP STAFF / VISITOR BAR -->
-  <div class="bg-[#111419] border-b border-gray-800 px-4 py-2.5 text-xs">
+  <!-- TOP STAFF BAR (SHOWN ONLY WHEN LOGGED IN AS STAFF) -->
+  <div id="staffVisitorBar" class="hidden bg-[#111419] border-b border-gray-800 px-4 py-2.5 text-xs">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2 text-gray-300">
-        <span id="modeBadge" class="px-2.5 py-0.5 rounded-full bg-gray-800 text-gray-200 font-medium">
-          Visitor Mode (View &amp; Enquire Only)
+        <span id="modeBadge" class="px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#0b0d10] font-bold">
+          Staff Mode (Editing Enabled)
         </span>
         <span id="cloudSyncStatus" class="px-2 py-0.5 rounded-full bg-[#171c24] text-gray-400 border border-gray-800">
           Cloud: Connecting...
         </span>
         <span id="modeSubtext" class="hidden sm:inline text-gray-400">
-          Authorized staff can log in to manage showroom vehicles, business lines, gallery photos &amp; socials.
+          You are signed in. Add or edit vehicles, upload photos, update business lines, or edit social handles.
         </span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -94,7 +94,7 @@
           Reset Default Data
         </button>
         <button id="authBtn" type="button" onclick="handleTopAuthButton()" class="gold-bg font-semibold px-3.5 py-1.5 rounded-md transition cursor-pointer">
-          Authorized Login
+          Logout Staff
         </button>
       </div>
     </div>
@@ -396,8 +396,22 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="border-t border-gray-800 py-8 px-4 text-center text-xs text-gray-500">
-    &copy; 2026 <span class="royal-gold-title font-semibold">ABM</span> Kabara <span class="royal-gold-title font-semibold">Motors</span> Ltd. All rights reserved.
+  <footer class="border-t border-gray-800 py-8 px-4 text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        &copy; 2026 <span class="royal-gold-title font-semibold">ABM</span> Kabara <span class="royal-gold-title font-semibold">Motors</span> Ltd. All rights reserved.
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-gray-400" title="Live cloud status">
+          <span id="footerSyncDot" class="w-2 h-2 rounded-full bg-gray-500"></span>
+          <span id="footerSyncText">Connecting...</span>
+        </span>
+        <span class="text-gray-700">&bull;</span>
+        <button id="footerAuthLink" type="button" onclick="handleTopAuthButton()" class="text-gray-500 hover:text-[#E5C158] transition cursor-pointer">
+          Staff Login
+        </button>
+      </div>
+    </div>
   </footer>
 
   <!-- VEHICLE EDITOR MODAL (STAFF) -->
@@ -900,14 +914,36 @@
 
     function setCloudStatus(text, tone = "neutral") {
       const el = document.getElementById("cloudSyncStatus");
-      if (!el) return;
-      el.textContent = text;
-      if (tone === "synced") {
-        el.className = "px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50";
-      } else if (tone === "error") {
-        el.className = "px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-700/50";
-      } else {
-        el.className = "px-2 py-0.5 rounded-full bg-[#171c24] text-gray-400 border border-gray-800";
+      if (el) {
+        el.textContent = text;
+        if (tone === "synced") {
+          el.className = "px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50";
+        } else if (tone === "error") {
+          el.className = "px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-700/50";
+        } else {
+          el.className = "px-2 py-0.5 rounded-full bg-[#171c24] text-gray-400 border border-gray-800";
+        }
+      }
+
+      const footerDot = document.getElementById("footerSyncDot");
+      const footerText = document.getElementById("footerSyncText");
+      if (footerDot) {
+        if (tone === "synced") {
+          footerDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        } else if (tone === "error") {
+          footerDot.className = "w-2 h-2 rounded-full bg-amber-400";
+        } else {
+          footerDot.className = "w-2 h-2 rounded-full bg-gray-500";
+        }
+      }
+      if (footerText) {
+        if (tone === "synced") {
+          footerText.textContent = "Live Inventory";
+        } else if (tone === "error") {
+          footerText.textContent = "Cached View";
+        } else {
+          footerText.textContent = "Syncing...";
+        }
       }
     }
 
@@ -1214,9 +1250,11 @@
     }
 
     function syncStaffUI() {
+      const topBar = document.getElementById("staffVisitorBar");
       const badge = document.getElementById("modeBadge");
       const subtext = document.getElementById("modeSubtext");
       const authBtn = document.getElementById("authBtn");
+      const footerAuthLink = document.getElementById("footerAuthLink");
       const staffButtonIds = [
         "editSocialsBtn",
         "resetStorageBtn",
@@ -1224,6 +1262,10 @@
         "addBusinessLineBtn",
         "contactSectionEditSocialsBtn"
       ];
+
+      if (topBar) {
+        topBar.classList.toggle("hidden", !isStaff);
+      }
 
       staffButtonIds.forEach((id) => {
         const el = document.getElementById(id);
@@ -1245,6 +1287,13 @@
 
       if (authBtn) {
         authBtn.textContent = isStaff ? "Logout Staff" : "Authorized Login";
+      }
+
+      if (footerAuthLink) {
+        footerAuthLink.textContent = isStaff ? "Exit Staff Mode" : "Staff Login";
+        footerAuthLink.className = isStaff
+          ? "text-[#E5C158] hover:underline font-medium transition cursor-pointer"
+          : "text-gray-500 hover:text-[#E5C158] transition cursor-pointer";
       }
 
       renderFilterDropdowns();
