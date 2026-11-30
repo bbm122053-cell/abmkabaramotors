@@ -72,18 +72,18 @@
 </head>
 <body class="antialiased selection:bg-[#D4AF37] selection:text-black">
 
-  <!-- TOP STAFF BAR (SHOWN ONLY WHEN LOGGED IN AS STAFF) -->
-  <div id="staffVisitorBar" class="hidden bg-[#111419] border-b border-gray-800 px-4 py-2.5 text-xs">
+  <!-- TOP STAFF / VISITOR BAR -->
+  <div class="bg-[#111419] border-b border-gray-800 px-4 py-2.5 text-xs">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2 text-gray-300">
-        <span id="modeBadge" class="px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#0b0d10] font-bold">
-          Staff Mode (Editing Enabled)
+        <span id="modeBadge" class="px-2.5 py-0.5 rounded-full bg-gray-800 text-gray-200 font-medium">
+          Visitor Mode (View &amp; Enquire Only)
         </span>
         <span id="cloudSyncStatus" class="px-2 py-0.5 rounded-full bg-[#171c24] text-gray-400 border border-gray-800">
           Cloud: Connecting...
         </span>
         <span id="modeSubtext" class="hidden sm:inline text-gray-400">
-          You are signed in. Add or edit vehicles, upload photos, update business lines, or edit social handles.
+          Authorized staff can log in to manage showroom vehicles, business lines, gallery photos &amp; socials.
         </span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -94,7 +94,7 @@
           Reset Default Data
         </button>
         <button id="authBtn" type="button" onclick="handleTopAuthButton()" class="gold-bg font-semibold px-3.5 py-1.5 rounded-md transition cursor-pointer">
-          Logout Staff
+          Authorized Login
         </button>
       </div>
     </div>
@@ -200,7 +200,7 @@
           type="text"
           id="searchInput"
           oninput="applyFilters()"
-          placeholder="Search make, model, year, fuel or keyword (e.g. Highlander, 2016, Automatic, Petrol)..."
+          placeholder="Search make, model, year, color, fuel or keyword (e.g. Highlander, 2016, Silver, Petrol)..."
           class="w-full bg-[#0b0d10] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white text-center placeholder-gray-500 gold-focus"
         />
       </div>
@@ -396,22 +396,8 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="border-t border-gray-800 py-8 px-4 text-xs text-gray-500">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-      <div>
-        &copy; 2026 <span class="royal-gold-title font-semibold">ABM</span> Kabara <span class="royal-gold-title font-semibold">Motors</span> Ltd. All rights reserved.
-      </div>
-      <div class="flex items-center gap-4">
-        <span class="inline-flex items-center gap-1.5 text-gray-400" title="Live cloud status">
-          <span id="footerSyncDot" class="w-2 h-2 rounded-full bg-gray-500"></span>
-          <span id="footerSyncText">Connecting...</span>
-        </span>
-        <span class="text-gray-700">&bull;</span>
-        <button id="footerAuthLink" type="button" onclick="handleTopAuthButton()" class="text-gray-500 hover:text-[#E5C158] transition cursor-pointer">
-          Staff Login
-        </button>
-      </div>
-    </div>
+  <footer class="border-t border-gray-800 py-8 px-4 text-center text-xs text-gray-500">
+    &copy; 2026 <span class="royal-gold-title font-semibold">ABM</span> Kabara <span class="royal-gold-title font-semibold">Motors</span> Ltd. All rights reserved.
   </footer>
 
   <!-- VEHICLE EDITOR MODAL (STAFF) -->
@@ -478,6 +464,10 @@
         <div>
           <label for="vehFuel" class="block text-xs font-semibold text-gray-300 mb-1">Fuel *</label>
           <select id="vehFuel" required onchange="onEditorFuelChange(this.value)" class="clean-dropdown"></select>
+        </div>
+        <div>
+          <label for="vehColor" class="block text-xs font-semibold text-gray-300 mb-1">Exterior Color *</label>
+          <input id="vehColor" type="text" required placeholder="e.g. Silver, Black, White, Red" class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white gold-focus" />
         </div>
         <div>
           <label for="vehStatus" class="block text-xs font-semibold text-gray-300 mb-1">Status *</label>
@@ -673,8 +663,17 @@
     const SUPABASE_ROW_ID = "main";
     const SUPABASE_BUCKET = "showroom-photos";
 
-    const DEFAULT_BODY_TYPES = ["SUV", "Sedan", "Truck", "Coupe", "Van / Bus"];
+    const DEFAULT_BODY_TYPES = ["SUV", "Sedan", "Truck", "Coupe", "Hatchback", "Van / Bus"];
     const DEFAULT_FUEL_TYPES = ["Petrol", "Diesel", "Hybrid"];
+
+    function normalizeBodyTypeName(bodyName) {
+      const clean = String(bodyName || "").trim();
+      if (!clean) return "";
+      if (clean.toLowerCase() === "hutchback" || clean.toLowerCase() === "hatchback") {
+        return "Hatchback";
+      }
+      return clean;
+    }
 
     const DEFAULT_VEHICLE_CATALOG = {
       "Toyota": ["Camry", "Corolla", "Highlander", "Hilux", "Land Cruiser", "Land Cruiser Prado", "RAV4", "Sienna", "Tacoma", "Venza", "Avalon", "4Runner"],
@@ -726,6 +725,7 @@
           body: "SUV",
           transmission: "Automatic",
           fuel: "Petrol",
+          color: "Silver",
           status: "Available",
           priceNote: "Direct showroom price on WhatsApp",
           photos: [
@@ -742,6 +742,7 @@
           body: "SUV",
           transmission: "Automatic",
           fuel: "Petrol",
+          color: "Black",
           status: "Available",
           priceNote: "Clean customs & inspection ready",
           photos: [
@@ -758,6 +759,7 @@
           body: "Sedan",
           transmission: "Automatic",
           fuel: "Petrol",
+          color: "Grey",
           status: "Available",
           priceNote: "Smooth drive, well maintained",
           photos: [
@@ -852,11 +854,11 @@
       return merged;
     }
 
-    function mergeStringList(baseList, extraList) {
+    function mergeStringList(baseList, extraList, normalizer = (s) => s) {
       const result = [];
       const seen = new Set();
       [...(Array.isArray(baseList) ? baseList : []), ...(Array.isArray(extraList) ? extraList : [])].forEach((item) => {
-        const clean = String(item || "").trim();
+        const clean = normalizer(String(item || "").trim());
         if (!clean) return;
         const lower = clean.toLowerCase();
         if (!seen.has(lower)) {
@@ -869,11 +871,17 @@
 
     function normalizeAppData(parsed) {
       if (!parsed || typeof parsed !== "object") return structuredClone(DEFAULT_DATA);
-      const vehicles = Array.isArray(parsed.vehicles) ? parsed.vehicles : structuredClone(DEFAULT_DATA.vehicles);
+      const rawVehicles = Array.isArray(parsed.vehicles) ? parsed.vehicles : structuredClone(DEFAULT_DATA.vehicles);
+      const vehicles = rawVehicles.map((v) => ({
+        ...v,
+        body: normalizeBodyTypeName(v.body || "SUV"),
+        color: String(v.color || v.exteriorColor || "").trim()
+      }));
       const catalog = buildMergedInitialCatalog(parsed);
       const bodyTypes = mergeStringList(
         DEFAULT_BODY_TYPES,
-        [...(Array.isArray(parsed.bodyTypes) ? parsed.bodyTypes : []), ...vehicles.map((v) => v.body)]
+        [...(Array.isArray(parsed.bodyTypes) ? parsed.bodyTypes : []), ...vehicles.map((v) => v.body)],
+        normalizeBodyTypeName
       );
       const fuelTypes = mergeStringList(
         DEFAULT_FUEL_TYPES,
@@ -914,36 +922,14 @@
 
     function setCloudStatus(text, tone = "neutral") {
       const el = document.getElementById("cloudSyncStatus");
-      if (el) {
-        el.textContent = text;
-        if (tone === "synced") {
-          el.className = "px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50";
-        } else if (tone === "error") {
-          el.className = "px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-700/50";
-        } else {
-          el.className = "px-2 py-0.5 rounded-full bg-[#171c24] text-gray-400 border border-gray-800";
-        }
-      }
-
-      const footerDot = document.getElementById("footerSyncDot");
-      const footerText = document.getElementById("footerSyncText");
-      if (footerDot) {
-        if (tone === "synced") {
-          footerDot.className = "w-2 h-2 rounded-full bg-emerald-400";
-        } else if (tone === "error") {
-          footerDot.className = "w-2 h-2 rounded-full bg-amber-400";
-        } else {
-          footerDot.className = "w-2 h-2 rounded-full bg-gray-500";
-        }
-      }
-      if (footerText) {
-        if (tone === "synced") {
-          footerText.textContent = "Live Inventory";
-        } else if (tone === "error") {
-          footerText.textContent = "Cached View";
-        } else {
-          footerText.textContent = "Syncing...";
-        }
+      if (!el) return;
+      el.textContent = text;
+      if (tone === "synced") {
+        el.className = "px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50";
+      } else if (tone === "error") {
+        el.className = "px-2 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-700/50";
+      } else {
+        el.className = "px-2 py-0.5 rounded-full bg-[#171c24] text-gray-400 border border-gray-800";
       }
     }
 
@@ -1250,11 +1236,9 @@
     }
 
     function syncStaffUI() {
-      const topBar = document.getElementById("staffVisitorBar");
       const badge = document.getElementById("modeBadge");
       const subtext = document.getElementById("modeSubtext");
       const authBtn = document.getElementById("authBtn");
-      const footerAuthLink = document.getElementById("footerAuthLink");
       const staffButtonIds = [
         "editSocialsBtn",
         "resetStorageBtn",
@@ -1262,10 +1246,6 @@
         "addBusinessLineBtn",
         "contactSectionEditSocialsBtn"
       ];
-
-      if (topBar) {
-        topBar.classList.toggle("hidden", !isStaff);
-      }
 
       staffButtonIds.forEach((id) => {
         const el = document.getElementById(id);
@@ -1287,13 +1267,6 @@
 
       if (authBtn) {
         authBtn.textContent = isStaff ? "Logout Staff" : "Authorized Login";
-      }
-
-      if (footerAuthLink) {
-        footerAuthLink.textContent = isStaff ? "Exit Staff Mode" : "Staff Login";
-        footerAuthLink.className = isStaff
-          ? "text-[#E5C158] hover:underline font-medium transition cursor-pointer"
-          : "text-gray-500 hover:text-[#E5C158] transition cursor-pointer";
       }
 
       renderFilterDropdowns();
@@ -1460,7 +1433,8 @@
       if (field === "body") {
         return mergeStringList(
           appData.bodyTypes || DEFAULT_BODY_TYPES,
-          appData.vehicles.map((v) => v.body)
+          appData.vehicles.map((v) => v.body),
+          normalizeBodyTypeName
         ).sort((a, b) => a.localeCompare(b));
       }
 
@@ -1499,7 +1473,8 @@
     }
 
     function onFilterDropdownChange(key, value) {
-      selectedFilters[key] = value || "All";
+      const normalizedVal = key === "body" && value !== "All" ? normalizeBodyTypeName(value) : (value || "All");
+      selectedFilters[key] = normalizedVal;
       if (key === "make") {
         selectedFilters.model = "All";
         renderFilterDropdowns();
@@ -1518,7 +1493,8 @@
         if (!select) return;
 
         const fieldValues = getUniqueFieldValues(cfg.field);
-        const currentVal = selectedFilters[cfg.key];
+        const rawCurrent = selectedFilters[cfg.key];
+        const currentVal = cfg.key === "body" && rawCurrent !== "All" ? normalizeBodyTypeName(rawCurrent) : rawCurrent;
         const hasCurrent = currentVal === "All" || fieldValues.some((v) => v.toLowerCase() === String(currentVal).toLowerCase());
         const resolvedVal = hasCurrent ? currentVal : "All";
         selectedFilters[cfg.key] = resolvedVal;
@@ -1539,9 +1515,10 @@
       const mainQuery = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
 
       const filtered = appData.vehicles.filter((v) => {
+        const vBody = normalizeBodyTypeName(v.body);
         if (selectedFilters.condition !== "All" && String(v.condition).toLowerCase() !== selectedFilters.condition.toLowerCase()) return false;
         if (selectedFilters.make !== "All" && String(v.make).toLowerCase() !== selectedFilters.make.toLowerCase()) return false;
-        if (selectedFilters.body !== "All" && String(v.body).toLowerCase() !== selectedFilters.body.toLowerCase()) return false;
+        if (selectedFilters.body !== "All" && vBody.toLowerCase() !== normalizeBodyTypeName(selectedFilters.body).toLowerCase()) return false;
         if (selectedFilters.year !== "All" && String(v.year) !== String(selectedFilters.year)) return false;
         if (selectedFilters.model !== "All" && String(v.model).toLowerCase() !== selectedFilters.model.toLowerCase()) return false;
         if (selectedFilters.transmission !== "All" && String(v.transmission).toLowerCase() !== selectedFilters.transmission.toLowerCase()) return false;
@@ -1554,9 +1531,10 @@
             v.model,
             v.year,
             v.condition,
-            v.body,
+            vBody,
             v.transmission,
             v.fuel,
+            v.color,
             v.status,
             v.priceNote
           ].join(" ").toLowerCase();
@@ -1629,10 +1607,12 @@
         const photos = getVehiclePhotos(v);
         const idx = (cardPhotoIndex[v.id] || 0) % photos.length;
         const activePhoto = photos[idx];
+        const bodyLabel = normalizeBodyTypeName(v.body);
+        const colorLabel = String(v.color || "").trim() || "Standard";
         const title = `${v.year} ${v.make} ${v.model}`;
         const waUrl = buildWhatsappLink(
           appData.primaryWhatsapp,
-          `Hello ABM Kabara Motors, I am interested in the ${title} (${v.condition}, ${v.transmission}, ${v.fuel}). Please share price & availability.`
+          `Hello ABM Kabara Motors, I am interested in the ${title} (${v.condition}, ${colorLabel}, ${v.transmission}, ${v.fuel}). Please share price & availability.`
         );
 
         return `
@@ -1661,14 +1641,15 @@
               <div class="p-5 space-y-3">
                 <div class="flex items-start justify-between gap-2">
                   <div>
-                    <p class="text-[11px] font-bold uppercase tracking-wider gold-text">${escapeHtml(v.body)} • ${escapeHtml(String(v.year))}</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider gold-text">${escapeHtml(bodyLabel)} • ${escapeHtml(String(v.year))}</p>
                     <h3 class="text-xl font-bold text-white">${escapeHtml(v.make)} ${escapeHtml(v.model)}</h3>
                   </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2 text-xs text-gray-300 bg-[#0e1116] border border-gray-800/80 rounded-xl p-3">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-gray-300 bg-[#0e1116] border border-gray-800/80 rounded-xl p-3">
                   <div><span class="text-gray-500">Transmission:</span> <strong class="text-white">${escapeHtml(v.transmission)}</strong></div>
                   <div><span class="text-gray-500">Fuel:</span> <strong class="text-white">${escapeHtml(v.fuel)}</strong></div>
+                  <div><span class="text-gray-500">Color:</span> <strong class="text-white">${escapeHtml(colorLabel)}</strong></div>
                 </div>
 
                 <p class="text-xs text-gray-400">${escapeHtml(v.priceNote || "Enquire directly for current showroom price.")}</p>
@@ -1723,9 +1704,9 @@
     }
 
     function registerBodyType(bodyName) {
-      const cleanBody = String(bodyName || "").trim();
+      const cleanBody = normalizeBodyTypeName(bodyName);
       if (!cleanBody) return "";
-      appData.bodyTypes = mergeStringList(appData.bodyTypes || DEFAULT_BODY_TYPES, [cleanBody]);
+      appData.bodyTypes = mergeStringList(appData.bodyTypes || DEFAULT_BODY_TYPES, [cleanBody], normalizeBodyTypeName);
       const matched = appData.bodyTypes.find((b) => b.toLowerCase() === cleanBody.toLowerCase()) || cleanBody;
       renderFilterDropdowns();
       return matched;
@@ -1743,11 +1724,13 @@
     function populateEditorBodyDropdown(selectedBody) {
       const select = document.getElementById("vehBody");
       if (!select) return;
+      const normalizedSelected = normalizeBodyTypeName(selectedBody);
       const bodies = mergeStringList(
         appData.bodyTypes || DEFAULT_BODY_TYPES,
-        [...(selectedBody && selectedBody !== "__custom__" ? [selectedBody] : []), ...appData.vehicles.map((v) => v.body)]
+        [...(normalizedSelected && normalizedSelected !== "__custom__" ? [normalizedSelected] : []), ...appData.vehicles.map((v) => v.body)],
+        normalizeBodyTypeName
       );
-      const resolved = bodies.find((b) => b.toLowerCase() === String(selectedBody || "").toLowerCase()) || bodies[0] || "SUV";
+      const resolved = bodies.find((b) => b.toLowerCase() === normalizedSelected.toLowerCase()) || bodies[0] || "SUV";
       select.innerHTML =
         bodies.map((b) => `<option value="${escapeHtml(b)}"${b === resolved ? " selected" : ""}>${escapeHtml(b)}</option>`).join("") +
         `<option value="__custom__">+ Add New Body Type...</option>`;
@@ -1774,7 +1757,7 @@
       const select = document.getElementById("vehBody");
       if (!select) return;
       if (value === "__custom__") {
-        const customBody = (window.prompt("Enter new body type (e.g. Wagon, Pickup, Minivan, Convertible):") || "").trim();
+        const customBody = (window.prompt("Enter new body type (e.g. Hatchback, Wagon, Pickup, Minivan, Convertible):") || "").trim();
         if (customBody) {
           const savedBody = registerBodyType(customBody);
           populateEditorBodyDropdown(savedBody);
@@ -1783,7 +1766,7 @@
         }
         return;
       }
-      lastSelectedEditorBody = value;
+      lastSelectedEditorBody = normalizeBodyTypeName(value);
     }
 
     function onEditorFuelChange(value) {
@@ -2063,6 +2046,7 @@
       populateEditorBodyDropdown(veh?.body || "SUV");
       setDropdownValue("vehTransmission", veh?.transmission, "Automatic");
       populateEditorFuelDropdown(veh?.fuel || "Petrol");
+      document.getElementById("vehColor").value = veh ? (veh.color || "") : "";
       setDropdownValue("vehStatus", veh?.status, "Available");
       document.getElementById("vehPriceNote").value = veh ? (veh.priceNote || "") : "Call / WhatsApp for price";
       document.getElementById("vehPhotoUrls").value = "";
@@ -2141,8 +2125,9 @@
       const combinedPhotos = [...editorPhotosTemp, ...extraUrls].slice(0, 10);
       const make = document.getElementById("vehMake").value.trim();
       const model = document.getElementById("vehModel").value.trim();
-      const body = document.getElementById("vehBody").value.trim();
+      const body = normalizeBodyTypeName(document.getElementById("vehBody").value.trim());
       const fuel = document.getElementById("vehFuel").value.trim();
+      const color = document.getElementById("vehColor").value.trim();
       if (!make || make === "__custom__" || !model || model === "__custom__" || !body || body === "__custom__" || !fuel || fuel === "__custom__") return;
       const year = Number(document.getElementById("vehYear").value) || 2020;
 
@@ -2159,6 +2144,7 @@
         body: savedBody,
         transmission: document.getElementById("vehTransmission").value.trim() || "Automatic",
         fuel: savedFuel,
+        color,
         status: document.getElementById("vehStatus").value.trim() || "Available",
         priceNote: document.getElementById("vehPriceNote").value.trim() || "Call / WhatsApp for price",
         photos: combinedPhotos.length ? combinedPhotos : [createPlaceholderPhoto(`${year} ${savedMake || make} ${model}`)]
@@ -2381,16 +2367,18 @@
       const v = appData.vehicles.find((item) => item.id === vehicleId);
       if (!v) return;
       const photos = getVehiclePhotos(v);
+      const bodyLabel = normalizeBodyTypeName(v.body);
+      const colorLabel = String(v.color || "").trim() || "Standard";
       lightboxState = {
         photos,
         index: startIndex % photos.length,
         badge: `${v.condition} • ${v.status}`,
         title: `${v.year} ${v.make} ${v.model}`,
-        meta: `${v.body} • ${v.transmission} • ${v.fuel}`,
+        meta: `${bodyLabel} • ${v.transmission} • ${v.fuel} • Color: ${colorLabel}`,
         specs: v.priceNote || "Inspect in Kano showroom or message on WhatsApp.",
         whatsappUrl: buildWhatsappLink(
           appData.primaryWhatsapp,
-          `Hello ABM Kabara Motors, I would like the price for ${v.year} ${v.make} ${v.model}.`
+          `Hello ABM Kabara Motors, I would like the price for ${v.year} ${v.make} ${v.model} (${colorLabel}).`
         )
       };
       renderLightbox();
