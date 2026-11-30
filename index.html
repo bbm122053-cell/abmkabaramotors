@@ -145,7 +145,6 @@
         Brand New, Tokunbo, and Nigerian Used: SUVs, sedans, trucks, and luxury vehicles — inspected and ready to hit the road.
       </p>
 
-      <!-- HERO ACTION BUTTONS IN ROYAL GOLD -->
       <div class="flex flex-wrap items-center gap-3.5 mb-12">
         <a href="#inventory" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
           View Inventory
@@ -153,12 +152,11 @@
         <a href="#business-lines" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
           Explore Business Lines
         </a>
-        <a id="heroWhatsappBtn" href="https://wa.me/2348166862712?text=Hello%20ABM%20Kabara%20Motors%2C%20I%20would%20like%20to%20chat%20with%20you." target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
+        <a id="heroWhatsappBtn" href="https://wa.me/2348166862712" target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
           Chat us on WhatsApp
         </a>
       </div>
 
-      <!-- HIGHLIGHTS BAR -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl pt-6 border-t border-gray-800">
         <div>
           <span class="font-bold royal-gold-title block">Brand New &amp; Tokunbo</span>
@@ -186,15 +184,12 @@
           Use the centered search bar or dropdown menus below. Click any vehicle photo to enlarge and use the arrow controls to browse all angles.
         </p>
       </div>
-      <!-- STAFF ADD VEHICLE BUTTON -->
       <button id="addVehicleBtn" type="button" onclick="openShowroomEditor(null)" class="hidden gold-bg font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer shrink-0">
         + Add / Manage Vehicle
       </button>
     </div>
 
-    <!-- CLEAN CENTERED SEARCH & DROPDOWN FILTER CONTROLS (VISITORS & MANAGERS) -->
     <div class="card-bg rounded-2xl p-4 sm:p-6 mb-8 space-y-5">
-      <!-- CENTERED MAIN SEARCH BAR -->
       <div class="max-w-2xl mx-auto">
         <input
           type="text"
@@ -205,7 +200,6 @@
         />
       </div>
 
-      <!-- DROPDOWN FILTERS GRID -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
@@ -272,7 +266,6 @@
         </div>
       </div>
 
-      <!-- COUNT & RESET -->
       <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-sm">
         <p class="text-gray-300">Available / Matching no.: <strong id="vehicleCount" class="gold-text">3</strong> vehicles</p>
         <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-gray-400 hover:text-white underline cursor-pointer">
@@ -281,7 +274,6 @@
       </div>
     </div>
 
-    <!-- INVENTORY GRID -->
     <div id="inventoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
@@ -675,6 +667,13 @@
       return clean;
     }
 
+    function normalizeSocialLabel(label) {
+      const clean = String(label || "").trim();
+      if (!clean) return "Handle";
+      if (/^whasapp\s*2$/i.test(clean)) return "WhatsApp 2";
+      return clean;
+    }
+
     const DEFAULT_VEHICLE_CATALOG = {
       "Toyota": ["Camry", "Corolla", "Highlander", "Hilux", "Land Cruiser", "Land Cruiser Prado", "RAV4", "Sienna", "Tacoma", "Venza", "Avalon", "4Runner"],
       "Lexus": ["ES 350", "GS 350", "GX 460", "IS 250", "LX 570", "NX 300", "RX 350"],
@@ -798,25 +797,25 @@
           id: "s1",
           label: "Primary WhatsApp",
           handle: "+234 816 686 2712",
-          url: "https://wa.me/2348166862712?text=Hello%20ABM%20Kabara%20Motors%2C%20I%20am%20reaching%20out%20from%20your%20website."
+          url: "https://wa.me/2348166862712"
         },
         {
           id: "s2",
           label: "WhatsApp 2",
           handle: "+234 811 350 0560",
-          url: "https://wa.me/2348113500560?text=Hello%20ABM%20Kabara%20Motors%2C%20I%20am%20reaching%20out%20from%20your%20website."
+          url: "https://wa.me/2348113500560"
         },
         {
           id: "s3",
           label: "WhatsApp 3",
           handle: "+234 808 641 3784",
-          url: "https://wa.me/2348086413784?text=Hello%20ABM%20Kabara%20Motors%2C%20I%20am%20reaching%20out%20from%20your%20website."
+          url: "https://wa.me/2348086413784"
         },
         {
           id: "s4",
           label: "Instagram",
           handle: "@abmkabaramotors",
-          url: "https://instagram.com/abmkabaramotors"
+          url: "https://instagram.com"
         },
         {
           id: "s5",
@@ -828,7 +827,7 @@
           id: "s6",
           label: "TikTok",
           handle: "@abmkabaramotors",
-          url: "https://tiktok.com/@abmkabaramotors"
+          url: "https://tiktok.com"
         }
       ]
     };
@@ -887,6 +886,9 @@
         DEFAULT_FUEL_TYPES,
         [...(Array.isArray(parsed.fuelTypes) ? parsed.fuelTypes : []), ...vehicles.map((v) => v.fuel)]
       );
+      const normalizedSocials = Array.isArray(parsed.socials)
+        ? parsed.socials.map((s) => ({ ...s, label: normalizeSocialLabel(s.label) }))
+        : structuredClone(DEFAULT_DATA.socials);
       vehicles.forEach((v) => {
         const mk = String(v.make || "").trim();
         const md = String(v.model || "").trim();
@@ -906,7 +908,7 @@
         catalog,
         vehicles,
         businessLines: Array.isArray(parsed.businessLines) ? parsed.businessLines : structuredClone(DEFAULT_DATA.businessLines),
-        socials: Array.isArray(parsed.socials) ? parsed.socials : structuredClone(DEFAULT_DATA.socials)
+        socials: normalizedSocials
       };
     }
 
@@ -1331,11 +1333,11 @@
 
       grid.innerHTML = entries.map((item) => {
         const href = (item.url || "").trim() || "#";
-        const tagText = item.label || "Handle";
+        const tagText = normalizeSocialLabel(item.label);
         return `
           <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="bg-[#0e1116] hover:bg-[#171c24] border border-gray-800 hover:border-[#D4AF37]/60 rounded-xl p-4 transition flex flex-col items-center text-center gap-2 group">
             <div class="w-11 h-11 rounded-full bg-[#151a22] border border-gray-800 group-hover:border-[#D4AF37]/50 flex items-center justify-center">
-              ${getSocialIconSvg(item.label, item.handle, href)}
+              ${getSocialIconSvg(tagText, item.handle, href)}
             </div>
             <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">${escapeHtml(tagText)}</span>
             <span class="text-xs font-semibold text-gray-200 group-hover:text-white break-all">${escapeHtml(item.handle || href)}</span>
@@ -1367,7 +1369,7 @@
             <button type="button" onclick="removeSocialRow(${idx})" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Remove</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input type="text" value="${escapeHtml(row.label || "")}" placeholder="Tag (e.g. Primary WhatsApp, WhatsApp 2, Instagram)" class="soc-label bg-[#0b0d10] border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white gold-focus" />
+            <input type="text" value="${escapeHtml(normalizeSocialLabel(row.label || ""))}" placeholder="Tag (e.g. Primary WhatsApp, WhatsApp 2, Instagram)" class="soc-label bg-[#0b0d10] border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white gold-focus" />
             <input type="text" value="${escapeHtml(row.handle || "")}" placeholder="Handle or Number" class="soc-handle bg-[#0b0d10] border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white gold-focus" />
             <input type="text" value="${escapeHtml(row.url || "")}" placeholder="https://..." class="soc-url bg-[#0b0d10] border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white gold-focus" />
           </div>
@@ -1378,7 +1380,7 @@
     function collectSocialEditorRows() {
       return Array.from(document.querySelectorAll("#socialEditorRows .social-row")).map((rowEl, idx) => ({
         id: appData.socials[idx]?.id || `s_${Date.now()}_${idx}`,
-        label: rowEl.querySelector(".soc-label")?.value.trim() || "",
+        label: normalizeSocialLabel(rowEl.querySelector(".soc-label")?.value.trim() || ""),
         handle: rowEl.querySelector(".soc-handle")?.value.trim() || "",
         url: rowEl.querySelector(".soc-url")?.value.trim() || ""
       }));
