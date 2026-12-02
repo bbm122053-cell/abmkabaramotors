@@ -104,20 +104,20 @@
     </div>
   </header>
 
-  <!-- HERO SECTION (CENTERED) -->
+  <!-- HERO SECTION -->
   <section class="relative overflow-hidden border-b border-gray-800/80 bg-gradient-to-b from-[#13171d] to-[#0b0d10] py-16 sm:py-24 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto text-center">
+    <div class="max-w-7xl mx-auto">
       <p class="text-xs sm:text-sm font-bold tracking-widest uppercase gold-text mb-3">
         KANO'S TRUSTED CAR DEALER
       </p>
-      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight mb-5">
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-3xl leading-tight mb-5">
         Drive your dream car today.
       </h1>
-      <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+      <p class="text-base sm:text-lg text-gray-300 max-w-2xl mb-8 leading-relaxed">
         Brand New, Tokunbo, and Nigerian Used: SUVs, sedans, trucks, and luxury vehicles — inspected and ready to hit the road.
       </p>
 
-      <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+      <div class="flex flex-wrap items-center gap-3.5 mb-12">
         <a href="#inventory" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
           View Inventory
         </a>
@@ -129,7 +129,7 @@
         </a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto pt-6 border-t border-gray-800 text-center">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl pt-6 border-t border-gray-800">
         <div>
           <span class="font-bold royal-gold-title block">Brand New &amp; Tokunbo</span>
           <span class="text-sm text-gray-400">Zero mileage &amp; foreign used</span>
@@ -180,6 +180,7 @@
         />
       </div>
 
+      <!-- 4 PRIMARY FILTERS (ALWAYS VISIBLE) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
@@ -199,22 +200,6 @@
 
         <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
-            <label for="bodySelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">All Cars</label>
-            <span class="text-[11px] text-gray-400" id="activeBodyLabel">All</span>
-          </div>
-          <select id="bodySelect" onchange="onFilterDropdownChange('body', this.value)" class="clean-dropdown"></select>
-        </div>
-
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="yearSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Year</label>
-            <span class="text-[11px] text-gray-400" id="activeYearLabel">All</span>
-          </div>
-          <select id="yearSelect" onchange="onFilterDropdownChange('year', this.value)" class="clean-dropdown"></select>
-        </div>
-
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
             <label for="modelSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Model / Type</label>
             <span class="text-[11px] text-gray-400" id="activeModelLabel">All</span>
           </div>
@@ -223,74 +208,107 @@
 
         <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
-            <label for="trimSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Trim</label>
-            <span class="text-[11px] text-gray-400" id="activeTrimLabel">All</span>
+            <label for="bodySelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">All Cars</label>
+            <span class="text-[11px] text-gray-400" id="activeBodyLabel">All</span>
           </div>
-          <select id="trimSelect" onchange="onFilterDropdownChange('trim', this.value)" class="clean-dropdown"></select>
-        </div>
-
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="transmissionSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Transmission</label>
-            <span class="text-[11px] text-gray-400" id="activeTransmissionLabel">All</span>
-          </div>
-          <select id="transmissionSelect" onchange="onFilterDropdownChange('transmission', this.value)" class="clean-dropdown"></select>
-        </div>
-
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="fuelSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Fuel</label>
-            <span class="text-[11px] text-gray-400" id="activeFuelLabel">All</span>
-          </div>
-          <select id="fuelSelect" onchange="onFilterDropdownChange('fuel', this.value)" class="clean-dropdown"></select>
-        </div>
-
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="engineCapacitySelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Engine Capacity</label>
-            <span class="text-[11px] text-gray-400" id="activeEngineCapacityLabel">All</span>
-          </div>
-          <select id="engineCapacitySelect" onchange="onFilterDropdownChange('engineCapacity', this.value)" class="clean-dropdown"></select>
-        </div>
-
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="loadCapacitySelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Weight / Load Capacity</label>
-            <span class="text-[11px] text-gray-400" id="activeLoadCapacityLabel">All</span>
-          </div>
-          <select id="loadCapacitySelect" onchange="onFilterDropdownChange('loadCapacity', this.value)" class="clean-dropdown"></select>
-        </div>
-
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="cylinderSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Cylinder</label>
-            <span class="text-[11px] text-gray-400" id="activeCylinderLabel">All</span>
-          </div>
-          <select id="cylinderSelect" onchange="onFilterDropdownChange('cylinder', this.value)" class="clean-dropdown"></select>
-        </div>
-
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="priceRangeSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Price Range (₦)</label>
-            <span class="text-[11px] text-gray-400" id="activePriceRangeLabel">All</span>
-          </div>
-          <select id="priceRangeSelect" onchange="onFilterDropdownChange('priceRange', this.value)" class="clean-dropdown"></select>
-        </div>
-
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="statusSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Status</label>
-            <span class="text-[11px] text-gray-400" id="activeStatusLabel">All</span>
-          </div>
-          <select id="statusSelect" onchange="onFilterDropdownChange('status', this.value)" class="clean-dropdown"></select>
+          <select id="bodySelect" onchange="onFilterDropdownChange('body', this.value)" class="clean-dropdown"></select>
         </div>
       </div>
 
-      <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-sm">
+      <!-- SECONDARY / ADVANCED FILTERS (COLLAPSIBLE) -->
+      <div id="moreFiltersPanel" class="hidden pt-4 border-t border-gray-800/80">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="priceRangeSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Price Range (₦)</label>
+              <span class="text-[11px] text-gray-400" id="activePriceRangeLabel">All</span>
+            </div>
+            <select id="priceRangeSelect" onchange="onFilterDropdownChange('priceRange', this.value)" class="clean-dropdown"></select>
+          </div>
+
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="yearSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Year</label>
+              <span class="text-[11px] text-gray-400" id="activeYearLabel">All</span>
+            </div>
+            <select id="yearSelect" onchange="onFilterDropdownChange('year', this.value)" class="clean-dropdown"></select>
+          </div>
+
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="trimSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Trim</label>
+              <span class="text-[11px] text-gray-400" id="activeTrimLabel">All</span>
+            </div>
+            <select id="trimSelect" onchange="onFilterDropdownChange('trim', this.value)" class="clean-dropdown"></select>
+          </div>
+
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="transmissionSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Transmission</label>
+              <span class="text-[11px] text-gray-400" id="activeTransmissionLabel">All</span>
+            </div>
+            <select id="transmissionSelect" onchange="onFilterDropdownChange('transmission', this.value)" class="clean-dropdown"></select>
+          </div>
+
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="fuelSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Fuel</label>
+              <span class="text-[11px] text-gray-400" id="activeFuelLabel">All</span>
+            </div>
+            <select id="fuelSelect" onchange="onFilterDropdownChange('fuel', this.value)" class="clean-dropdown"></select>
+          </div>
+
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="engineCapacitySelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Engine Capacity</label>
+              <span class="text-[11px] text-gray-400" id="activeEngineCapacityLabel">All</span>
+            </div>
+            <select id="engineCapacitySelect" onchange="onFilterDropdownChange('engineCapacity', this.value)" class="clean-dropdown"></select>
+          </div>
+
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="loadCapacitySelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Weight / Load Capacity</label>
+              <span class="text-[11px] text-gray-400" id="activeLoadCapacityLabel">All</span>
+            </div>
+            <select id="loadCapacitySelect" onchange="onFilterDropdownChange('loadCapacity', this.value)" class="clean-dropdown"></select>
+          </div>
+
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="cylinderSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Cylinder</label>
+              <span class="text-[11px] text-gray-400" id="activeCylinderLabel">All</span>
+            </div>
+            <select id="cylinderSelect" onchange="onFilterDropdownChange('cylinder', this.value)" class="clean-dropdown"></select>
+          </div>
+
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="statusSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Status</label>
+              <span class="text-[11px] text-gray-400" id="activeStatusLabel">All</span>
+            </div>
+            <select id="statusSelect" onchange="onFilterDropdownChange('status', this.value)" class="clean-dropdown"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3 text-sm">
         <p class="text-gray-300">Available / Matching no.: <strong id="vehicleCount" class="gold-text">3</strong> vehicles</p>
-        <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-gray-400 hover:text-white underline cursor-pointer">
-          Reset Filters
-        </button>
+        <div class="flex items-center gap-4">
+          <button
+            id="toggleMoreFiltersBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="moreFiltersPanel"
+            onclick="toggleMoreFilters()"
+            class="px-3.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer"
+          >
+            More Filters (9)
+          </button>
+          <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-gray-400 hover:text-white underline cursor-pointer">
+            Reset Filters
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1781,7 +1799,45 @@
       const countEl = document.getElementById("vehicleCount");
       if (countEl) countEl.textContent = String(filtered.length);
 
+      updateMoreFiltersButton();
       renderVehicles(filtered);
+    }
+
+    const ADVANCED_FILTER_KEYS = [
+      "priceRange",
+      "year",
+      "trim",
+      "transmission",
+      "fuel",
+      "engineCapacity",
+      "loadCapacity",
+      "cylinder",
+      "status"
+    ];
+
+    function updateMoreFiltersButton() {
+      const panel = document.getElementById("moreFiltersPanel");
+      const btn = document.getElementById("toggleMoreFiltersBtn");
+      if (!panel || !btn) return;
+
+      const isOpen = !panel.classList.contains("hidden");
+      const activeCount = ADVANCED_FILTER_KEYS.filter(
+        (key) => selectedFilters[key] && selectedFilters[key] !== "All"
+      ).length;
+
+      btn.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        btn.textContent = activeCount > 0 ? `Hide Filters (${activeCount} active)` : "Hide Filters";
+      } else {
+        btn.textContent = activeCount > 0 ? `More Filters (${activeCount} active)` : `More Filters (${ADVANCED_FILTER_KEYS.length})`;
+      }
+    }
+
+    function toggleMoreFilters() {
+      const panel = document.getElementById("moreFiltersPanel");
+      if (!panel) return;
+      panel.classList.toggle("hidden");
+      updateMoreFiltersButton();
     }
 
     function resetFilters(shouldRebuildDropdowns = true) {
