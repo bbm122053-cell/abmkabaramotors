@@ -107,6 +107,14 @@
   <!-- HERO SECTION (CENTRALISED) -->
   <section class="relative overflow-hidden border-b border-gray-800/80 bg-gradient-to-b from-[#13171d] to-[#0b0d10] py-16 sm:py-24 px-4 sm:px-6 text-center">
     <div class="max-w-7xl mx-auto">
+      <div class="flex justify-center mb-6">
+        <img
+          id="heroLogoImg"
+          src="abm-logo.webp"
+          alt="ABM Kabara Motors Ltd. Logo"
+          class="h-20 sm:h-24 w-auto rounded-2xl bg-white/95 p-2 object-contain border-2 border-[#D4AF37]/60 shadow-2xl"
+        />
+      </div>
       <p class="text-xs sm:text-sm font-bold tracking-widest uppercase gold-text mb-3">
         KANO'S TRUSTED CAR DEALER
       </p>
@@ -157,6 +165,9 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="analyticsDashboardBtn" type="button" onclick="openAnalyticsModal()" class="hidden px-3.5 py-2.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer">
+          Search Analytics
+        </button>
         <button id="editSocialsBtn" type="button" onclick="openSocialEditor()" class="hidden px-3.5 py-2.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer">
           Edit Socials &amp; Managers
         </button>
@@ -742,6 +753,152 @@
     </div>
   </div>
 
+  <!-- ADMIN SEARCH ANALYTICS DASHBOARD MODAL (STAFF) -->
+  <div id="analyticsModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target.id==='analyticsModal') closeAnalyticsModal()">
+    <div class="card-bg rounded-2xl max-w-4xl w-full p-6 space-y-5 my-8 border border-[#D4AF37]/40">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">ADMIN ANALYTICS DASHBOARD</span>
+          <h3 class="text-xl font-bold text-white">Customer Search &amp; Demand Insights</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="resetSearchAnalytics()" class="px-3 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-semibold cursor-pointer">
+            Reset Analytics
+          </button>
+          <button type="button" onclick="closeAnalyticsModal()" class="text-gray-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-3.5">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Total Searches / Filters</span>
+          <strong id="analyticsTotalEvents" class="text-2xl font-extrabold gold-text mt-1 block">0</strong>
+        </div>
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-3.5">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Top Make</span>
+          <strong id="analyticsTopMake" class="text-base font-bold text-white mt-1 block truncate">—</strong>
+        </div>
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-3.5">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Top Model</span>
+          <strong id="analyticsTopModel" class="text-base font-bold text-white mt-1 block truncate">—</strong>
+        </div>
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-3.5">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Top Price Bracket</span>
+          <strong id="analyticsTopPrice" class="text-base font-bold text-white mt-1 block truncate">—</strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Makes</h4>
+          <div id="analyticsMakesList" class="space-y-2 text-xs text-gray-300"></div>
+        </div>
+
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Models</h4>
+          <div id="analyticsModelsList" class="space-y-2 text-xs text-gray-300"></div>
+        </div>
+
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Price Brackets</h4>
+          <div id="analyticsPricesList" class="space-y-2 text-xs text-gray-300"></div>
+        </div>
+
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Top Search Bar Keywords &amp; WhatsApp Clicks</h4>
+          <div id="analyticsKeywordsList" class="space-y-2 text-xs text-gray-300"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINANCING & INSTALLMENT CALCULATOR MODAL (VISITORS & STAFF) -->
+  <div id="financingModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target.id==='financingModal') closeFinancingModal()">
+    <div class="card-bg rounded-2xl max-w-xl w-full p-6 space-y-4 my-8 border border-[#D4AF37]/40">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">FINANCING &amp; INSTALLMENT ESTIMATOR</span>
+          <h3 id="finVehicleTitle" class="text-xl font-bold text-white">Vehicle Payment Plan</h3>
+          <p id="finVehicleSub" class="text-xs text-gray-400 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeFinancingModal()" class="text-gray-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="sm:col-span-2">
+          <label for="finVehiclePrice" class="block text-xs font-semibold text-gray-300 mb-1">Estimated Vehicle Price (₦ Naira)</label>
+          <input id="finVehiclePrice" type="text" inputmode="numeric" value="15,000,000" oninput="onFinancingPriceInput(this)" onblur="formatFinancingPriceInput(this)" class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2 text-sm text-white font-semibold gold-focus" />
+          <p id="finPriceHint" class="text-[11px] text-gray-400 mt-1">Auto-estimated from vehicle bracket; adjust to exact agreed price.</p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="finDownPct" class="text-xs font-semibold text-gray-300">Down Payment (%)</label>
+            <span id="finDownPctLabel" class="text-xs font-bold gold-text">30%</span>
+          </div>
+          <input id="finDownPct" type="range" min="10" max="80" step="5" value="30" oninput="recalculateFinancing()" class="w-full accent-[#D4AF37] cursor-pointer" />
+        </div>
+
+        <div>
+          <label for="finMonths" class="block text-xs font-semibold text-gray-300 mb-1">Repayment Tenor</label>
+          <select id="finMonths" onchange="recalculateFinancing()" class="clean-dropdown">
+            <option value="6">6 Months</option>
+            <option value="12" selected>12 Months (1 Year)</option>
+            <option value="18">18 Months</option>
+            <option value="24">24 Months (2 Years)</option>
+            <option value="36">36 Months (3 Years)</option>
+            <option value="48">48 Months (4 Years)</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2 bg-[#0e1116] border border-gray-800 rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <label for="finApr" class="block text-xs font-semibold text-gray-300">Annual Interest Rate (APR %)</label>
+              <span id="finAprRoleHint" class="text-[11px] text-gray-400">Set by showroom manager</span>
+            </div>
+            <span id="finAprVisitorBadge" class="px-3 py-1.5 rounded-lg bg-[#151a22] border border-[#D4AF37]/40 text-xs font-bold gold-text">18% / yr</span>
+          </div>
+          <div id="finAprManagerControls" class="hidden mt-2.5 pt-2.5 border-t border-gray-800">
+            <label for="finApr" class="block text-[11px] font-bold uppercase tracking-wider gold-text mb-1">Manager Rate Selection (Saved Live)</label>
+            <select id="finApr" onchange="onManagerAprDropdownChange(this.value)" class="clean-dropdown"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#0e1116] border border-[#D4AF37]/35 rounded-xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between border-b border-gray-800 pb-2.5">
+          <span class="text-xs text-gray-400">Estimated Monthly Installment</span>
+          <strong id="finMonthlyOutput" class="text-2xl font-extrabold gold-text">₦0</strong>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div>
+            <span class="text-gray-500 block">Down Payment</span>
+            <strong id="finDownAmountOutput" class="text-white">₦0</strong>
+          </div>
+          <div>
+            <span class="text-gray-500 block">Financed Balance</span>
+            <strong id="finPrincipalOutput" class="text-white">₦0</strong>
+          </div>
+          <div>
+            <span class="text-gray-500 block">Total Payable</span>
+            <strong id="finTotalOutput" class="text-white">₦0</strong>
+          </div>
+        </div>
+        <p class="text-[11px] text-gray-400 pt-1">
+          *Indicative estimate only. Final installment terms are subject to showroom verification and partner financing approval.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-gray-800">
+        <button type="button" onclick="closeFinancingModal()" class="px-4 py-2 text-xs text-gray-300 hover:text-white cursor-pointer">Close</button>
+        <a id="finWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-4 py-2.5 rounded-lg text-xs transition">
+          Request This Installment Plan on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- STAFF AUTHORIZED LOGIN MODAL -->
   <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <form id="authForm" onsubmit="loginStaff(event)" class="card-bg rounded-xl max-w-md w-full p-6 space-y-4 border border-[#D4AF37]/40">
@@ -866,7 +1023,17 @@
 
     const DEFAULT_DATA = {
       lastUpdated: 0,
+      analytics: {
+        totalSearches: 0,
+        makes: {},
+        models: {},
+        priceRanges: {},
+        keywords: {},
+        enquiries: {}
+      },
       primaryWhatsapp: "2348166862712",
+      financingApr: 18,
+      financingAprOptions: [0, 5, 8, 10, 12, 15, 18, 20, 22, 24, 25, 28, 30, 35],
       bodyTypes: [...DEFAULT_BODY_TYPES],
       fuelTypes: [...DEFAULT_FUEL_TYPES],
       trimTypes: [...DEFAULT_TRIMS],
@@ -1096,9 +1263,23 @@
           }
         }
       });
+      const rawAnalytics = parsed.analytics && typeof parsed.analytics === "object" ? parsed.analytics : {};
+      const normalizedAnalytics = {
+        totalSearches: Number(rawAnalytics.totalSearches) || 0,
+        makes: rawAnalytics.makes && typeof rawAnalytics.makes === "object" ? { ...rawAnalytics.makes } : {},
+        models: rawAnalytics.models && typeof rawAnalytics.models === "object" ? { ...rawAnalytics.models } : {},
+        priceRanges: rawAnalytics.priceRanges && typeof rawAnalytics.priceRanges === "object" ? { ...rawAnalytics.priceRanges } : {},
+        keywords: rawAnalytics.keywords && typeof rawAnalytics.keywords === "object" ? { ...rawAnalytics.keywords } : {},
+        enquiries: rawAnalytics.enquiries && typeof rawAnalytics.enquiries === "object" ? { ...rawAnalytics.enquiries } : {}
+      };
       return {
         lastUpdated: Number(parsed.lastUpdated) || 0,
+        analytics: normalizedAnalytics,
         primaryWhatsapp: parsed.primaryWhatsapp || DEFAULT_DATA.primaryWhatsapp,
+        financingApr: parsed.financingApr !== undefined && !Number.isNaN(Number(parsed.financingApr)) ? Number(parsed.financingApr) : 18,
+        financingAprOptions: Array.isArray(parsed.financingAprOptions) && parsed.financingAprOptions.length
+          ? parsed.financingAprOptions.map((n) => Number(n)).filter((n) => !Number.isNaN(n)).sort((a, b) => a - b)
+          : [0, 5, 8, 10, 12, 15, 18, 20, 22, 24, 25, 28, 30, 35],
         bodyTypes,
         fuelTypes,
         trimTypes,
@@ -1450,6 +1631,7 @@
     function syncStaffUI() {
       const footerAuthBtn = document.getElementById("footerAuthBtn");
       const staffButtonIds = [
+        "analyticsDashboardBtn",
         "editSocialsBtn",
         "resetStorageBtn",
         "addVehicleBtn",
@@ -1476,6 +1658,7 @@
       applyFilters();
       renderBusinessLines();
       renderSocials();
+      syncFinancingRoleUI();
     }
 
     function resetSavedData() {
@@ -1718,6 +1901,13 @@
     function onFilterDropdownChange(key, value) {
       const normalizedVal = key === "body" && value !== "All" ? normalizeBodyTypeName(value) : (value || "All");
       selectedFilters[key] = normalizedVal;
+      if (normalizedVal && normalizedVal !== "All") {
+        recordSearchAnalytics({
+          make: key === "make" ? normalizedVal : "",
+          model: key === "model" ? normalizedVal : "",
+          priceRange: key === "priceRange" ? normalizedVal : ""
+        });
+      }
       if (key === "make") {
         selectedFilters.model = "All";
         renderFilterDropdowns();
@@ -1799,6 +1989,7 @@
       const countEl = document.getElementById("vehicleCount");
       if (countEl) countEl.textContent = String(filtered.length);
 
+      scheduleKeywordAnalytics(mainQuery);
       updateMoreFiltersButton();
       renderVehicles(filtered);
     }
@@ -1905,36 +2096,27 @@
         const colorLabel = String(v.color || "").trim();
         const priceRangeLabel = String(v.priceRange || "").trim();
         const title = `${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}`;
-        const specSummary = [
-          v.condition,
-          engineLabel,
-          cylinderLabel,
-          loadLabel,
-          colorLabel,
-          v.transmission,
-          v.fuel,
-          priceRangeLabel
-        ].filter(Boolean).join(", ");
-        const waUrl = buildWhatsappLink(
-          appData.primaryWhatsapp,
-          `Hello ABM Kabara Motors, I am interested in the ${title}${specSummary ? ` (${specSummary})` : ""}. Please share price & availability.`
-        );
+        const isSold = String(v.status || "").trim().toLowerCase() === "sold";
+        const waUrl = buildVehicleWhatsappUrl(v);
+        const statusBadgeClass = isSold
+          ? "bg-red-600 text-white font-extrabold uppercase tracking-wider shadow-md border border-red-400/50"
+          : "bg-emerald-950/90 text-emerald-300 font-semibold border border-emerald-600/40";
 
         return `
-          <article class="card-bg rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D4AF37]/60 transition">
+          <article class="card-bg rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D4AF37]/60 transition ${isSold ? "opacity-90" : ""}">
             <div>
               <div class="relative h-52 bg-black overflow-hidden group cursor-pointer" onclick="openVehicleLightbox('${escapeHtml(v.id)}', ${idx})">
                 <img
                   src="${escapeHtml(activePhoto)}"
                   alt="${escapeHtml(title)}"
-                  class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+                  class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300 ${isSold ? "grayscale-[35%]" : ""}"
                   onerror="this.src='${escapeHtml(createPlaceholderPhoto(title))}'"
                 />
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 text-[#E5C158] text-[11px] font-bold uppercase tracking-wider">
                   ${escapeHtml(v.condition)}
                 </span>
-                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/75 text-gray-200 text-[11px] font-semibold">
-                  ${escapeHtml(v.status)}
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] ${statusBadgeClass}">
+                  ${escapeHtml(isSold ? "SOLD" : v.status)}
                 </span>
                 ${photos.length > 1 ? `
                   <button type="button" onclick="stepVehiclePhoto('${escapeHtml(v.id)}', -1, event)" aria-label="Previous vehicle photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center font-bold cursor-pointer">&lsaquo;</button>
@@ -1963,14 +2145,24 @@
               </div>
             </div>
 
-            <div class="px-5 pb-5 pt-2 flex flex-wrap items-center justify-between gap-2">
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-4 py-2 rounded-lg text-xs transition">
-                Price Enquiry on WhatsApp
-              </a>
+            <div class="px-5 pb-5 pt-2 space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="${waUrl}" onclick="trackVehicleWhatsappClick('${escapeHtml(v.id)}')" target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-3.5 py-2 rounded-lg text-xs transition">
+                  ${isSold ? "Enquire Similar on WhatsApp" : "Price Enquiry on WhatsApp"}
+                </a>
+                ${!isSold ? `
+                  <button type="button" onclick="openFinancingModal('${escapeHtml(v.id)}')" class="px-3 py-2 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/35 text-xs font-semibold transition cursor-pointer">
+                    Installment Plan
+                  </button>
+                ` : ""}
+              </div>
               ${isStaff ? `
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="openShowroomEditor('${escapeHtml(v.id)}')" class="px-3 py-2 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] text-xs font-semibold cursor-pointer">Edit</button>
-                  <button type="button" onclick="deleteVehicle('${escapeHtml(v.id)}')" class="px-3 py-2 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-semibold cursor-pointer">Delete</button>
+                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-800/80">
+                  <button type="button" onclick="toggleVehicleSoldStatus('${escapeHtml(v.id)}')" class="px-3 py-1.5 rounded-lg ${isSold ? "bg-emerald-950/80 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/40" : "bg-amber-950/80 hover:bg-amber-900 text-amber-200 border border-amber-700/40"} text-xs font-semibold cursor-pointer">
+                    ${isSold ? "Mark Available" : "Mark Sold"}
+                  </button>
+                  <button type="button" onclick="openShowroomEditor('${escapeHtml(v.id)}')" class="px-3 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] text-xs font-semibold cursor-pointer">Edit</button>
+                  <button type="button" onclick="deleteVehicle('${escapeHtml(v.id)}')" class="px-3 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-semibold cursor-pointer">Delete</button>
                 </div>
               ` : ""}
             </div>
@@ -3238,10 +3430,7 @@
         title: `${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}`,
         meta: metaParts.join(" • "),
         specs: priceRangeLabel ? `Price Range: ${priceRangeLabel}` : "Inspect in Kano showroom or message on WhatsApp.",
-        whatsappUrl: buildWhatsappLink(
-          appData.primaryWhatsapp,
-          `Hello ABM Kabara Motors, I would like the price for ${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}${colorLabel ? ` (${colorLabel})` : ""}.`
-        )
+        whatsappUrl: buildVehicleWhatsappUrl(v)
       };
       renderLightbox();
       updateFullscreenButtonLabel();
@@ -3310,6 +3499,401 @@
         toggleAuthModal();
       }
     });
+
+
+    // =========================================================================
+    // ENHANCEMENT 1: AUTOMATED WHATSAPP MESSAGE PRE-FILL (WITH VEHICLE ID)
+    // =========================================================================
+    function buildVehicleWhatsappUrl(v) {
+      const trimLabel = String(v.trim || "").trim();
+      const title = `${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}`.trim();
+      const specs = [
+        v.condition,
+        v.body ? normalizeBodyTypeName(v.body) : "",
+        v.engineCapacity,
+        v.cylinder,
+        v.loadCapacity,
+        v.color,
+        v.transmission,
+        v.fuel,
+        v.priceRange
+      ].filter(Boolean).join(" | ");
+      const isSold = String(v.status || "").trim().toLowerCase() === "sold";
+      const intro = isSold
+        ? `Hello ABM Kabara Motors, I saw the SOLD listing for ${title} [Vehicle ID: ${v.id}]. Do you have a similar unit available?`
+        : `Hello ABM Kabara Motors, I am interested in ${title} [Vehicle ID: ${v.id}]${specs ? ` (${specs})` : ""}. Please share the exact price and inspection availability.`;
+      return buildWhatsappLink(appData.primaryWhatsapp, intro);
+    }
+
+    // =========================================================================
+    // ENHANCEMENT 2: ADMIN SEARCH & FILTER ANALYTICS DASHBOARD
+    // =========================================================================
+    let keywordAnalyticsTimer = null;
+    let lastRecordedKeyword = "";
+
+    function ensureAnalyticsStore() {
+      if (!appData.analytics || typeof appData.analytics !== "object") {
+        appData.analytics = {
+          totalSearches: 0,
+          makes: {},
+          models: {},
+          priceRanges: {},
+          keywords: {},
+          enquiries: {}
+        };
+      }
+      ["makes", "models", "priceRanges", "keywords", "enquiries"].forEach((k) => {
+        if (!appData.analytics[k] || typeof appData.analytics[k] !== "object") {
+          appData.analytics[k] = {};
+        }
+      });
+      appData.analytics.totalSearches = Number(appData.analytics.totalSearches) || 0;
+    }
+
+    function incrementBucket(bucket, key) {
+      const clean = String(key || "").trim();
+      if (!clean || clean.toLowerCase() === "all") return;
+      bucket[clean] = (Number(bucket[clean]) || 0) + 1;
+    }
+
+    function persistAnalyticsQuietly() {
+      appData.lastUpdated = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+      pushToSupabase(appData);
+    }
+
+    function recordSearchAnalytics({ make = "", model = "", priceRange = "", keyword = "" }) {
+      ensureAnalyticsStore();
+      let changed = false;
+
+      if (make && make !== "All") {
+        incrementBucket(appData.analytics.makes, make);
+        changed = true;
+      }
+      if (model && model !== "All") {
+        incrementBucket(appData.analytics.models, model);
+        changed = true;
+      }
+      if (priceRange && priceRange !== "All") {
+        incrementBucket(appData.analytics.priceRanges, priceRange);
+        changed = true;
+      }
+      if (keyword && keyword.length >= 2) {
+        incrementBucket(appData.analytics.keywords, keyword.toLowerCase());
+        changed = true;
+      }
+
+      if (changed) {
+        appData.analytics.totalSearches += 1;
+        persistAnalyticsQuietly();
+      }
+    }
+
+    function scheduleKeywordAnalytics(rawQuery) {
+      const q = String(rawQuery || "").trim().toLowerCase();
+      if (keywordAnalyticsTimer) clearTimeout(keywordAnalyticsTimer);
+      if (q.length < 2 || q === lastRecordedKeyword) return;
+
+      keywordAnalyticsTimer = setTimeout(() => {
+        lastRecordedKeyword = q;
+        // Also attribute keyword to matching make/model/priceRange if exact or clear match
+        const matchedMake = getAllMakesList("").find((m) => m.toLowerCase() === q);
+        const matchedPrice = (appData.priceRanges || DEFAULT_PRICE_RANGES).find((p) => p.toLowerCase().includes(q));
+        recordSearchAnalytics({
+          make: matchedMake || "",
+          priceRange: matchedPrice || "",
+          keyword: q
+        });
+      }, 900);
+    }
+
+    function trackVehicleWhatsappClick(vehicleId) {
+      const v = appData.vehicles.find((item) => item.id === vehicleId);
+      if (!v) return;
+      ensureAnalyticsStore();
+      const label = `${v.year} ${v.make} ${v.model} [${v.id}]`;
+      incrementBucket(appData.analytics.enquiries, label);
+      if (v.make) incrementBucket(appData.analytics.makes, v.make);
+      if (v.model) incrementBucket(appData.analytics.models, v.model);
+      if (v.priceRange) incrementBucket(appData.analytics.priceRanges, v.priceRange);
+      persistAnalyticsQuietly();
+    }
+
+    function getSortedAnalyticsEntries(bucketObj, limit = 6) {
+      return Object.entries(bucketObj || {})
+        .map(([label, count]) => ({ label, count: Number(count) || 0 }))
+        .filter((item) => item.count > 0)
+        .sort((a, b) => b.count - a.count)
+        .slice(0, limit);
+    }
+
+    function renderAnalyticsBars(containerId, entries, emptyMsg) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (!entries.length) {
+        el.innerHTML = `<p class="text-gray-500 text-xs">${escapeHtml(emptyMsg)}</p>`;
+        return;
+      }
+      const maxVal = entries[0].count || 1;
+      el.innerHTML = entries.map((item) => {
+        const pct = Math.max(8, Math.round((item.count / maxVal) * 100));
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-gray-200 font-medium truncate">${escapeHtml(item.label)}</span>
+              <span class="gold-text font-bold shrink-0">${item.count}</span>
+            </div>
+            <div class="w-full h-1.5 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-[#D4AF37] rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openAnalyticsModal() {
+      if (!isStaff) return;
+      ensureAnalyticsStore();
+      const topMakes = getSortedAnalyticsEntries(appData.analytics.makes, 6);
+      const topModels = getSortedAnalyticsEntries(appData.analytics.models, 6);
+      const topPrices = getSortedAnalyticsEntries(appData.analytics.priceRanges, 6);
+      const topKeywords = getSortedAnalyticsEntries(appData.analytics.keywords, 4);
+      const topEnquiries = getSortedAnalyticsEntries(appData.analytics.enquiries, 4);
+
+      document.getElementById("analyticsTotalEvents").textContent = String(appData.analytics.totalSearches || 0);
+      document.getElementById("analyticsTopMake").textContent = topMakes[0] ? `${topMakes[0].label} (${topMakes[0].count})` : "—";
+      document.getElementById("analyticsTopModel").textContent = topModels[0] ? `${topModels[0].label} (${topModels[0].count})` : "—";
+      document.getElementById("analyticsTopPrice").textContent = topPrices[0] ? `${topPrices[0].label} (${topPrices[0].count})` : "—";
+
+      renderAnalyticsBars("analyticsMakesList", topMakes, "No make filter searches recorded yet.");
+      renderAnalyticsBars("analyticsModelsList", topModels, "No model searches recorded yet.");
+      renderAnalyticsBars("analyticsPricesList", topPrices, "No price bracket searches recorded yet.");
+
+      const combinedKeywordsAndClicks = [
+        ...topKeywords.map((k) => ({ label: `Search: "${k.label}"`, count: k.count })),
+        ...topEnquiries.map((e) => ({ label: `WhatsApp: ${e.label}`, count: e.count }))
+      ].sort((a, b) => b.count - a.count).slice(0, 6);
+
+      renderAnalyticsBars("analyticsKeywordsList", combinedKeywordsAndClicks, "No search bar keywords or WhatsApp enquiries recorded yet.");
+      document.getElementById("analyticsModal")?.classList.remove("hidden");
+    }
+
+    function closeAnalyticsModal() {
+      document.getElementById("analyticsModal")?.classList.add("hidden");
+    }
+
+    function resetSearchAnalytics() {
+      if (!isStaff) return;
+      if (!window.confirm("Clear all recorded search & filter analytics counters?")) return;
+      appData.analytics = {
+        totalSearches: 0,
+        makes: {},
+        models: {},
+        priceRanges: {},
+        keywords: {},
+        enquiries: {}
+      };
+      saveAppData();
+      openAnalyticsModal();
+    }
+
+    // =========================================================================
+    // ENHANCEMENT 3: AUTOMATED SOLD BADGE TOGGLING & FINANCING CALCULATOR
+    // =========================================================================
+    let activeFinancingVehicle = null;
+
+    function toggleVehicleSoldStatus(vehicleId) {
+      if (!isStaff) return;
+      const veh = appData.vehicles.find((v) => v.id === vehicleId);
+      if (!veh) return;
+      const currentlySold = String(veh.status || "").trim().toLowerCase() === "sold";
+      veh.status = currentlySold ? "Available" : "Sold";
+      saveAppData();
+      renderFilterDropdowns();
+      applyFilters();
+    }
+
+    function estimateNairaFromPriceRange(priceRangeStr) {
+      const text = String(priceRangeStr || "").toUpperCase();
+      const matches = text.match(/(\d+(?:\.\d+)?)\s*M/g);
+      if (!matches || !matches.length) return 15000000;
+      const nums = matches.map((m) => parseFloat(m.replace("M", "")) * 1000000).filter((n) => !Number.isNaN(n));
+      if (!nums.length) return 15000000;
+      if (nums.length >= 2) return Math.round((nums[0] + nums[1]) / 2);
+      return Math.round(nums[0]);
+    }
+
+    function formatNaira(amount) {
+      const safe = Math.max(0, Math.round(Number(amount) || 0));
+      return "₦" + safe.toLocaleString("en-NG");
+    }
+
+    function getActiveFinancingApr() {
+      const val = Number(appData.financingApr);
+      return !Number.isNaN(val) && val >= 0 ? val : 18;
+    }
+
+    function populateManagerAprDropdown() {
+      const select = document.getElementById("finApr");
+      if (!select) return;
+      const activeApr = getActiveFinancingApr();
+      const baseOptions = Array.isArray(appData.financingAprOptions) && appData.financingAprOptions.length
+        ? appData.financingAprOptions
+        : [0, 5, 8, 10, 12, 15, 18, 20, 22, 24, 25, 28, 30, 35];
+      const merged = Array.from(new Set([...baseOptions, activeApr]))
+        .map((n) => Number(n))
+        .filter((n) => !Number.isNaN(n) && n >= 0)
+        .sort((a, b) => a - b);
+
+      select.innerHTML =
+        merged.map((rate) => `<option value="${rate}"${rate === activeApr ? " selected" : ""}>${rate}% APR / yr</option>`).join("") +
+        `<option value="__custom__">+ Set Custom APR %...</option>`;
+    }
+
+    function onManagerAprDropdownChange(value) {
+      if (!isStaff) return;
+      if (value === "__custom__") {
+        const raw = (window.prompt("Enter custom annual APR % rate (e.g. 16.5):", String(getActiveFinancingApr())) || "").trim();
+        const parsed = parseFloat(raw);
+        if (!Number.isNaN(parsed) && parsed >= 0 && parsed <= 100) {
+          appData.financingApr = parsed;
+          if (!Array.isArray(appData.financingAprOptions)) appData.financingAprOptions = [];
+          if (!appData.financingAprOptions.includes(parsed)) {
+            appData.financingAprOptions.push(parsed);
+            appData.financingAprOptions.sort((a, b) => a - b);
+          }
+          saveAppData();
+        }
+        populateManagerAprDropdown();
+        recalculateFinancing();
+        return;
+      }
+
+      const numeric = parseFloat(value);
+      if (!Number.isNaN(numeric) && numeric >= 0) {
+        appData.financingApr = numeric;
+        saveAppData();
+      }
+      recalculateFinancing();
+    }
+
+    function syncFinancingRoleUI() {
+      const mgrBox = document.getElementById("finAprManagerControls");
+      const roleHint = document.getElementById("finAprRoleHint");
+      const activeApr = getActiveFinancingApr();
+      const badge = document.getElementById("finAprVisitorBadge");
+      if (badge) badge.textContent = `${activeApr}% / yr`;
+
+      if (isStaff) {
+        mgrBox?.classList.remove("hidden");
+        if (roleHint) roleHint.textContent = "Manager mode: select APR % below";
+        populateManagerAprDropdown();
+      } else {
+        mgrBox?.classList.add("hidden");
+        if (roleHint) roleHint.textContent = "Fixed showroom rate (set by manager)";
+      }
+    }
+
+    function openFinancingModal(vehicleId) {
+      const veh = appData.vehicles.find((v) => v.id === vehicleId);
+      if (!veh) return;
+      activeFinancingVehicle = veh;
+
+      const trimLabel = String(veh.trim || "").trim();
+      const title = `${veh.year} ${veh.make} ${veh.model}${trimLabel ? ` ${trimLabel}` : ""}`;
+      document.getElementById("finVehicleTitle").textContent = title;
+      document.getElementById("finVehicleSub").textContent = `Vehicle ID: ${veh.id} • ${veh.condition}${veh.priceRange ? ` • Listed Bracket: ${veh.priceRange}` : ""}`;
+
+      const estimatedPrice = estimateNairaFromPriceRange(veh.priceRange);
+      document.getElementById("finVehiclePrice").value = Math.round(estimatedPrice).toLocaleString("en-NG");
+      document.getElementById("finPriceHint").textContent = veh.priceRange
+        ? `Midpoint of listed bracket (${veh.priceRange}). Adjust to exact negotiated price.`
+        : "Enter agreed vehicle price in Naira to calculate monthly installments.";
+
+      syncFinancingRoleUI();
+      recalculateFinancing();
+      document.getElementById("financingModal")?.classList.remove("hidden");
+    }
+
+    function closeFinancingModal() {
+      document.getElementById("financingModal")?.classList.add("hidden");
+    }
+
+    function parseFormattedNaira(rawVal) {
+      const cleaned = String(rawVal ?? "").replace(/[^0-9.]/g, "");
+      const num = parseFloat(cleaned);
+      return Number.isNaN(num) ? 0 : num;
+    }
+
+    function onFinancingPriceInput(inputEl) {
+      if (!inputEl) return;
+      const digitsOnly = String(inputEl.value || "").replace(/[^0-9]/g, "");
+      if (!digitsOnly) {
+        inputEl.value = "";
+        recalculateFinancing();
+        return;
+      }
+      const formatted = Number(digitsOnly).toLocaleString("en-NG");
+      if (inputEl.value !== formatted) {
+        inputEl.value = formatted;
+      }
+      recalculateFinancing();
+    }
+
+    function formatFinancingPriceInput(inputEl) {
+      if (!inputEl) return;
+      const num = Math.max(0, Math.round(parseFormattedNaira(inputEl.value)));
+      inputEl.value = num > 0 ? num.toLocaleString("en-NG") : "0";
+      recalculateFinancing();
+    }
+
+    function recalculateFinancing() {
+      const price = Math.max(0, parseFormattedNaira(document.getElementById("finVehiclePrice")?.value));
+      const downPct = Math.min(90, Math.max(0, Number(document.getElementById("finDownPct")?.value) || 30));
+      const months = Math.max(1, Number(document.getElementById("finMonths")?.value) || 12);
+      const apr = getActiveFinancingApr();
+
+      document.getElementById("finDownPctLabel").textContent = `${downPct}%`;
+      const badge = document.getElementById("finAprVisitorBadge");
+      if (badge) badge.textContent = `${apr}% / yr`;
+
+      const downAmount = price * (downPct / 100);
+      const principal = Math.max(0, price - downAmount);
+      const monthlyRate = apr / 100 / 12;
+
+      let monthlyPayment = 0;
+      if (principal > 0) {
+        if (monthlyRate === 0) {
+          monthlyPayment = principal / months;
+        } else {
+          const factor = Math.pow(1 + monthlyRate, months);
+          monthlyPayment = (principal * monthlyRate * factor) / (factor - 1);
+        }
+      }
+
+      const totalPayable = downAmount + monthlyPayment * months;
+
+      document.getElementById("finMonthlyOutput").textContent = formatNaira(monthlyPayment);
+      document.getElementById("finDownAmountOutput").textContent = formatNaira(downAmount);
+      document.getElementById("finPrincipalOutput").textContent = formatNaira(principal);
+      document.getElementById("finTotalOutput").textContent = formatNaira(totalPayable);
+
+      const waBtn = document.getElementById("finWhatsappBtn");
+      if (waBtn && activeFinancingVehicle) {
+        const v = activeFinancingVehicle;
+        const trimLabel = String(v.trim || "").trim();
+        const title = `${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}`;
+        const msg = `Hello ABM Kabara Motors, I used your installment estimator for ${title} [Vehicle ID: ${v.id}]:
+• Vehicle Price: ${formatNaira(price)}
+• Down Payment (${downPct}%): ${formatNaira(downAmount)}
+• Tenor: ${months} months @ ${apr}% APR
+• Est. Monthly Payment: ${formatNaira(monthlyPayment)}
+Please confirm financing availability.`;
+        waBtn.href = buildWhatsappLink(appData.primaryWhatsapp, msg);
+      }
+    }
 
     // INITIALIZE PAGE
     document.addEventListener("DOMContentLoaded", () => {
