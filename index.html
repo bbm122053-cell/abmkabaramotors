@@ -97,11 +97,7 @@
         <a href="#about" class="hover:text-[#E5C158] transition">About</a>
         <a href="#contact" class="hover:text-[#E5C158] transition">Contact</a>
       </nav>
-
-      <a id="mobileWhatsappLink" href="https://wa.me/2348166862712" target="_blank" rel="noopener noreferrer" class="md:hidden text-xs gold-bg font-semibold px-3 py-1.5 rounded-md shrink-0">
-        WhatsApp
-      </a>
-    </div>
+</div>
   </header>
 
   <!-- HERO SECTION (CENTRALISED) -->
@@ -124,10 +120,7 @@
         <a href="#business-lines" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
           Explore Business Lines
         </a>
-        <a id="heroWhatsappBtn" href="https://wa.me/2348166862712" target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
-          Chat us on WhatsApp
-        </a>
-      </div>
+</div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-6 border-t border-gray-800">
         <div>
@@ -428,17 +421,21 @@
     </div>
   </section>
 
-  <!-- BOTTOM BANNER (COMPACT HALF HEIGHT: STATUS + LOGIN / LOGOUT) -->
-  <footer class="border-t border-gray-800 py-4 px-4 bg-[#0b0d10]">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-      <div>
-        &copy; 2026 <span class="royal-gold-title font-semibold">ABM</span> Kabara <span class="royal-gold-title font-semibold">Motors</span> Ltd. All rights reserved.
-      </div>
-      <div class="flex items-center gap-3">
-        <span id="footerCloudStatus" class="px-2.5 py-1 rounded-full bg-red-950/80 text-red-400 border border-red-700/50 font-semibold">
+  <!-- BOTTOM BANNER (MINIMIZED TO STATUS + LOGIN / LOGOUT + COPYRIGHT) -->
+  <footer class="py-2 px-3 bg-transparent pointer-events-none">
+    <div class="max-w-7xl mx-auto relative flex items-center justify-end min-h-[36px]">
+      <span class="pointer-events-auto absolute left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-[#0b0d10]/95 border border-gray-800/80 text-xs font-medium whitespace-nowrap">
+        <span class="royal-gold-title">&copy; 2026 ABM</span>
+        <span class="text-white">Kabara</span>
+        <span class="royal-gold-title">Motors</span>
+        <span class="text-white">Ltd.</span>
+        <span class="royal-gold-title">All rights reserved.</span>
+      </span>
+      <div class="pointer-events-auto inline-flex items-center gap-2 bg-[#0b0d10]/95 border border-gray-800/80 rounded-lg px-2.5 py-1.5 text-xs">
+        <span id="footerCloudStatus" class="px-2.5 py-1 rounded-md bg-red-950/80 text-red-400 border border-red-700/50 font-semibold">
           Local browser
         </span>
-        <button id="footerAuthBtn" type="button" onclick="handleTopAuthButton()" class="gold-bg font-bold px-3.5 py-1.5 rounded-md transition cursor-pointer">
+        <button id="footerAuthBtn" type="button" onclick="handleTopAuthButton()" class="gold-bg font-bold px-2.5 py-1 rounded-md transition cursor-pointer">
           Login
         </button>
       </div>
@@ -1687,14 +1684,10 @@
       const aboutEl = document.getElementById("aboutWhatsappSummary");
       const contactSumEl = document.getElementById("contactWhatsappSummary");
       const contactBtn = document.getElementById("contactWhatsappBtn");
-      const heroBtn = document.getElementById("heroWhatsappBtn");
-      const mobileBtn = document.getElementById("mobileWhatsappLink");
 
       if (aboutEl) aboutEl.textContent = formatted;
       if (contactSumEl) contactSumEl.textContent = `${formatted} — Open daily 09:00 – 18:00 hrs.`;
       if (contactBtn) contactBtn.href = buildWhatsappLink(digits, "Hello ABM Kabara Motors, I would like to enquire about your vehicles.");
-      if (heroBtn) heroBtn.href = buildWhatsappLink(digits, "Hello ABM Kabara Motors, I would like to chat with you.");
-      if (mobileBtn) mobileBtn.href = buildWhatsappLink(digits, "Hello ABM Kabara Motors");
     }
 
     function renderSocials() {
@@ -2140,13 +2133,8 @@
             <div class="px-5 pb-5 pt-2 space-y-2.5">
               <div class="flex flex-wrap items-center gap-2">
                 <a href="${waUrl}" onclick="trackVehicleWhatsappClick('${escapeHtml(v.id)}')" target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-3.5 py-2 rounded-lg text-xs transition">
-                  ${isSold ? "Enquire Similar on WhatsApp" : "Price Enquiry on WhatsApp"}
+                  ${isSold ? "Enquire Similar on WhatsApp" : "Price Enquiry"}
                 </a>
-                ${!isSold ? `
-                  <button type="button" onclick="openFinancingModal('${escapeHtml(v.id)}')" class="px-3 py-2 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/35 text-xs font-semibold transition cursor-pointer">
-                    Installment Plan
-                  </button>
-                ` : ""}
               </div>
               ${isStaff ? `
                 <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-800/80">
