@@ -97,7 +97,7 @@
         <a href="#about" class="hover:text-[#E5C158] transition">About</a>
         <a href="#contact" class="hover:text-[#E5C158] transition">Contact</a>
       </nav>
-</div>
+    </div>
   </header>
 
   <!-- HERO SECTION (CENTRALISED) -->
@@ -120,7 +120,7 @@
         <a href="#business-lines" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
           Explore Business Lines
         </a>
-</div>
+      </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-6 border-t border-gray-800">
         <div>
@@ -171,7 +171,7 @@
           type="text"
           id="searchInput"
           oninput="applyFilters()"
-          placeholder="Search make, model, trim, year, engine, cylinder, load, color, price or fuel..."
+          placeholder="Search make, model, trim, year, engine, cylinder, chassis, mileage, load, color, price or fuel..."
           class="w-full bg-[#0b0d10] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white text-center placeholder-gray-500 gold-focus"
         />
       </div>
@@ -280,6 +280,22 @@
 
           <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
             <div class="flex items-center justify-between">
+              <label for="chassisSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Chassis / VIN</label>
+              <span class="text-[11px] text-gray-400" id="activeChassisLabel">All</span>
+            </div>
+            <select id="chassisSelect" onchange="onFilterDropdownChange('chassis', this.value)" class="clean-dropdown"></select>
+          </div>
+
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="mileageSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Mileage</label>
+              <span class="text-[11px] text-gray-400" id="activeMileageLabel">All</span>
+            </div>
+            <select id="mileageSelect" onchange="onFilterDropdownChange('mileage', this.value)" class="clean-dropdown"></select>
+          </div>
+
+          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
               <label for="statusSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Status</label>
               <span class="text-[11px] text-gray-400" id="activeStatusLabel">All</span>
             </div>
@@ -299,7 +315,7 @@
             onclick="toggleMoreFilters()"
             class="px-3.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer"
           >
-            More Filters (9)
+            More Filters (11)
           </button>
           <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-gray-400 hover:text-white underline cursor-pointer">
             Reset Filters
@@ -374,11 +390,21 @@
         <p class="text-xs font-bold tracking-widest uppercase gold-text mb-2">ABOUT US</p>
         <h2 class="text-3xl font-bold text-white mb-4">ABM Kabara Motors Ltd.</h2>
         <p class="text-gray-300 leading-relaxed mb-6">
-          ABM Kabara Motors Ltd. is a trusted automotive dealership in Kabara, Kano State, Nigeria, providing inspected Brand New, Tokunbo, and Nigerian Used vehicles alongside dedicated business divisions. We operate daily from 09:00 – 18:00 hrs with transparent listings, multi-angle photo checks, and direct customer support.
+          ABM Kabara Motors Ltd. is a trusted automotive dealership at No. 3 Obasanjo Road, Kofar Nassarawa, Kano 700103, Kano, Nigeria, providing inspected Brand New, Tokunbo, and Nigerian Used vehicles alongside dedicated business divisions. We operate daily from 09:00 – 18:00 hrs with transparent listings, multi-angle photo checks, and direct customer support.
         </p>
         <div class="card-bg rounded-xl p-5 space-y-2.5 text-sm">
           <p class="text-gray-400"><strong class="text-white">Showroom Hours:</strong> Daily, 09:00 – 18:00 hrs</p>
-          <p class="text-gray-400"><strong class="text-white">Location:</strong> Kabara, Kano State, Nigeria</p>
+          <p class="text-gray-400">
+            <strong class="text-white">Location:</strong> No. 3 Obasanjo Road, Kofar Nassarawa, Kano 700103, Kano
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=No.+3+Obasanjo+Road%2C+Kofar+Nassarawa%2C+Kano+700103%2C+Kano"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ml-2 text-xs font-bold gold-text underline"
+            >
+              Get Directions &rarr;
+            </a>
+          </p>
           <p class="text-gray-400"><strong class="text-white">Inspection Policy:</strong> Multi-angle gallery viewing, enlarged photo inspection &amp; engine checks</p>
           <p class="text-gray-400"><strong class="text-white">Primary WhatsApp Line:</strong> <span id="aboutWhatsappSummary">+234 816 686 2712</span></p>
         </div>
@@ -404,9 +430,31 @@
             </a>
           </div>
 
-          <div class="card-bg rounded-xl p-5">
-            <h3 class="text-base font-bold text-white mb-1">Location</h3>
-            <p class="text-sm text-gray-300">Kabara, Kano, Nigeria — Visit our showroom or message us for live vehicle &amp; product availability.</p>
+          <div class="card-bg rounded-xl p-5 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white mb-1">Location</h3>
+                <p class="text-sm text-gray-300">No. 3 Obasanjo Road, Kofar Nassarawa, Kano 700103, Kano</p>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=No.+3+Obasanjo+Road%2C+Kofar+Nassarawa%2C+Kano+700103%2C+Kano"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 gold-bg text-xs font-bold px-3.5 py-2 rounded-md transition shrink-0"
+              >
+                Get Directions
+              </a>
+            </div>
+
+            <div class="w-full h-52 rounded-lg overflow-hidden border border-gray-800 bg-[#0b0d10]">
+              <iframe
+                title="ABM Kabara Motors Showroom Map"
+                src="https://maps.google.com/maps?q=No.%203%20Obasanjo%20Road%2C%20Kofar%20Nassarawa%2C%20Kano%20700103%2C%20Kano&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
           </div>
 
           <div class="card-bg rounded-xl p-5">
@@ -421,17 +469,30 @@
     </div>
   </section>
 
-  <!-- BOTTOM BANNER (MINIMIZED TO STATUS + LOGIN / LOGOUT + COPYRIGHT) -->
-  <footer class="py-2 px-3 bg-transparent pointer-events-none">
-    <div class="max-w-7xl mx-auto relative flex items-center justify-end min-h-[36px]">
-      <span class="pointer-events-auto absolute left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-[#0b0d10]/95 border border-gray-800/80 text-xs font-medium whitespace-nowrap">
+  <!-- FOOTER & LEGAL LINKS -->
+  <footer class="py-3 px-4 border-t border-gray-800/80 bg-[#0b0d10]/95 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="font-medium text-center sm:text-left">
         <span class="royal-gold-title">&copy; 2026 ABM</span>
         <span class="text-white">Kabara</span>
         <span class="royal-gold-title">Motors</span>
         <span class="text-white">Ltd.</span>
         <span class="royal-gold-title">All rights reserved.</span>
       </span>
-      <div class="pointer-events-auto inline-flex items-center gap-2 bg-[#0b0d10]/95 border border-gray-800/80 rounded-lg px-2.5 py-1.5 text-xs">
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-gray-400">
+        <button type="button" onclick="openLegalModal('terms')" class="hover:text-[#E5C158] underline cursor-pointer">
+          Terms of Sale
+        </button>
+        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-[#E5C158] underline cursor-pointer">
+          Privacy Policy
+        </button>
+        <button type="button" onclick="openLegalModal('duty')" class="hover:text-[#E5C158] underline cursor-pointer">
+          Custom Duty &amp; Documentation Guarantee
+        </button>
+      </div>
+
+      <div class="inline-flex items-center gap-2">
         <span id="footerCloudStatus" class="px-2.5 py-1 rounded-md bg-red-950/80 text-red-400 border border-red-700/50 font-semibold">
           Local browser
         </span>
@@ -441,6 +502,58 @@
       </div>
     </div>
   </footer>
+
+  <!-- LEGAL INFO MODAL -->
+  <div id="legalModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target.id==='legalModal') closeLegalModal()">
+    <div class="card-bg rounded-2xl max-w-xl w-full p-6 space-y-4 my-8 border border-[#D4AF37]/40">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-3 gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">ABM KABARA MOTORS LTD.</span>
+          <h3 id="legalModalTitle" class="text-xl font-bold text-white"></h3>
+        </div>
+        <button type="button" onclick="closeLegalModal()" class="text-gray-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <!-- READ VIEW (VISITORS & STAFF) -->
+      <div id="legalModalReadView" class="space-y-4">
+        <div id="legalModalBody" class="text-sm text-gray-300 space-y-3 leading-relaxed"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gray-800">
+          <button id="editLegalPolicyBtn" type="button" onclick="enterLegalEditMode()" class="hidden px-3.5 py-2 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer">
+            Edit Policy Text
+          </button>
+          <button type="button" onclick="closeLegalModal()" class="gold-bg px-4 py-2 rounded-lg text-xs font-bold cursor-pointer ml-auto">Close</button>
+        </div>
+      </div>
+
+      <!-- EDIT VIEW (STAFF MODE ONLY) -->
+      <form id="legalModalEditForm" onsubmit="saveLegalPolicy(event)" class="hidden space-y-4">
+        <div>
+          <label for="legalEditTitleInput" class="block text-xs font-semibold text-gray-300 mb-1">Policy Title</label>
+          <input id="legalEditTitleInput" type="text" required class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2 text-sm text-white font-semibold gold-focus" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="legalEditParagraphsInput" class="block text-xs font-semibold text-gray-300">Policy Paragraphs</label>
+            <span class="text-[11px] text-gray-400">Separate paragraphs with a blank line</span>
+          </div>
+          <textarea id="legalEditParagraphsInput" rows="7" required class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-gray-200 leading-relaxed gold-focus"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gray-800">
+          <button type="button" onclick="resetLegalPolicyToDefault()" class="px-3.5 py-2 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-200 border border-red-700/40 text-xs font-semibold transition cursor-pointer">
+            Reset to Default
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="cancelLegalEditMode()" class="px-3.5 py-2 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-gray-300 text-xs font-semibold transition cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" class="gold-bg px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
+              Save Policy
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- VEHICLE EDITOR MODAL (STAFF) -->
   <div id="vehicleEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -577,6 +690,30 @@
             </div>
           </div>
           <select id="vehColor" onchange="onEditorColorChange(this.value)" class="clean-dropdown"></select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="vehChassis" class="block text-xs font-semibold text-gray-300">Chassis / VIN (Optional)</label>
+            <div class="flex items-center gap-2 text-[11px]">
+              <button type="button" onclick="editSelectedChassis()" class="text-[#E5C158] hover:underline font-semibold cursor-pointer" title="Rename selected chassis / VIN option">Edit</button>
+              <span class="text-gray-600">|</span>
+              <button type="button" onclick="removeSelectedChassis()" class="text-red-400 hover:underline font-semibold cursor-pointer" title="Remove selected chassis / VIN option from list">Remove</button>
+            </div>
+          </div>
+          <select id="vehChassis" onchange="onEditorChassisChange(this.value)" class="clean-dropdown"></select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="vehMileage" class="block text-xs font-semibold text-gray-300">Mileage (Optional)</label>
+            <div class="flex items-center gap-2 text-[11px]">
+              <button type="button" onclick="editSelectedMileage()" class="text-[#E5C158] hover:underline font-semibold cursor-pointer" title="Rename selected mileage option">Edit</button>
+              <span class="text-gray-600">|</span>
+              <button type="button" onclick="removeSelectedMileage()" class="text-red-400 hover:underline font-semibold cursor-pointer" title="Remove selected mileage option from list">Remove</button>
+            </div>
+          </div>
+          <select id="vehMileage" onchange="onEditorMileageChange(this.value)" class="clean-dropdown"></select>
         </div>
 
         <div>
@@ -801,93 +938,6 @@
     </div>
   </div>
 
-  <!-- FINANCING & INSTALLMENT CALCULATOR MODAL (VISITORS & STAFF) -->
-  <div id="financingModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target.id==='financingModal') closeFinancingModal()">
-    <div class="card-bg rounded-2xl max-w-xl w-full p-6 space-y-4 my-8 border border-[#D4AF37]/40">
-      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">FINANCING &amp; INSTALLMENT ESTIMATOR</span>
-          <h3 id="finVehicleTitle" class="text-xl font-bold text-white">Vehicle Payment Plan</h3>
-          <p id="finVehicleSub" class="text-xs text-gray-400 mt-0.5"></p>
-        </div>
-        <button type="button" onclick="closeFinancingModal()" class="text-gray-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div class="sm:col-span-2">
-          <label for="finVehiclePrice" class="block text-xs font-semibold text-gray-300 mb-1">Estimated Vehicle Price (₦ Naira)</label>
-          <input id="finVehiclePrice" type="text" inputmode="numeric" value="15,000,000" oninput="onFinancingPriceInput(this)" onblur="formatFinancingPriceInput(this)" class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2 text-sm text-white font-semibold gold-focus" />
-          <p id="finPriceHint" class="text-[11px] text-gray-400 mt-1">Auto-estimated from vehicle bracket; adjust to exact agreed price.</p>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="finDownPct" class="text-xs font-semibold text-gray-300">Down Payment (%)</label>
-            <span id="finDownPctLabel" class="text-xs font-bold gold-text">30%</span>
-          </div>
-          <input id="finDownPct" type="range" min="10" max="80" step="5" value="30" oninput="recalculateFinancing()" class="w-full accent-[#D4AF37] cursor-pointer" />
-        </div>
-
-        <div>
-          <label for="finMonths" class="block text-xs font-semibold text-gray-300 mb-1">Repayment Tenor</label>
-          <select id="finMonths" onchange="recalculateFinancing()" class="clean-dropdown">
-            <option value="6">6 Months</option>
-            <option value="12" selected>12 Months (1 Year)</option>
-            <option value="18">18 Months</option>
-            <option value="24">24 Months (2 Years)</option>
-            <option value="36">36 Months (3 Years)</option>
-            <option value="48">48 Months (4 Years)</option>
-          </select>
-        </div>
-
-        <div class="sm:col-span-2 bg-[#0e1116] border border-gray-800 rounded-xl p-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <label for="finApr" class="block text-xs font-semibold text-gray-300">Annual Interest Rate (APR %)</label>
-              <span id="finAprRoleHint" class="text-[11px] text-gray-400">Set by showroom manager</span>
-            </div>
-            <span id="finAprVisitorBadge" class="px-3 py-1.5 rounded-lg bg-[#151a22] border border-[#D4AF37]/40 text-xs font-bold gold-text">18% / yr</span>
-          </div>
-          <div id="finAprManagerControls" class="hidden mt-2.5 pt-2.5 border-t border-gray-800">
-            <label for="finApr" class="block text-[11px] font-bold uppercase tracking-wider gold-text mb-1">Manager Rate Selection (Saved Live)</label>
-            <select id="finApr" onchange="onManagerAprDropdownChange(this.value)" class="clean-dropdown"></select>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-[#0e1116] border border-[#D4AF37]/35 rounded-xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between border-b border-gray-800 pb-2.5">
-          <span class="text-xs text-gray-400">Estimated Monthly Installment</span>
-          <strong id="finMonthlyOutput" class="text-2xl font-extrabold gold-text">₦0</strong>
-        </div>
-        <div class="grid grid-cols-3 gap-2 text-xs">
-          <div>
-            <span class="text-gray-500 block">Down Payment</span>
-            <strong id="finDownAmountOutput" class="text-white">₦0</strong>
-          </div>
-          <div>
-            <span class="text-gray-500 block">Financed Balance</span>
-            <strong id="finPrincipalOutput" class="text-white">₦0</strong>
-          </div>
-          <div>
-            <span class="text-gray-500 block">Total Payable</span>
-            <strong id="finTotalOutput" class="text-white">₦0</strong>
-          </div>
-        </div>
-        <p class="text-[11px] text-gray-400 pt-1">
-          *Indicative estimate only. Final installment terms are subject to showroom verification and partner financing approval.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-gray-800">
-        <button type="button" onclick="closeFinancingModal()" class="px-4 py-2 text-xs text-gray-300 hover:text-white cursor-pointer">Close</button>
-        <a id="finWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-4 py-2.5 rounded-lg text-xs transition">
-          Request This Installment Plan on WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-
   <!-- STAFF AUTHORIZED LOGIN MODAL -->
   <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <form id="authForm" onsubmit="loginStaff(event)" class="card-bg rounded-xl max-w-md w-full p-6 space-y-4 border border-[#D4AF37]/40">
@@ -950,6 +1000,20 @@
       "10 ton"
     ];
     const DEFAULT_CYLINDERS = ["V4", "V6", "V8", "V12"];
+    const DEFAULT_CHASSIS_TYPES = [
+      "Verified VIN / Clean Title",
+      "Duty Paid & Verified",
+      "VIN Available on Request",
+      "Factory Clean Chassis"
+    ];
+    const DEFAULT_MILEAGE_RANGES = [
+      "Zero Mileage (0 km)",
+      "Under 30,000 km",
+      "30,000 – 60,000 km",
+      "60,000 – 100,000 km",
+      "100,000 – 150,000 km",
+      "150,000+ km"
+    ];
     const DEFAULT_PRICE_RANGES = [
       "₦5M – ₦10M",
       "₦10M – ₦15M",
@@ -959,6 +1023,163 @@
       "₦40M – ₦50M",
       "₦50M+"
     ];
+
+    const DEFAULT_LEGAL_PAGES = {
+      terms: {
+        title: "Terms of Sale",
+        paragraphs: [
+          "All vehicles listed on ABM Kabara Motors Ltd. are subject to prior sale and physical inspection at our showroom (No. 3 Obasanjo Road, Kofar Nassarawa, Kano 700103, Kano).",
+          "Price guides shown on listings are indicative and negotiable upon confirmation with our sales team. Vehicles are sold on an inspected basis unless a written pre-delivery agreement states otherwise."
+        ]
+      },
+      privacy: {
+        title: "Privacy Policy",
+        paragraphs: [
+          "ABM Kabara Motors Ltd. respects your privacy. Details shared via WhatsApp or showroom enquiries are used solely to respond to vehicle availability, inspection requests, and customer support.",
+          "We do not sell or rent customer contact details to third-party marketers."
+        ]
+      },
+      duty: {
+        title: "Custom Duty & Documentation Guarantee",
+        paragraphs: [
+          "We guarantee transparent, verifiable customs clearance and accompanying vehicle documentation for qualifying imported units sold through ABM Kabara Motors Ltd.",
+          "Buyers may request documentation verification before completing payment at our Kano showroom."
+        ]
+      }
+    };
+
+    function normalizeLegalPages(rawPages) {
+      const source = rawPages && typeof rawPages === "object" ? rawPages : {};
+      const result = {};
+      Object.keys(DEFAULT_LEGAL_PAGES).forEach((key) => {
+        const def = DEFAULT_LEGAL_PAGES[key];
+        const item = source[key];
+        if (item && typeof item === "object") {
+          const cleanTitle = String(item.title || "").trim() || def.title;
+          let cleanParagraphs = [];
+          if (Array.isArray(item.paragraphs)) {
+            cleanParagraphs = item.paragraphs.map((p) => String(p || "").trim()).filter(Boolean);
+          } else if (typeof item.html === "string" && item.html.trim()) {
+            const matches = Array.from(item.html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi))
+              .map((m) => m[1].replace(/<[^>]+>/g, "").trim())
+              .filter(Boolean);
+            cleanParagraphs = matches.length ? matches : [item.html.replace(/<[^>]+>/g, "").trim()].filter(Boolean);
+          }
+          result[key] = {
+            title: cleanTitle,
+            paragraphs: cleanParagraphs.length ? cleanParagraphs : [...def.paragraphs]
+          };
+        } else {
+          result[key] = {
+            title: def.title,
+            paragraphs: [...def.paragraphs]
+          };
+        }
+      });
+      return result;
+    }
+
+    let activeLegalPolicyKey = null;
+
+    function getLegalPolicyEntry(key) {
+      if (!DEFAULT_LEGAL_PAGES[key]) return null;
+      if (!appData.legalPages || typeof appData.legalPages !== "object") {
+        appData.legalPages = normalizeLegalPages(null);
+      }
+      if (!appData.legalPages[key]) {
+        appData.legalPages[key] = structuredClone(DEFAULT_LEGAL_PAGES[key]);
+      }
+      return appData.legalPages[key];
+    }
+
+    function renderLegalModalReadView(key) {
+      const page = getLegalPolicyEntry(key);
+      if (!page) return;
+      document.getElementById("legalModalTitle").textContent = page.title;
+      const bodyEl = document.getElementById("legalModalBody");
+      if (bodyEl) {
+        bodyEl.innerHTML = page.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+      }
+      const editBtn = document.getElementById("editLegalPolicyBtn");
+      if (editBtn) {
+        editBtn.classList.toggle("hidden", !isStaff);
+      }
+      document.getElementById("legalModalReadView")?.classList.remove("hidden");
+      document.getElementById("legalModalEditForm")?.classList.add("hidden");
+    }
+
+    function openLegalModal(key) {
+      if (!DEFAULT_LEGAL_PAGES[key]) return;
+      activeLegalPolicyKey = key;
+      renderLegalModalReadView(key);
+      document.getElementById("legalModal")?.classList.remove("hidden");
+    }
+
+    function enterLegalEditMode() {
+      if (!isStaff || !activeLegalPolicyKey) return;
+      const page = getLegalPolicyEntry(activeLegalPolicyKey);
+      if (!page) return;
+      document.getElementById("legalEditTitleInput").value = page.title;
+      document.getElementById("legalEditParagraphsInput").value = page.paragraphs.join("\n\n");
+      document.getElementById("legalModalReadView")?.classList.add("hidden");
+      document.getElementById("legalModalEditForm")?.classList.remove("hidden");
+    }
+
+    function cancelLegalEditMode() {
+      if (!activeLegalPolicyKey) return;
+      renderLegalModalReadView(activeLegalPolicyKey);
+    }
+
+    function saveLegalPolicy(event) {
+      if (event) event.preventDefault();
+      if (!isStaff || !activeLegalPolicyKey) return;
+      const def = DEFAULT_LEGAL_PAGES[activeLegalPolicyKey];
+      if (!def) return;
+
+      const rawTitle = String(document.getElementById("legalEditTitleInput")?.value || "").trim();
+      const rawBody = String(document.getElementById("legalEditParagraphsInput")?.value || "");
+      const paragraphs = rawBody
+        .split(/\n\s*\n+/)
+        .map((chunk) => chunk.replace(/\s*\n\s*/g, " ").trim())
+        .filter(Boolean);
+
+      if (!paragraphs.length) return;
+
+      if (!appData.legalPages || typeof appData.legalPages !== "object") {
+        appData.legalPages = normalizeLegalPages(null);
+      }
+      appData.legalPages[activeLegalPolicyKey] = {
+        title: rawTitle || def.title,
+        paragraphs
+      };
+
+      saveAppData();
+      renderLegalModalReadView(activeLegalPolicyKey);
+    }
+
+    function resetLegalPolicyToDefault() {
+      if (!isStaff || !activeLegalPolicyKey) return;
+      const def = DEFAULT_LEGAL_PAGES[activeLegalPolicyKey];
+      if (!def) return;
+
+      if (!appData.legalPages || typeof appData.legalPages !== "object") {
+        appData.legalPages = normalizeLegalPages(null);
+      }
+      appData.legalPages[activeLegalPolicyKey] = {
+        title: def.title,
+        paragraphs: [...def.paragraphs]
+      };
+
+      saveAppData();
+      renderLegalModalReadView(activeLegalPolicyKey);
+    }
+
+    function closeLegalModal() {
+      document.getElementById("legalModal")?.classList.add("hidden");
+      document.getElementById("legalModalReadView")?.classList.remove("hidden");
+      document.getElementById("legalModalEditForm")?.classList.add("hidden");
+      activeLegalPolicyKey = null;
+    }
 
     function normalizeBodyTypeName(bodyName) {
       const clean = String(bodyName || "").trim();
@@ -1021,8 +1242,7 @@
         enquiries: {}
       },
       primaryWhatsapp: "2348166862712",
-      financingApr: 18,
-      financingAprOptions: [0, 5, 8, 10, 12, 15, 18, 20, 22, 24, 25, 28, 30, 35],
+      legalPages: normalizeLegalPages(null),
       bodyTypes: [...DEFAULT_BODY_TYPES],
       fuelTypes: [...DEFAULT_FUEL_TYPES],
       trimTypes: [...DEFAULT_TRIMS],
@@ -1030,6 +1250,8 @@
       engineCapacities: [...DEFAULT_ENGINE_CAPACITIES],
       loadCapacities: [...DEFAULT_LOAD_CAPACITIES],
       cylinderTypes: [...DEFAULT_CYLINDERS],
+      chassisTypes: [...DEFAULT_CHASSIS_TYPES],
+      mileageRanges: [...DEFAULT_MILEAGE_RANGES],
       priceRanges: [...DEFAULT_PRICE_RANGES],
       catalog: structuredClone(DEFAULT_VEHICLE_CATALOG),
       vehicles: [
@@ -1208,6 +1430,8 @@
         engineCapacity: String(v.engineCapacity || v.engine_capacity || "").trim(),
         loadCapacity: String(v.loadCapacity || v.load_capacity || v.weightCapacity || "").trim(),
         cylinder: String(v.cylinder || v.cylinders || "").trim(),
+        chassis: String(v.chassis || v.chassisNumber || v.vin || "").trim(),
+        mileage: String(v.mileage || v.odometer || "").trim(),
         color: String(v.color || v.exteriorColor || "").trim(),
         priceRange: String(v.priceRange || v.price_range || "").trim()
       }));
@@ -1234,6 +1458,12 @@
       const cylinderTypes = Array.isArray(parsed.cylinderTypes) && parsed.cylinderTypes.length
         ? mergeStringList(parsed.cylinderTypes, vehicles.map((v) => v.cylinder))
         : mergeStringList(DEFAULT_CYLINDERS, vehicles.map((v) => v.cylinder));
+      const chassisTypes = Array.isArray(parsed.chassisTypes) && parsed.chassisTypes.length
+        ? mergeStringList(parsed.chassisTypes, vehicles.map((v) => v.chassis))
+        : mergeStringList(DEFAULT_CHASSIS_TYPES, vehicles.map((v) => v.chassis));
+      const mileageRanges = Array.isArray(parsed.mileageRanges) && parsed.mileageRanges.length
+        ? mergeStringList(parsed.mileageRanges, vehicles.map((v) => v.mileage))
+        : mergeStringList(DEFAULT_MILEAGE_RANGES, vehicles.map((v) => v.mileage));
       const priceRanges = mergeStringList(
         DEFAULT_PRICE_RANGES,
         [...(Array.isArray(parsed.priceRanges) ? parsed.priceRanges : []), ...vehicles.map((v) => v.priceRange)]
@@ -1265,10 +1495,7 @@
         lastUpdated: Number(parsed.lastUpdated) || 0,
         analytics: normalizedAnalytics,
         primaryWhatsapp: parsed.primaryWhatsapp || DEFAULT_DATA.primaryWhatsapp,
-        financingApr: parsed.financingApr !== undefined && !Number.isNaN(Number(parsed.financingApr)) ? Number(parsed.financingApr) : 18,
-        financingAprOptions: Array.isArray(parsed.financingAprOptions) && parsed.financingAprOptions.length
-          ? parsed.financingAprOptions.map((n) => Number(n)).filter((n) => !Number.isNaN(n)).sort((a, b) => a - b)
-          : [0, 5, 8, 10, 12, 15, 18, 20, 22, 24, 25, 28, 30, 35],
+        legalPages: normalizeLegalPages(parsed.legalPages),
         bodyTypes,
         fuelTypes,
         trimTypes,
@@ -1276,6 +1503,8 @@
         engineCapacities,
         loadCapacities,
         cylinderTypes,
+        chassisTypes,
+        mileageRanges,
         priceRanges,
         catalog,
         vehicles,
@@ -1433,6 +1662,8 @@
       engineCapacity: "All",
       loadCapacity: "All",
       cylinder: "All",
+      chassis: "All",
+      mileage: "All",
       priceRange: "All",
       status: "All"
     };
@@ -1450,6 +1681,8 @@
     let lastSelectedEditorEngineCapacity = "";
     let lastSelectedEditorLoadCapacity = "";
     let lastSelectedEditorCylinder = "";
+    let lastSelectedEditorChassis = "";
+    let lastSelectedEditorMileage = "";
     let lastSelectedEditorColor = "";
     let lastSelectedEditorPriceRange = "";
 
@@ -1647,7 +1880,9 @@
       applyFilters();
       renderBusinessLines();
       renderSocials();
-      syncFinancingRoleUI();
+      if (activeLegalPolicyKey && !document.getElementById("legalModal")?.classList.contains("hidden")) {
+        renderLegalModalReadView(activeLegalPolicyKey);
+      }
     }
 
     function resetSavedData() {
@@ -1789,6 +2024,8 @@
       { key: "engineCapacity", field: "engineCapacity", selectId: "engineCapacitySelect", labelId: "activeEngineCapacityLabel", allLabel: "All Engine Capacities" },
       { key: "loadCapacity", field: "loadCapacity", selectId: "loadCapacitySelect", labelId: "activeLoadCapacityLabel", allLabel: "All Load Capacities" },
       { key: "cylinder", field: "cylinder", selectId: "cylinderSelect", labelId: "activeCylinderLabel", allLabel: "All Cylinders" },
+      { key: "chassis", field: "chassis", selectId: "chassisSelect", labelId: "activeChassisLabel", allLabel: "All Chassis / VIN" },
+      { key: "mileage", field: "mileage", selectId: "mileageSelect", labelId: "activeMileageLabel", allLabel: "All Mileages" },
       { key: "priceRange", field: "priceRange", selectId: "priceRangeSelect", labelId: "activePriceRangeLabel", allLabel: "All Price Ranges" },
       { key: "status", field: "status", selectId: "statusSelect", labelId: "activeStatusLabel", allLabel: "All Statuses" }
     ];
@@ -1846,6 +2083,20 @@
         return mergeStringList(
           appData.cylinderTypes || DEFAULT_CYLINDERS,
           appData.vehicles.map((v) => v.cylinder)
+        );
+      }
+
+      if (field === "chassis") {
+        return mergeStringList(
+          appData.chassisTypes || DEFAULT_CHASSIS_TYPES,
+          appData.vehicles.map((v) => v.chassis)
+        );
+      }
+
+      if (field === "mileage") {
+        return mergeStringList(
+          appData.mileageRanges || DEFAULT_MILEAGE_RANGES,
+          appData.vehicles.map((v) => v.mileage)
         );
       }
 
@@ -1945,6 +2196,8 @@
         if (selectedFilters.engineCapacity !== "All" && String(v.engineCapacity || "").toLowerCase() !== selectedFilters.engineCapacity.toLowerCase()) return false;
         if (selectedFilters.loadCapacity !== "All" && String(v.loadCapacity || "").toLowerCase() !== selectedFilters.loadCapacity.toLowerCase()) return false;
         if (selectedFilters.cylinder !== "All" && String(v.cylinder || "").toLowerCase() !== selectedFilters.cylinder.toLowerCase()) return false;
+        if (selectedFilters.chassis !== "All" && String(v.chassis || "").toLowerCase() !== selectedFilters.chassis.toLowerCase()) return false;
+        if (selectedFilters.mileage !== "All" && String(v.mileage || "").toLowerCase() !== selectedFilters.mileage.toLowerCase()) return false;
         if (selectedFilters.priceRange !== "All" && String(v.priceRange || "").toLowerCase() !== selectedFilters.priceRange.toLowerCase()) return false;
         if (selectedFilters.status !== "All" && String(v.status).toLowerCase() !== selectedFilters.status.toLowerCase()) return false;
 
@@ -1961,6 +2214,8 @@
             v.engineCapacity,
             v.loadCapacity,
             v.cylinder,
+            v.chassis,
+            v.mileage,
             v.color,
             v.priceRange,
             v.status
@@ -1988,6 +2243,8 @@
       "engineCapacity",
       "loadCapacity",
       "cylinder",
+      "chassis",
+      "mileage",
       "status"
     ];
 
@@ -2078,6 +2335,8 @@
         const engineLabel = String(v.engineCapacity || "").trim();
         const loadLabel = String(v.loadCapacity || "").trim();
         const cylinderLabel = String(v.cylinder || "").trim();
+        const chassisLabel = String(v.chassis || "").trim();
+        const mileageLabel = String(v.mileage || "").trim();
         const colorLabel = String(v.color || "").trim();
         const priceRangeLabel = String(v.priceRange || "").trim();
         const title = `${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}`;
@@ -2124,8 +2383,10 @@
                   ${engineLabel ? `<div><span class="text-gray-500">Engine:</span> <strong class="text-white">${escapeHtml(engineLabel)}</strong></div>` : ""}
                   ${cylinderLabel ? `<div><span class="text-gray-500">Cylinder:</span> <strong class="text-white">${escapeHtml(cylinderLabel)}</strong></div>` : ""}
                   ${loadLabel ? `<div><span class="text-gray-500">Load Capacity:</span> <strong class="text-white">${escapeHtml(loadLabel)}</strong></div>` : ""}
+                  ${mileageLabel ? `<div><span class="text-gray-500">Mileage:</span> <strong class="text-white">${escapeHtml(mileageLabel)}</strong></div>` : ""}
+                  ${chassisLabel ? `<div><span class="text-gray-500">Chassis:</span> <strong class="text-white">${escapeHtml(chassisLabel)}</strong></div>` : ""}
                   ${colorLabel ? `<div><span class="text-gray-500">Color:</span> <strong class="text-white">${escapeHtml(colorLabel)}</strong></div>` : ""}
-                  ${priceRangeLabel ? `<div class="col-span-2 pt-1 border-t border-gray-800/70"><span class="text-gray-500">Price Range:</span> <strong class="gold-text">${escapeHtml(priceRangeLabel)}</strong></div>` : ""}
+                  ${priceRangeLabel ? `<div class="col-span-2 pt-1.5 border-t border-gray-800/70 flex items-center justify-between gap-2"><span><span class="text-gray-500">Price Guide:</span> <strong class="gold-text">${escapeHtml(priceRangeLabel)}</strong></span><span class="text-[10px] uppercase tracking-wider text-gray-400">Negotiable</span></div>` : ""}
                 </div>
               </div>
             </div>
@@ -2236,6 +2497,24 @@
       return matched;
     }
 
+    function registerChassisType(chassisName) {
+      const cleanChassis = String(chassisName || "").trim();
+      if (!cleanChassis) return "";
+      appData.chassisTypes = mergeStringList(appData.chassisTypes || DEFAULT_CHASSIS_TYPES, [cleanChassis]);
+      const matched = appData.chassisTypes.find((c) => c.toLowerCase() === cleanChassis.toLowerCase()) || cleanChassis;
+      renderFilterDropdowns();
+      return matched;
+    }
+
+    function registerMileageRange(mileageName) {
+      const cleanMileage = String(mileageName || "").trim();
+      if (!cleanMileage) return "";
+      appData.mileageRanges = mergeStringList(appData.mileageRanges || DEFAULT_MILEAGE_RANGES, [cleanMileage]);
+      const matched = appData.mileageRanges.find((m) => m.toLowerCase() === cleanMileage.toLowerCase()) || cleanMileage;
+      renderFilterDropdowns();
+      return matched;
+    }
+
     function registerColorType(colorName) {
       const cleanColor = String(colorName || "").trim();
       if (!cleanColor) return "";
@@ -2270,7 +2549,6 @@
       return matched;
     }
 
-    // Generic Edit / Remove helper for optional dropdown lists (Trim, Color, Engine Capacity, Load Capacity, Cylinder)
     function editOptionalListItem({
       selectId,
       listKey,
@@ -2358,7 +2636,6 @@
       applyFilters();
     }
 
-    // TRIM
     function populateEditorTrimDropdown(selectedTrim) {
       return populateOptionalDropdown(
         "vehTrim",
@@ -2409,7 +2686,6 @@
       });
     }
 
-    // ENGINE CAPACITY
     function populateEditorEngineCapacityDropdown(selectedCap) {
       return populateOptionalDropdown(
         "vehEngineCapacity",
@@ -2460,7 +2736,6 @@
       });
     }
 
-    // WEIGHT / LOAD CAPACITY
     function populateEditorLoadCapacityDropdown(selectedLoad) {
       return populateOptionalDropdown(
         "vehLoadCapacity",
@@ -2511,7 +2786,6 @@
       });
     }
 
-    // CYLINDER
     function populateEditorCylinderDropdown(selectedCyl) {
       return populateOptionalDropdown(
         "vehCylinder",
@@ -2562,7 +2836,106 @@
       });
     }
 
-    // EXTERIOR COLOR
+    function populateEditorChassisDropdown(selectedChassis) {
+      return populateOptionalDropdown(
+        "vehChassis",
+        mergeStringList(appData.chassisTypes || DEFAULT_CHASSIS_TYPES, appData.vehicles.map((v) => v.chassis)),
+        selectedChassis,
+        "— Optional Chassis / VIN —",
+        (val) => { lastSelectedEditorChassis = val; }
+      );
+    }
+
+    function onEditorChassisChange(value) {
+      const select = document.getElementById("vehChassis");
+      if (!select) return;
+      if (value === "__custom__") {
+        const customChassis = (window.prompt("Enter chassis status or VIN reference (e.g. Verified VIN, Duty Paid, JTDKB20U...):") || "").trim();
+        if (customChassis) {
+          const savedChassis = registerChassisType(customChassis);
+          populateEditorChassisDropdown(savedChassis);
+        } else {
+          select.value = lastSelectedEditorChassis;
+        }
+        return;
+      }
+      lastSelectedEditorChassis = value;
+    }
+
+    function editSelectedChassis() {
+      editOptionalListItem({
+        selectId: "vehChassis",
+        listKey: "chassisTypes",
+        defaultList: DEFAULT_CHASSIS_TYPES,
+        vehicleField: "chassis",
+        filterKey: "chassis",
+        labelNoun: "Chassis / VIN",
+        repopulateFn: populateEditorChassisDropdown
+      });
+    }
+
+    function removeSelectedChassis() {
+      removeOptionalListItem({
+        selectId: "vehChassis",
+        listKey: "chassisTypes",
+        defaultList: DEFAULT_CHASSIS_TYPES,
+        vehicleField: "chassis",
+        filterKey: "chassis",
+        labelNoun: "Chassis / VIN",
+        repopulateFn: populateEditorChassisDropdown
+      });
+    }
+
+    function populateEditorMileageDropdown(selectedMileage) {
+      return populateOptionalDropdown(
+        "vehMileage",
+        mergeStringList(appData.mileageRanges || DEFAULT_MILEAGE_RANGES, appData.vehicles.map((v) => v.mileage)),
+        selectedMileage,
+        "— Optional Mileage —",
+        (val) => { lastSelectedEditorMileage = val; }
+      );
+    }
+
+    function onEditorMileageChange(value) {
+      const select = document.getElementById("vehMileage");
+      if (!select) return;
+      if (value === "__custom__") {
+        const customMileage = (window.prompt("Enter mileage or bracket (e.g. 42,500 km or Under 50,000 km):") || "").trim();
+        if (customMileage) {
+          const savedMileage = registerMileageRange(customMileage);
+          populateEditorMileageDropdown(savedMileage);
+        } else {
+          select.value = lastSelectedEditorMileage;
+        }
+        return;
+      }
+      lastSelectedEditorMileage = value;
+    }
+
+    function editSelectedMileage() {
+      editOptionalListItem({
+        selectId: "vehMileage",
+        listKey: "mileageRanges",
+        defaultList: DEFAULT_MILEAGE_RANGES,
+        vehicleField: "mileage",
+        filterKey: "mileage",
+        labelNoun: "Mileage",
+        repopulateFn: populateEditorMileageDropdown
+      });
+    }
+
+    function removeSelectedMileage() {
+      removeOptionalListItem({
+        selectId: "vehMileage",
+        listKey: "mileageRanges",
+        defaultList: DEFAULT_MILEAGE_RANGES,
+        vehicleField: "mileage",
+        filterKey: "mileage",
+        labelNoun: "Mileage",
+        repopulateFn: populateEditorMileageDropdown
+      });
+    }
+
     function populateEditorColorDropdown(selectedColor) {
       return populateOptionalDropdown(
         "vehColor",
@@ -2613,7 +2986,6 @@
       });
     }
 
-    // PRICE RANGE
     function populateEditorPriceRangeDropdown(selectedRange) {
       return populateOptionalDropdown(
         "vehPriceRange",
@@ -2640,7 +3012,6 @@
       lastSelectedEditorPriceRange = value;
     }
 
-    // BODY TYPE
     function populateEditorBodyDropdown(selectedBody) {
       const select = document.getElementById("vehBody");
       if (!select) return;
@@ -2740,7 +3111,6 @@
       applyFilters();
     }
 
-    // FUEL
     function populateEditorFuelDropdown(selectedFuel) {
       const select = document.getElementById("vehFuel");
       if (!select) return;
@@ -3037,6 +3407,8 @@
       populateEditorEngineCapacityDropdown(veh ? veh.engineCapacity : "");
       populateEditorLoadCapacityDropdown(veh ? veh.loadCapacity : "");
       populateEditorCylinderDropdown(veh ? veh.cylinder : "");
+      populateEditorChassisDropdown(veh ? veh.chassis : "");
+      populateEditorMileageDropdown(veh ? veh.mileage : "");
       populateEditorColorDropdown(veh ? veh.color : "");
       populateEditorPriceRangeDropdown(veh ? veh.priceRange : "");
       setDropdownValue("vehStatus", veh?.status, "Available");
@@ -3126,6 +3498,10 @@
       const loadCapacity = rawLoad === "__custom__" ? "" : rawLoad;
       const rawCylinder = document.getElementById("vehCylinder").value.trim();
       const cylinder = rawCylinder === "__custom__" ? "" : rawCylinder;
+      const rawChassis = document.getElementById("vehChassis").value.trim();
+      const chassis = rawChassis === "__custom__" ? "" : rawChassis;
+      const rawMileage = document.getElementById("vehMileage").value.trim();
+      const mileage = rawMileage === "__custom__" ? "" : rawMileage;
       const rawColor = document.getElementById("vehColor").value.trim();
       const color = rawColor === "__custom__" ? "" : rawColor;
       const rawPriceRange = document.getElementById("vehPriceRange").value.trim();
@@ -3146,6 +3522,8 @@
       const savedEngine = engineCapacity ? (registerEngineCapacity(engineCapacity) || engineCapacity) : "";
       const savedLoad = loadCapacity ? (registerLoadCapacity(loadCapacity) || loadCapacity) : "";
       const savedCylinder = cylinder ? (registerCylinderType(cylinder) || cylinder) : "";
+      const savedChassis = chassis ? (registerChassisType(chassis) || chassis) : "";
+      const savedMileage = mileage ? (registerMileageRange(mileage) || mileage) : "";
       const savedColor = color ? (registerColorType(color) || color) : "";
       const savedPriceRange = priceRange ? (registerPriceRange(priceRange) || priceRange) : "";
 
@@ -3162,6 +3540,8 @@
         engineCapacity: savedEngine,
         loadCapacity: savedLoad,
         cylinder: savedCylinder,
+        chassis: savedChassis,
+        mileage: savedMileage,
         color: savedColor,
         priceRange: savedPriceRange,
         status: document.getElementById("vehStatus").value.trim() || "Available",
@@ -3390,6 +3770,8 @@
       const engineLabel = String(v.engineCapacity || "").trim();
       const loadLabel = String(v.loadCapacity || "").trim();
       const cylinderLabel = String(v.cylinder || "").trim();
+      const chassisLabel = String(v.chassis || "").trim();
+      const mileageLabel = String(v.mileage || "").trim();
       const colorLabel = String(v.color || "").trim();
       const priceRangeLabel = String(v.priceRange || "").trim();
       const metaParts = [
@@ -3399,6 +3781,8 @@
         engineLabel ? `Engine: ${engineLabel}` : "",
         cylinderLabel ? `Cylinder: ${cylinderLabel}` : "",
         loadLabel ? `Load: ${loadLabel}` : "",
+        mileageLabel ? `Mileage: ${mileageLabel}` : "",
+        chassisLabel ? `Chassis: ${chassisLabel}` : "",
         colorLabel ? `Color: ${colorLabel}` : "",
         priceRangeLabel
       ].filter(Boolean);
@@ -3480,7 +3864,6 @@
       }
     });
 
-
     // =========================================================================
     // ENHANCEMENT 1: AUTOMATED WHATSAPP MESSAGE PRE-FILL (WITH VEHICLE ID)
     // =========================================================================
@@ -3490,403 +3873,4 @@
       const specs = [
         v.condition,
         v.body ? normalizeBodyTypeName(v.body) : "",
-        v.engineCapacity,
-        v.cylinder,
-        v.loadCapacity,
-        v.color,
-        v.transmission,
-        v.fuel,
-        v.priceRange
-      ].filter(Boolean).join(" | ");
-      const isSold = String(v.status || "").trim().toLowerCase() === "sold";
-      const intro = isSold
-        ? `Hello ABM Kabara Motors, I saw the SOLD listing for ${title} [Vehicle ID: ${v.id}]. Do you have a similar unit available?`
-        : `Hello ABM Kabara Motors, I am interested in ${title} [Vehicle ID: ${v.id}]${specs ? ` (${specs})` : ""}. Please share the exact price and inspection availability.`;
-      return buildWhatsappLink(appData.primaryWhatsapp, intro);
-    }
-
-    // =========================================================================
-    // ENHANCEMENT 2: ADMIN SEARCH & FILTER ANALYTICS DASHBOARD
-    // =========================================================================
-    let keywordAnalyticsTimer = null;
-    let lastRecordedKeyword = "";
-
-    function ensureAnalyticsStore() {
-      if (!appData.analytics || typeof appData.analytics !== "object") {
-        appData.analytics = {
-          totalSearches: 0,
-          makes: {},
-          models: {},
-          priceRanges: {},
-          keywords: {},
-          enquiries: {}
-        };
-      }
-      ["makes", "models", "priceRanges", "keywords", "enquiries"].forEach((k) => {
-        if (!appData.analytics[k] || typeof appData.analytics[k] !== "object") {
-          appData.analytics[k] = {};
-        }
-      });
-      appData.analytics.totalSearches = Number(appData.analytics.totalSearches) || 0;
-    }
-
-    function incrementBucket(bucket, key) {
-      const clean = String(key || "").trim();
-      if (!clean || clean.toLowerCase() === "all") return;
-      bucket[clean] = (Number(bucket[clean]) || 0) + 1;
-    }
-
-    function persistAnalyticsQuietly() {
-      appData.lastUpdated = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      } catch (e) {}
-      pushToSupabase(appData);
-    }
-
-    function recordSearchAnalytics({ make = "", model = "", priceRange = "", keyword = "" }) {
-      ensureAnalyticsStore();
-      let changed = false;
-
-      if (make && make !== "All") {
-        incrementBucket(appData.analytics.makes, make);
-        changed = true;
-      }
-      if (model && model !== "All") {
-        incrementBucket(appData.analytics.models, model);
-        changed = true;
-      }
-      if (priceRange && priceRange !== "All") {
-        incrementBucket(appData.analytics.priceRanges, priceRange);
-        changed = true;
-      }
-      if (keyword && keyword.length >= 2) {
-        incrementBucket(appData.analytics.keywords, keyword.toLowerCase());
-        changed = true;
-      }
-
-      if (changed) {
-        appData.analytics.totalSearches += 1;
-        persistAnalyticsQuietly();
-      }
-    }
-
-    function scheduleKeywordAnalytics(rawQuery) {
-      const q = String(rawQuery || "").trim().toLowerCase();
-      if (keywordAnalyticsTimer) clearTimeout(keywordAnalyticsTimer);
-      if (q.length < 2 || q === lastRecordedKeyword) return;
-
-      keywordAnalyticsTimer = setTimeout(() => {
-        lastRecordedKeyword = q;
-        // Also attribute keyword to matching make/model/priceRange if exact or clear match
-        const matchedMake = getAllMakesList("").find((m) => m.toLowerCase() === q);
-        const matchedPrice = (appData.priceRanges || DEFAULT_PRICE_RANGES).find((p) => p.toLowerCase().includes(q));
-        recordSearchAnalytics({
-          make: matchedMake || "",
-          priceRange: matchedPrice || "",
-          keyword: q
-        });
-      }, 900);
-    }
-
-    function trackVehicleWhatsappClick(vehicleId) {
-      const v = appData.vehicles.find((item) => item.id === vehicleId);
-      if (!v) return;
-      ensureAnalyticsStore();
-      const label = `${v.year} ${v.make} ${v.model} [${v.id}]`;
-      incrementBucket(appData.analytics.enquiries, label);
-      if (v.make) incrementBucket(appData.analytics.makes, v.make);
-      if (v.model) incrementBucket(appData.analytics.models, v.model);
-      if (v.priceRange) incrementBucket(appData.analytics.priceRanges, v.priceRange);
-      persistAnalyticsQuietly();
-    }
-
-    function getSortedAnalyticsEntries(bucketObj, limit = 6) {
-      return Object.entries(bucketObj || {})
-        .map(([label, count]) => ({ label, count: Number(count) || 0 }))
-        .filter((item) => item.count > 0)
-        .sort((a, b) => b.count - a.count)
-        .slice(0, limit);
-    }
-
-    function renderAnalyticsBars(containerId, entries, emptyMsg) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      if (!entries.length) {
-        el.innerHTML = `<p class="text-gray-500 text-xs">${escapeHtml(emptyMsg)}</p>`;
-        return;
-      }
-      const maxVal = entries[0].count || 1;
-      el.innerHTML = entries.map((item) => {
-        const pct = Math.max(8, Math.round((item.count / maxVal) * 100));
-        return `
-          <div class="space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-gray-200 font-medium truncate">${escapeHtml(item.label)}</span>
-              <span class="gold-text font-bold shrink-0">${item.count}</span>
-            </div>
-            <div class="w-full h-1.5 bg-gray-800 rounded-full overflow-hidden">
-              <div class="h-full bg-[#D4AF37] rounded-full" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openAnalyticsModal() {
-      if (!isStaff) return;
-      ensureAnalyticsStore();
-      const topMakes = getSortedAnalyticsEntries(appData.analytics.makes, 6);
-      const topModels = getSortedAnalyticsEntries(appData.analytics.models, 6);
-      const topPrices = getSortedAnalyticsEntries(appData.analytics.priceRanges, 6);
-      const topKeywords = getSortedAnalyticsEntries(appData.analytics.keywords, 4);
-      const topEnquiries = getSortedAnalyticsEntries(appData.analytics.enquiries, 4);
-
-      document.getElementById("analyticsTotalEvents").textContent = String(appData.analytics.totalSearches || 0);
-      document.getElementById("analyticsTopMake").textContent = topMakes[0] ? `${topMakes[0].label} (${topMakes[0].count})` : "—";
-      document.getElementById("analyticsTopModel").textContent = topModels[0] ? `${topModels[0].label} (${topModels[0].count})` : "—";
-      document.getElementById("analyticsTopPrice").textContent = topPrices[0] ? `${topPrices[0].label} (${topPrices[0].count})` : "—";
-
-      renderAnalyticsBars("analyticsMakesList", topMakes, "No make filter searches recorded yet.");
-      renderAnalyticsBars("analyticsModelsList", topModels, "No model searches recorded yet.");
-      renderAnalyticsBars("analyticsPricesList", topPrices, "No price bracket searches recorded yet.");
-
-      const combinedKeywordsAndClicks = [
-        ...topKeywords.map((k) => ({ label: `Search: "${k.label}"`, count: k.count })),
-        ...topEnquiries.map((e) => ({ label: `WhatsApp: ${e.label}`, count: e.count }))
-      ].sort((a, b) => b.count - a.count).slice(0, 6);
-
-      renderAnalyticsBars("analyticsKeywordsList", combinedKeywordsAndClicks, "No search bar keywords or WhatsApp enquiries recorded yet.");
-      document.getElementById("analyticsModal")?.classList.remove("hidden");
-    }
-
-    function closeAnalyticsModal() {
-      document.getElementById("analyticsModal")?.classList.add("hidden");
-    }
-
-    function resetSearchAnalytics() {
-      if (!isStaff) return;
-      if (!window.confirm("Clear all recorded search & filter analytics counters?")) return;
-      appData.analytics = {
-        totalSearches: 0,
-        makes: {},
-        models: {},
-        priceRanges: {},
-        keywords: {},
-        enquiries: {}
-      };
-      saveAppData();
-      openAnalyticsModal();
-    }
-
-    // =========================================================================
-    // ENHANCEMENT 3: AUTOMATED SOLD BADGE TOGGLING & FINANCING CALCULATOR
-    // =========================================================================
-    let activeFinancingVehicle = null;
-
-    function toggleVehicleSoldStatus(vehicleId) {
-      if (!isStaff) return;
-      const veh = appData.vehicles.find((v) => v.id === vehicleId);
-      if (!veh) return;
-      const currentlySold = String(veh.status || "").trim().toLowerCase() === "sold";
-      veh.status = currentlySold ? "Available" : "Sold";
-      saveAppData();
-      renderFilterDropdowns();
-      applyFilters();
-    }
-
-    function estimateNairaFromPriceRange(priceRangeStr) {
-      const text = String(priceRangeStr || "").toUpperCase();
-      const matches = text.match(/(\d+(?:\.\d+)?)\s*M/g);
-      if (!matches || !matches.length) return 15000000;
-      const nums = matches.map((m) => parseFloat(m.replace("M", "")) * 1000000).filter((n) => !Number.isNaN(n));
-      if (!nums.length) return 15000000;
-      if (nums.length >= 2) return Math.round((nums[0] + nums[1]) / 2);
-      return Math.round(nums[0]);
-    }
-
-    function formatNaira(amount) {
-      const safe = Math.max(0, Math.round(Number(amount) || 0));
-      return "₦" + safe.toLocaleString("en-NG");
-    }
-
-    function getActiveFinancingApr() {
-      const val = Number(appData.financingApr);
-      return !Number.isNaN(val) && val >= 0 ? val : 18;
-    }
-
-    function populateManagerAprDropdown() {
-      const select = document.getElementById("finApr");
-      if (!select) return;
-      const activeApr = getActiveFinancingApr();
-      const baseOptions = Array.isArray(appData.financingAprOptions) && appData.financingAprOptions.length
-        ? appData.financingAprOptions
-        : [0, 5, 8, 10, 12, 15, 18, 20, 22, 24, 25, 28, 30, 35];
-      const merged = Array.from(new Set([...baseOptions, activeApr]))
-        .map((n) => Number(n))
-        .filter((n) => !Number.isNaN(n) && n >= 0)
-        .sort((a, b) => a - b);
-
-      select.innerHTML =
-        merged.map((rate) => `<option value="${rate}"${rate === activeApr ? " selected" : ""}>${rate}% APR / yr</option>`).join("") +
-        `<option value="__custom__">+ Set Custom APR %...</option>`;
-    }
-
-    function onManagerAprDropdownChange(value) {
-      if (!isStaff) return;
-      if (value === "__custom__") {
-        const raw = (window.prompt("Enter custom annual APR % rate (e.g. 16.5):", String(getActiveFinancingApr())) || "").trim();
-        const parsed = parseFloat(raw);
-        if (!Number.isNaN(parsed) && parsed >= 0 && parsed <= 100) {
-          appData.financingApr = parsed;
-          if (!Array.isArray(appData.financingAprOptions)) appData.financingAprOptions = [];
-          if (!appData.financingAprOptions.includes(parsed)) {
-            appData.financingAprOptions.push(parsed);
-            appData.financingAprOptions.sort((a, b) => a - b);
-          }
-          saveAppData();
-        }
-        populateManagerAprDropdown();
-        recalculateFinancing();
-        return;
-      }
-
-      const numeric = parseFloat(value);
-      if (!Number.isNaN(numeric) && numeric >= 0) {
-        appData.financingApr = numeric;
-        saveAppData();
-      }
-      recalculateFinancing();
-    }
-
-    function syncFinancingRoleUI() {
-      const mgrBox = document.getElementById("finAprManagerControls");
-      const roleHint = document.getElementById("finAprRoleHint");
-      const activeApr = getActiveFinancingApr();
-      const badge = document.getElementById("finAprVisitorBadge");
-      if (badge) badge.textContent = `${activeApr}% / yr`;
-
-      if (isStaff) {
-        mgrBox?.classList.remove("hidden");
-        if (roleHint) roleHint.textContent = "Manager mode: select APR % below";
-        populateManagerAprDropdown();
-      } else {
-        mgrBox?.classList.add("hidden");
-        if (roleHint) roleHint.textContent = "Fixed showroom rate (set by manager)";
-      }
-    }
-
-    function openFinancingModal(vehicleId) {
-      const veh = appData.vehicles.find((v) => v.id === vehicleId);
-      if (!veh) return;
-      activeFinancingVehicle = veh;
-
-      const trimLabel = String(veh.trim || "").trim();
-      const title = `${veh.year} ${veh.make} ${veh.model}${trimLabel ? ` ${trimLabel}` : ""}`;
-      document.getElementById("finVehicleTitle").textContent = title;
-      document.getElementById("finVehicleSub").textContent = `Vehicle ID: ${veh.id} • ${veh.condition}${veh.priceRange ? ` • Listed Bracket: ${veh.priceRange}` : ""}`;
-
-      const estimatedPrice = estimateNairaFromPriceRange(veh.priceRange);
-      document.getElementById("finVehiclePrice").value = Math.round(estimatedPrice).toLocaleString("en-NG");
-      document.getElementById("finPriceHint").textContent = veh.priceRange
-        ? `Midpoint of listed bracket (${veh.priceRange}). Adjust to exact negotiated price.`
-        : "Enter agreed vehicle price in Naira to calculate monthly installments.";
-
-      syncFinancingRoleUI();
-      recalculateFinancing();
-      document.getElementById("financingModal")?.classList.remove("hidden");
-    }
-
-    function closeFinancingModal() {
-      document.getElementById("financingModal")?.classList.add("hidden");
-    }
-
-    function parseFormattedNaira(rawVal) {
-      const cleaned = String(rawVal ?? "").replace(/[^0-9.]/g, "");
-      const num = parseFloat(cleaned);
-      return Number.isNaN(num) ? 0 : num;
-    }
-
-    function onFinancingPriceInput(inputEl) {
-      if (!inputEl) return;
-      const digitsOnly = String(inputEl.value || "").replace(/[^0-9]/g, "");
-      if (!digitsOnly) {
-        inputEl.value = "";
-        recalculateFinancing();
-        return;
-      }
-      const formatted = Number(digitsOnly).toLocaleString("en-NG");
-      if (inputEl.value !== formatted) {
-        inputEl.value = formatted;
-      }
-      recalculateFinancing();
-    }
-
-    function formatFinancingPriceInput(inputEl) {
-      if (!inputEl) return;
-      const num = Math.max(0, Math.round(parseFormattedNaira(inputEl.value)));
-      inputEl.value = num > 0 ? num.toLocaleString("en-NG") : "0";
-      recalculateFinancing();
-    }
-
-    function recalculateFinancing() {
-      const price = Math.max(0, parseFormattedNaira(document.getElementById("finVehiclePrice")?.value));
-      const downPct = Math.min(90, Math.max(0, Number(document.getElementById("finDownPct")?.value) || 30));
-      const months = Math.max(1, Number(document.getElementById("finMonths")?.value) || 12);
-      const apr = getActiveFinancingApr();
-
-      document.getElementById("finDownPctLabel").textContent = `${downPct}%`;
-      const badge = document.getElementById("finAprVisitorBadge");
-      if (badge) badge.textContent = `${apr}% / yr`;
-
-      const downAmount = price * (downPct / 100);
-      const principal = Math.max(0, price - downAmount);
-      const monthlyRate = apr / 100 / 12;
-
-      let monthlyPayment = 0;
-      if (principal > 0) {
-        if (monthlyRate === 0) {
-          monthlyPayment = principal / months;
-        } else {
-          const factor = Math.pow(1 + monthlyRate, months);
-          monthlyPayment = (principal * monthlyRate * factor) / (factor - 1);
-        }
-      }
-
-      const totalPayable = downAmount + monthlyPayment * months;
-
-      document.getElementById("finMonthlyOutput").textContent = formatNaira(monthlyPayment);
-      document.getElementById("finDownAmountOutput").textContent = formatNaira(downAmount);
-      document.getElementById("finPrincipalOutput").textContent = formatNaira(principal);
-      document.getElementById("finTotalOutput").textContent = formatNaira(totalPayable);
-
-      const waBtn = document.getElementById("finWhatsappBtn");
-      if (waBtn && activeFinancingVehicle) {
-        const v = activeFinancingVehicle;
-        const trimLabel = String(v.trim || "").trim();
-        const title = `${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}`;
-        const msg = `Hello ABM Kabara Motors, I used your installment estimator for ${title} [Vehicle ID: ${v.id}]:
-• Vehicle Price: ${formatNaira(price)}
-• Down Payment (${downPct}%): ${formatNaira(downAmount)}
-• Tenor: ${months} months @ ${apr}% APR
-• Est. Monthly Payment: ${formatNaira(monthlyPayment)}
-Please confirm financing availability.`;
-        waBtn.href = buildWhatsappLink(appData.primaryWhatsapp, msg);
-      }
-    }
-
-    // INITIALIZE PAGE
-    document.addEventListener("DOMContentLoaded", () => {
-      setCloudStatus(false);
-      syncContactsSummary();
-      renderFilterDropdowns();
-      syncStaffUI();
-      pullFromSupabase();
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("staff") === "1" && !isStaff) {
-        toggleAuthModal();
-      }
-    });
-  </script>
-</body>
-</html>
+        v.e
