@@ -176,7 +176,7 @@
         />
       </div>
 
-      <!-- PRIMARY & CUSTOMER-VISIBLE FILTERS (CONDITION, MAKE, MODEL, BODY, PRICE RANGE, YEAR, TRANSMISSION, MILEAGE) -->
+      <!-- PRIMARY & CUSTOMER-VISIBLE FILTERS -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div id="filterCard-condition" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -267,7 +267,7 @@
         </div>
       </div>
 
-      <!-- SECONDARY / ADVANCED FILTERS (HIDDEN FROM NON-STAFF CUSTOMERS UNLESS MANAGER TOGGLES) -->
+      <!-- SECONDARY / EXTRA FILTERS (EXPANDABLE BY CUSTOMERS & STAFF) -->
       <div id="moreFiltersPanel" class="hidden pt-4 border-t border-gray-800/80">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div id="filterCard-trim" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
@@ -349,6 +349,11 @@
         </div>
       </div>
 
+      <div id="activeExtraFiltersBar" class="hidden flex-wrap items-center gap-2 pt-2 text-xs">
+        <span class="text-gray-400 font-semibold">Active Extra Filters:</span>
+        <div id="activeExtraFiltersPills" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
       <div class="pt-3 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3 text-sm">
         <p class="text-gray-300">Available / Matching no.: <strong id="vehicleCount" class="gold-text">3</strong> vehicles</p>
         <div class="flex items-center gap-4">
@@ -358,9 +363,9 @@
             aria-expanded="false"
             aria-controls="moreFiltersPanel"
             onclick="toggleMoreFilters()"
-            class="hidden px-3.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer"
+            class="px-3.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer"
           >
-            More Filters
+            More Filters (7)
           </button>
           <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-gray-400 hover:text-white underline cursor-pointer">
             Reset Filters
@@ -372,7 +377,7 @@
     <div id="inventoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- OUR SERVICES SECTION -->
+<!-- OUR SERVICES SECTION -->
   <section id="services" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#0e1116] border-y border-gray-800/80">
     <div class="max-w-7xl mx-auto">
       <p class="text-xs font-bold tracking-widest uppercase gold-text mb-2">OUR SERVICES</p>
@@ -604,7 +609,6 @@
         <button type="button" onclick="closeLegalModal()" class="text-gray-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
       </div>
 
-      <!-- READ VIEW (VISITORS & MANAGERS) -->
       <div id="legalModalReadView" class="space-y-4">
         <div id="legalModalBody" class="text-sm text-gray-300 space-y-3 leading-relaxed"></div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gray-800">
@@ -615,7 +619,6 @@
         </div>
       </div>
 
-      <!-- EDIT / POST VIEW (MANAGER MODE ONLY) -->
       <form id="legalModalEditForm" onsubmit="saveLegalPolicy(event)" class="hidden space-y-4">
         <div>
           <label for="legalEditTitleInput" class="block text-xs font-semibold text-gray-300 mb-1">Policy Title</label>
@@ -1026,6 +1029,49 @@
         </div>
       </div>
 
+      <!-- MULTI-SELECT FILTER DROPDOWNS WITH "ALL" OPTION -->
+      <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider gold-text">Multi-Select Analysis Scope ("All" toggles every item)</span>
+          <button type="button" onclick="resetAnalyticsMultiSelects()" class="text-[11px] font-semibold text-gray-400 hover:text-white underline cursor-pointer">
+            Select All Items
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="relative" data-analytics-dd="makes">
+            <button type="button" onclick="toggleAnalyticsDropdown('makes')" class="w-full bg-[#0b0d10] hover:border-[#D4AF37]/60 border border-gray-700 rounded-lg px-3 py-2 text-left text-xs flex items-center justify-between gap-2 cursor-pointer">
+              <span class="truncate"><strong class="text-gray-400">Makes:</strong> <span id="analyticsDdSummary-makes" class="text-white font-semibold">All</span></span>
+              <span class="text-[#E5C158] text-xs">&#9662;</span>
+            </button>
+            <div id="analyticsDdMenu-makes" class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-[#0b0d10] border border-[#D4AF37]/40 rounded-xl shadow-2xl p-2 max-h-60 overflow-y-auto space-y-1"></div>
+          </div>
+
+          <div class="relative" data-analytics-dd="models">
+            <button type="button" onclick="toggleAnalyticsDropdown('models')" class="w-full bg-[#0b0d10] hover:border-[#D4AF37]/60 border border-gray-700 rounded-lg px-3 py-2 text-left text-xs flex items-center justify-between gap-2 cursor-pointer">
+              <span class="truncate"><strong class="text-gray-400">Models:</strong> <span id="analyticsDdSummary-models" class="text-white font-semibold">All</span></span>
+              <span class="text-[#E5C158] text-xs">&#9662;</span>
+            </button>
+            <div id="analyticsDdMenu-models" class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-[#0b0d10] border border-[#D4AF37]/40 rounded-xl shadow-2xl p-2 max-h-60 overflow-y-auto space-y-1"></div>
+          </div>
+
+          <div class="relative" data-analytics-dd="prices">
+            <button type="button" onclick="toggleAnalyticsDropdown('prices')" class="w-full bg-[#0b0d10] hover:border-[#D4AF37]/60 border border-gray-700 rounded-lg px-3 py-2 text-left text-xs flex items-center justify-between gap-2 cursor-pointer">
+              <span class="truncate"><strong class="text-gray-400">Prices:</strong> <span id="analyticsDdSummary-prices" class="text-white font-semibold">All</span></span>
+              <span class="text-[#E5C158] text-xs">&#9662;</span>
+            </button>
+            <div id="analyticsDdMenu-prices" class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-[#0b0d10] border border-[#D4AF37]/40 rounded-xl shadow-2xl p-2 max-h-60 overflow-y-auto space-y-1"></div>
+          </div>
+
+          <div class="relative" data-analytics-dd="biz">
+            <button type="button" onclick="toggleAnalyticsDropdown('biz')" class="w-full bg-[#0b0d10] hover:border-[#D4AF37]/60 border border-gray-700 rounded-lg px-3 py-2 text-left text-xs flex items-center justify-between gap-2 cursor-pointer">
+              <span class="truncate"><strong class="text-gray-400">Business Lines:</strong> <span id="analyticsDdSummary-biz" class="text-white font-semibold">All</span></span>
+              <span class="text-[#E5C158] text-xs">&#9662;</span>
+            </button>
+            <div id="analyticsDdMenu-biz" class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-[#0b0d10] border border-[#D4AF37]/40 rounded-xl shadow-2xl p-2 max-h-60 overflow-y-auto space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-3.5">
           <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Searches / Filters</span>
@@ -1050,23 +1096,55 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
-          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Makes (Visual Chart)</h4>
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Makes</h4>
+            <select id="chartType-makes" onchange="setAnalyticsChartType('makes', this.value)" class="bg-[#0b0d10] border border-gray-700 rounded-md px-2 py-1 text-[11px] font-semibold text-gray-200 gold-focus cursor-pointer">
+              <option value="bar">Bar Chart</option>
+              <option value="horizontal">Horizontal Bar</option>
+              <option value="donut">Pie / Donut</option>
+              <option value="line">Line / Trend</option>
+            </select>
+          </div>
           <div id="analyticsMakesList" class="space-y-2 text-xs text-gray-300"></div>
         </div>
 
-        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
-          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Models (Visual Chart)</h4>
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Models</h4>
+            <select id="chartType-models" onchange="setAnalyticsChartType('models', this.value)" class="bg-[#0b0d10] border border-gray-700 rounded-md px-2 py-1 text-[11px] font-semibold text-gray-200 gold-focus cursor-pointer">
+              <option value="bar">Bar Chart</option>
+              <option value="horizontal">Horizontal Bar</option>
+              <option value="donut">Pie / Donut</option>
+              <option value="line">Line / Trend</option>
+            </select>
+          </div>
           <div id="analyticsModelsList" class="space-y-2 text-xs text-gray-300"></div>
         </div>
 
-        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
-          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Price Brackets &amp; Extra Parameters</h4>
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Price Brackets &amp; Extra Parameters</h4>
+            <select id="chartType-prices" onchange="setAnalyticsChartType('prices', this.value)" class="bg-[#0b0d10] border border-gray-700 rounded-md px-2 py-1 text-[11px] font-semibold text-gray-200 gold-focus cursor-pointer">
+              <option value="bar">Bar Chart</option>
+              <option value="horizontal">Horizontal Bar</option>
+              <option value="donut">Pie / Donut</option>
+              <option value="line">Line / Trend</option>
+            </select>
+          </div>
           <div id="analyticsPricesList" class="space-y-2 text-xs text-gray-300"></div>
         </div>
 
-        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
-          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Other Business Lines, Keywords &amp; WhatsApp Clicks</h4>
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Other Business Lines, Keywords &amp; WhatsApp Clicks</h4>
+            <select id="chartType-biz" onchange="setAnalyticsChartType('biz', this.value)" class="bg-[#0b0d10] border border-gray-700 rounded-md px-2 py-1 text-[11px] font-semibold text-gray-200 gold-focus cursor-pointer">
+              <option value="bar">Bar Chart</option>
+              <option value="horizontal">Horizontal Bar</option>
+              <option value="donut">Pie / Donut</option>
+              <option value="line">Line / Trend</option>
+            </select>
+          </div>
           <div id="analyticsKeywordsList" class="space-y-2 text-xs text-gray-300"></div>
         </div>
       </div>
@@ -1091,8 +1169,7 @@
       </div>
     </form>
   </div>
-
-  <script>
+<script>
     const DEFAULT_STAFF_PASSCODE = "abm2026";
     const STORAGE_KEY = "abm_kabara_motors_data_v1";
     const STAFF_SESSION_KEY = "abm_kabara_staff_session_v1";
@@ -2075,7 +2152,6 @@
       const footerAuthBtn = document.getElementById("footerAuthBtn");
       const changePasscodeBtn = document.getElementById("footerChangePasscodeBtn");
       const toggleMoreBtn = document.getElementById("toggleMoreFiltersBtn");
-      const morePanel = document.getElementById("moreFiltersPanel");
 
       const staffButtonIds = [
         "analyticsDashboardBtn",
@@ -2095,12 +2171,9 @@
         changePasscodeBtn.classList.toggle("hidden", !isStaff);
       }
 
+      // Keep the More Filters toggle accessible to customers as well as managers
       if (toggleMoreBtn) {
-        toggleMoreBtn.classList.toggle("hidden", !isStaff);
-      }
-
-      if (!isStaff && morePanel) {
-        morePanel.classList.add("hidden");
+        toggleMoreBtn.classList.remove("hidden");
       }
 
       document.querySelectorAll("[data-remove-filter]").forEach((btn) => {
@@ -2117,6 +2190,7 @@
         }
       }
 
+      updateMoreFiltersButton();
       renderFilterDropdowns();
       applyFilters();
       renderBusinessLines();
@@ -2603,7 +2677,6 @@
     }
 
     function toggleMoreFilters() {
-      if (!isStaff) return;
       const panel = document.getElementById("moreFiltersPanel");
       if (!panel) return;
       panel.classList.toggle("hidden");
@@ -4179,8 +4252,26 @@
       if (event.target.id === "lightboxModal") closeLightbox();
     }
 
-    // SEARCH ANALYTICS, VISUAL CHARTS, BUSINESS LINES & WEEKLY-TO-YEARLY OFFICE EXPORTS
+    // SEARCH ANALYTICS, MULTI-SELECT DROPDOWNS, CHART SWITCHERS & OFFICE EXPORTS
     let keywordAnalyticsTimer = null;
+
+    const analyticsSelectionState = {
+      makes: [],
+      models: [],
+      prices: [],
+      biz: []
+    };
+
+    const analyticsChartTypes = {
+      makes: "bar",
+      models: "bar",
+      prices: "bar",
+      biz: "bar"
+    };
+
+    const CHART_PALETTE = [
+      "#D4AF37", "#38BDF8", "#34D399", "#F472B6", "#A78BFA", "#FB923C"
+    ];
 
     function ensureAnalyticsBucket() {
       if (!appData.analytics || typeof appData.analytics !== "object") {
@@ -4322,35 +4413,302 @@
         Object.entries(appData.analytics.enquiries || {}).forEach(([k, v]) => { bizAndKeywords[`Enquiry: ${k}`] = v; });
       }
 
+      const combinedPriceExtraMap = {};
+      Object.entries(priceRanges).forEach(([k, v]) => {
+        combinedPriceExtraMap[`Price: ${k}`] = (combinedPriceExtraMap[`Price: ${k}`] || 0) + Number(v || 0);
+      });
+      Object.entries(extras).forEach(([k, v]) => {
+        combinedPriceExtraMap[k] = (combinedPriceExtraMap[k] || 0) + Number(v || 0);
+      });
+
       const sortEntries = (obj) => Object.entries(obj).sort((a, b) => Number(b[1]) - Number(a[1]));
-      const totalCount = useFilteredEvents
+
+      const allAvailableMakes = mergeStringList(getAllMakesList(""), Object.keys(makes));
+      const allAvailableModels = mergeStringList(
+        Object.values(appData.catalog || {}).flat().concat(appData.vehicles.map((v) => v.model)),
+        Object.keys(models)
+      );
+      const allAvailablePrices = mergeStringList(
+        (appData.priceRanges || DEFAULT_PRICE_RANGES).map((p) => `Price: ${p}`),
+        Object.keys(combinedPriceExtraMap)
+      );
+      const allAvailableBiz = mergeStringList(
+        (appData.businessLines || []).map((b) => `Division: ${b.title}`),
+        Object.keys(bizAndKeywords)
+      );
+
+      const filterBySelection = (entries, selectedArr) => {
+        if (!Array.isArray(selectedArr) || selectedArr.length === 0) return entries;
+        const lowerSet = new Set(selectedArr.map((s) => String(s).toLowerCase()));
+        return entries.filter(([label]) => lowerSet.has(String(label).toLowerCase()));
+      };
+
+      const makesAllSorted = sortEntries(makes);
+      const modelsAllSorted = sortEntries(models);
+      const pricesAllSorted = sortEntries(combinedPriceExtraMap);
+      const bizAllSorted = sortEntries(bizAndKeywords);
+
+      const makesFiltered = filterBySelection(makesAllSorted, analyticsSelectionState.makes);
+      const modelsFiltered = filterBySelection(modelsAllSorted, analyticsSelectionState.models);
+      const pricesFiltered = filterBySelection(pricesAllSorted, analyticsSelectionState.prices);
+      const bizFiltered = filterBySelection(bizAllSorted, analyticsSelectionState.biz);
+
+      const hasDimensionFilter =
+        analyticsSelectionState.makes.length > 0 ||
+        analyticsSelectionState.models.length > 0 ||
+        analyticsSelectionState.prices.length > 0 ||
+        analyticsSelectionState.biz.length > 0;
+
+      const filteredSum =
+        makesFiltered.reduce((acc, [, c]) => acc + (Number(c) || 0), 0) +
+        modelsFiltered.reduce((acc, [, c]) => acc + (Number(c) || 0), 0) +
+        pricesFiltered.reduce((acc, [, c]) => acc + (Number(c) || 0), 0) +
+        bizFiltered.reduce((acc, [, c]) => acc + (Number(c) || 0), 0);
+
+      const baseTotal = useFilteredEvents
         ? recentEvents.length
         : (Number(appData.analytics.totalSearches) || 0);
+
+      const totalCount = hasDimensionFilter ? filteredSum : baseTotal;
 
       return {
         periodKey,
         totalCount,
-        makesSorted: sortEntries(makes),
-        modelsSorted: sortEntries(models),
-        pricesSorted: sortEntries(priceRanges),
-        extrasSorted: sortEntries(extras),
-        bizKeywordsSorted: sortEntries(bizAndKeywords)
+        makesSorted: makesFiltered,
+        modelsSorted: modelsFiltered,
+        pricesSorted: pricesFiltered,
+        bizKeywordsSorted: bizFiltered,
+        allAvailableMakes,
+        allAvailableModels,
+        allAvailablePrices,
+        allAvailableBiz
       };
     }
 
-    function renderVisualBarList(containerId, entries, emptyText) {
+    function toggleAnalyticsDropdownMenu(menuId, event) {
+      if (event) event.stopPropagation();
+      const target = document.getElementById(menuId);
+      if (!target) return;
+      const willOpen = target.classList.contains("hidden");
+      document.querySelectorAll(".analytics-multi-menu").forEach((el) => {
+        el.classList.add("hidden");
+      });
+      if (willOpen) {
+        target.classList.remove("hidden");
+      }
+    }
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".analytics-multi-dropdown")) {
+        document.querySelectorAll(".analytics-multi-menu").forEach((el) => {
+          el.classList.add("hidden");
+        });
+      }
+    });
+
+    function toggleAnalyticsMultiOption(dimensionKey, optionValue, checked) {
+      const currentList = analyticsSelectionState[dimensionKey] || [];
+      if (optionValue === "__ALL__") {
+        if (checked) {
+          analyticsSelectionState[dimensionKey] = [];
+        }
+      } else {
+        const cleanVal = String(optionValue);
+        const exists = currentList.some((item) => item.toLowerCase() === cleanVal.toLowerCase());
+        if (checked && !exists) {
+          analyticsSelectionState[dimensionKey] = [...currentList, cleanVal];
+        } else if (!checked && exists) {
+          analyticsSelectionState[dimensionKey] = currentList.filter(
+            (item) => item.toLowerCase() !== cleanVal.toLowerCase()
+          );
+        }
+      }
+      renderAnalyticsDashboard();
+    }
+
+    function renderAnalyticsMultiSelectControl({
+      controlId, dimensionKey, placeholderText, availableItems
+    }) {
+      const host = document.getElementById(controlId);
+      if (!host) return;
+      const selected = analyticsSelectionState[dimensionKey] || [];
+      const isAllSelected = selected.length === 0;
+      const menuId = `${controlId}Menu`;
+
+      const summaryText = isAllSelected
+        ? `All (${placeholderText})`
+        : selected.length === 1
+          ? selected[0]
+          : `${selected.length} selected`;
+
+      const optionRows = availableItems.map((item) => {
+        const isChecked = selected.some((s) => s.toLowerCase() === String(item).toLowerCase());
+        return `
+          <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-md hover:bg-[#1a202a] text-xs text-gray-200 cursor-pointer">
+            <input
+              type="checkbox"
+              ${isChecked ? "checked" : ""}
+              onchange="toggleAnalyticsMultiOption('${escapeHtml(dimensionKey)}', '${escapeHtml(item)}', this.checked)"
+              class="accent-[#D4AF37] rounded cursor-pointer"
+            />
+            <span class="truncate">${escapeHtml(item)}</span>
+          </label>
+        `;
+      }).join("");
+
+      host.innerHTML = `
+        <div class="relative analytics-multi-dropdown">
+          <button
+            type="button"
+            onclick="toggleAnalyticsDropdownMenu('${escapeHtml(menuId)}', event)"
+            class="w-full flex items-center justify-between gap-2 bg-[#0b0d10] hover:border-[#D4AF37]/70 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white cursor-pointer"
+          >
+            <span class="truncate font-semibold ${isAllSelected ? "text-[#E5C158]" : "text-white"}">${escapeHtml(summaryText)}</span>
+            <span class="text-[#E5C158] text-[10px] shrink-0">▼</span>
+          </button>
+          <div id="${escapeHtml(menuId)}" class="analytics-multi-menu hidden absolute left-0 mt-1 w-60 max-h-60 overflow-y-auto bg-[#12161d] border border-[#D4AF37]/40 rounded-xl shadow-2xl p-1.5 z-30 space-y-0.5">
+            <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-md hover:bg-[#1a202a] text-xs font-bold text-[#E5C158] border-b border-gray-800 mb-1 cursor-pointer">
+              <input
+                type="checkbox"
+                ${isAllSelected ? "checked" : ""}
+                onchange="toggleAnalyticsMultiOption('${escapeHtml(dimensionKey)}', '__ALL__', this.checked)"
+                class="accent-[#D4AF37] rounded cursor-pointer"
+              />
+              <span>All (${escapeHtml(placeholderText)})</span>
+            </label>
+            ${optionRows || `<div class="px-2.5 py-1.5 text-[11px] text-gray-500">No items available</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function setAnalyticsChartType(cardKey, chartType) {
+      analyticsChartTypes[cardKey] = chartType || "bar";
+      renderAnalyticsDashboard();
+    }
+
+    function renderChartTypeSelect(cardKey, currentType) {
+      const types = [
+        { value: "bar", label: "Bar" },
+        { value: "horizontal", label: "Horizontal" },
+        { value: "pie", label: "Pie / Donut" },
+        { value: "line", label: "Line / Trend" }
+      ];
+      return `
+        <select
+          aria-label="Chart type for ${escapeHtml(cardKey)}"
+          onchange="setAnalyticsChartType('${escapeHtml(cardKey)}', this.value)"
+          class="bg-[#0b0d10] border border-gray-700 rounded-md px-2 py-1 text-[11px] font-semibold text-[#E5C158] gold-focus cursor-pointer"
+        >
+          ${types.map((t) => `<option value="${t.value}"${currentType === t.value ? " selected" : ""}>${t.label}</option>`).join("")}
+        </select>
+      `;
+    }
+
+    function renderVisualChart(containerId, entries, emptyText, chartType = "bar") {
       const box = document.getElementById(containerId);
       if (!box) return;
       if (!entries.length) {
         box.innerHTML = `<p class="text-gray-500">${escapeHtml(emptyText)}</p>`;
         return;
       }
+
       const top = entries.slice(0, 6);
       const maxVal = Math.max(...top.map(([, c]) => Number(c) || 1), 1);
+      const sumVal = Math.max(top.reduce((acc, [, c]) => acc + (Number(c) || 0), 0), 1);
 
-      box.innerHTML = top.map(([label, count]) => {
+      if (chartType === "pie") {
+        let cumulativePct = 0;
+        const stops = top.map(([, count], idx) => {
+          const num = Number(count) || 0;
+          const pct = (num / sumVal) * 100;
+          const start = cumulativePct;
+          cumulativePct += pct;
+          const color = CHART_PALETTE[idx % CHART_PALETTE.length];
+          return `${color} ${start.toFixed(1)}% ${cumulativePct.toFixed(1)}%`;
+        });
+
+        const legendHtml = top.map(([label, count], idx) => {
+          const num = Number(count) || 0;
+          const sharePct = Math.round((num / sumVal) * 100);
+          const color = CHART_PALETTE[idx % CHART_PALETTE.length];
+          return `
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="flex items-center gap-2 text-gray-200 truncate">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
+                <span class="truncate">${escapeHtml(label)}</span>
+              </span>
+              <span class="font-bold text-white shrink-0">${num} <span class="text-gray-400 font-normal">(${sharePct}%)</span></span>
+            </div>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="flex flex-col sm:flex-row items-center gap-4 pt-1">
+            <div class="relative w-28 h-28 rounded-full shrink-0 border border-gray-800" style="background: conic-gradient(${stops.join(", ")});">
+              <div class="absolute inset-5 rounded-full bg-[#0e1116] flex items-center justify-center text-[11px] font-bold text-[#E5C158]">
+                ${sumVal}
+              </div>
+            </div>
+            <div class="flex-1 w-full space-y-1.5">${legendHtml}</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (chartType === "line") {
+        const points = top.map(([label, count], idx) => {
+          const num = Number(count) || 0;
+          const x = top.length === 1 ? 150 : Math.round((idx / (top.length - 1)) * 280) + 10;
+          const y = Math.round(92 - ((num / maxVal) * 74));
+          return { label, num, x, y };
+        });
+        const polylineStr = points.map((p) => `${p.x},${p.y}`).join(" ");
+        const circlesHtml = points.map((p) => `
+          <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#E5C158" stroke="#0b0d10" stroke-width="1.5" />
+          <text x="${p.x}" y="${Math.max(12, p.y - 8)}" text-anchor="middle" fill="#f3f4f6" font-size="10" font-weight="700">${p.num}</text>
+        `).join("");
+
+        const labelsHtml = points.map((p) => `
+          <span class="truncate text-[11px] text-gray-300 text-center">${escapeHtml(p.label)}</span>
+        `).join("");
+
+        box.innerHTML = `
+          <div class="space-y-2 pt-1">
+            <svg viewBox="0 0 300 105" class="w-full h-28 bg-[#0b0d10] rounded-lg border border-gray-800/80 overflow-visible">
+              <line x1="10" y1="92" x2="290" y2="92" stroke="#262d38" stroke-width="1" />
+              <polyline fill="none" stroke="#D4AF37" stroke-width="2.5" points="${polylineStr}" />
+              ${circlesHtml}
+            </svg>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">${labelsHtml}</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (chartType === "horizontal") {
+        box.innerHTML = top.map(([label, count], idx) => {
+          const num = Number(count) || 0;
+          const pct = Math.max(8, Math.round((num / maxVal) * 100));
+          const color = CHART_PALETTE[idx % CHART_PALETTE.length];
+          return `
+            <div class="flex items-center gap-2.5 text-xs">
+              <span class="w-28 text-gray-200 font-medium truncate shrink-0">${escapeHtml(label)}</span>
+              <div class="flex-1 h-3 rounded bg-[#151a22] overflow-hidden">
+                <div class="h-full rounded" style="width:${pct}%; background:${color}"></div>
+              </div>
+              <span class="gold-text font-bold w-8 text-right shrink-0">${num}</span>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      // Default vertical bar chart
+      box.innerHTML = top.map(([label, count], idx) => {
         const num = Number(count) || 0;
         const pct = Math.max(8, Math.round((num / maxVal) * 100));
+        const color = CHART_PALETTE[idx % CHART_PALETTE.length];
         return `
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-2">
@@ -4358,7 +4716,7 @@
               <span class="gold-text font-bold shrink-0">${num}</span>
             </div>
             <div class="w-full h-2 rounded-full bg-[#151a22] overflow-hidden">
-              <div class="h-full rounded-full bg-[#D4AF37]" style="width:${pct}%"></div>
+              <div class="h-full rounded-full" style="width:${pct}%; background:${color}"></div>
             </div>
           </div>
         `;
@@ -4370,6 +4728,44 @@
       const periodKey = document.getElementById("analyticsPeriodSelect")?.value || "monthly";
       const snap = computeAnalyticsSnapshot(periodKey);
 
+      renderAnalyticsMultiSelectControl({
+        controlId: "analyticsMakesMultiControl",
+        dimensionKey: "makes",
+        placeholderText: "Makes",
+        availableItems: snap.allAvailableMakes
+      });
+      renderAnalyticsMultiSelectControl({
+        controlId: "analyticsModelsMultiControl",
+        dimensionKey: "models",
+        placeholderText: "Models",
+        availableItems: snap.allAvailableModels
+      });
+      renderAnalyticsMultiSelectControl({
+        controlId: "analyticsPricesMultiControl",
+        dimensionKey: "prices",
+        placeholderText: "Prices & Extras",
+        availableItems: snap.allAvailablePrices
+      });
+      renderAnalyticsMultiSelectControl({
+        controlId: "analyticsBizMultiControl",
+        dimensionKey: "biz",
+        placeholderText: "Business Lines",
+        availableItems: snap.allAvailableBiz
+      });
+
+      const switcherHosts = [
+        ["analyticsMakesChartSwitcher", "makes"],
+        ["analyticsModelsChartSwitcher", "models"],
+        ["analyticsPricesChartSwitcher", "prices"],
+        ["analyticsBizChartSwitcher", "biz"]
+      ];
+      switcherHosts.forEach(([hostId, cardKey]) => {
+        const host = document.getElementById(hostId);
+        if (host) {
+          host.innerHTML = renderChartTypeSelect(cardKey, analyticsChartTypes[cardKey] || "bar");
+        }
+      });
+
       document.getElementById("analyticsTotalEvents").textContent = String(snap.totalCount);
       document.getElementById("analyticsTopMake").textContent = snap.makesSorted[0]?.[0] || "—";
       document.getElementById("analyticsTopModel").textContent = snap.modelsSorted[0]?.[0] || "—";
@@ -4377,15 +4773,10 @@
       const topBizEntry = snap.bizKeywordsSorted.find(([k]) => k.startsWith("Division:"));
       document.getElementById("analyticsTopBiz").textContent = topBizEntry ? topBizEntry[0].replace(/^Division:\s*/, "") : "—";
 
-      renderVisualBarList("analyticsMakesList", snap.makesSorted, "No make searches recorded yet.");
-      renderVisualBarList("analyticsModelsList", snap.modelsSorted, "No model searches recorded yet.");
-
-      const combinedPriceExtra = [
-        ...snap.pricesSorted.map(([k, v]) => [`Price: ${k}`, v]),
-        ...snap.extrasSorted
-      ].sort((a, b) => Number(b[1]) - Number(a[1]));
-      renderVisualBarList("analyticsPricesList", combinedPriceExtra, "No price range or parameter filters recorded yet.");
-      renderVisualBarList("analyticsKeywordsList", snap.bizKeywordsSorted, "No business line clicks, keywords, or enquiries yet.");
+      renderVisualChart("analyticsMakesList", snap.makesSorted, "No make searches recorded yet.", analyticsChartTypes.makes);
+      renderVisualChart("analyticsModelsList", snap.modelsSorted, "No model searches recorded yet.", analyticsChartTypes.models);
+      renderVisualChart("analyticsPricesList", snap.pricesSorted, "No price range or parameter filters recorded yet.", analyticsChartTypes.prices);
+      renderVisualChart("analyticsKeywordsList", snap.bizKeywordsSorted, "No business line clicks, keywords, or enquiries yet.", analyticsChartTypes.biz);
     }
 
     function openAnalyticsModal() {
@@ -4400,6 +4791,10 @@
 
     function resetSearchAnalytics() {
       if (!isStaff) return;
+      analyticsSelectionState.makes = [];
+      analyticsSelectionState.models = [];
+      analyticsSelectionState.prices = [];
+      analyticsSelectionState.biz = [];
       appData.analytics = {
         totalSearches: 0, makes: {}, models: {}, priceRanges: {},
         conditions: {}, bodies: {}, years: {}, transmissions: {},
@@ -4418,8 +4813,7 @@
       const allRows = [
         ...snap.makesSorted.map(([k, v]) => ["Make", k, v]),
         ...snap.modelsSorted.map(([k, v]) => ["Model", k, v]),
-        ...snap.pricesSorted.map(([k, v]) => ["Price Bracket", k, v]),
-        ...snap.extrasSorted.map(([k, v]) => ["Parameter", k, v]),
+        ...snap.pricesSorted.map(([k, v]) => ["Price / Parameter", k, v]),
         ...snap.bizKeywordsSorted.map(([k, v]) => ["Business Line / Keyword / Enquiry", k, v])
       ];
 
@@ -4490,3 +4884,4 @@
   </script>
 </body>
 </html>
+
