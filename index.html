@@ -146,7 +146,7 @@
         <p class="text-xs font-bold tracking-widest uppercase gold-text mb-2">FEATURED INVENTORY</p>
         <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2">Vehicles in Our Showroom</h2>
         <p class="text-sm text-gray-400 max-w-2xl">
-          Use the centered search bar or dropdown menus below. Click any vehicle photo to enlarge and use the arrow controls to browse all angles.
+          Use the centered search bar or dropdown menus below. Click any vehicle photo or video to enlarge and use the arrow controls to browse all angles.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -176,128 +176,173 @@
         />
       </div>
 
-      <!-- 4 PRIMARY FILTERS (ALWAYS VISIBLE) -->
+      <!-- PRIMARY & CUSTOMER-VISIBLE FILTERS (CONDITION, MAKE, MODEL, BODY, PRICE RANGE, YEAR, TRANSMISSION, MILEAGE) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
+        <div id="filterCard-condition" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
             <label for="conditionSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Condition</label>
-            <span class="text-[11px] text-gray-400" id="activeConditionLabel">All</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-gray-400" id="activeConditionLabel">All</span>
+              <button type="button" data-remove-filter="condition" onclick="removeFilterOption('condition')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+            </div>
           </div>
           <select id="conditionSelect" onchange="onFilterDropdownChange('condition', this.value)" class="clean-dropdown"></select>
         </div>
 
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
+        <div id="filterCard-make" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
             <label for="makeSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">All Makes</label>
-            <span class="text-[11px] text-gray-400" id="activeMakeLabel">All</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-gray-400" id="activeMakeLabel">All</span>
+              <button type="button" data-remove-filter="make" onclick="removeFilterOption('make')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+            </div>
           </div>
           <select id="makeSelect" onchange="onFilterDropdownChange('make', this.value)" class="clean-dropdown"></select>
         </div>
 
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
+        <div id="filterCard-model" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
             <label for="modelSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Model / Type</label>
-            <span class="text-[11px] text-gray-400" id="activeModelLabel">All</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-gray-400" id="activeModelLabel">All</span>
+              <button type="button" data-remove-filter="model" onclick="removeFilterOption('model')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+            </div>
           </div>
           <select id="modelSelect" onchange="onFilterDropdownChange('model', this.value)" class="clean-dropdown"></select>
         </div>
 
-        <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
+        <div id="filterCard-body" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
             <label for="bodySelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">All Cars</label>
-            <span class="text-[11px] text-gray-400" id="activeBodyLabel">All</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-gray-400" id="activeBodyLabel">All</span>
+              <button type="button" data-remove-filter="body" onclick="removeFilterOption('body')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+            </div>
           </div>
           <select id="bodySelect" onchange="onFilterDropdownChange('body', this.value)" class="clean-dropdown"></select>
         </div>
+
+        <div id="filterCard-priceRange" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="priceRangeSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Price Range (₦)</label>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-gray-400" id="activePriceRangeLabel">All</span>
+              <button type="button" data-remove-filter="priceRange" onclick="removeFilterOption('priceRange')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+            </div>
+          </div>
+          <select id="priceRangeSelect" onchange="onFilterDropdownChange('priceRange', this.value)" class="clean-dropdown"></select>
+        </div>
+
+        <div id="filterCard-year" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="yearSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Year</label>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-gray-400" id="activeYearLabel">All</span>
+              <button type="button" data-remove-filter="year" onclick="removeFilterOption('year')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+            </div>
+          </div>
+          <select id="yearSelect" onchange="onFilterDropdownChange('year', this.value)" class="clean-dropdown"></select>
+        </div>
+
+        <div id="filterCard-transmission" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="transmissionSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Transmission</label>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-gray-400" id="activeTransmissionLabel">All</span>
+              <button type="button" data-remove-filter="transmission" onclick="removeFilterOption('transmission')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+            </div>
+          </div>
+          <select id="transmissionSelect" onchange="onFilterDropdownChange('transmission', this.value)" class="clean-dropdown"></select>
+        </div>
+
+        <div id="filterCard-mileage" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="mileageSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Mileage</label>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-gray-400" id="activeMileageLabel">All</span>
+              <button type="button" data-remove-filter="mileage" onclick="removeFilterOption('mileage')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+            </div>
+          </div>
+          <select id="mileageSelect" onchange="onFilterDropdownChange('mileage', this.value)" class="clean-dropdown"></select>
+        </div>
       </div>
 
-      <!-- SECONDARY / ADVANCED FILTERS (COLLAPSIBLE) -->
+      <!-- SECONDARY / ADVANCED FILTERS (HIDDEN FROM NON-STAFF CUSTOMERS UNLESS MANAGER TOGGLES) -->
       <div id="moreFiltersPanel" class="hidden pt-4 border-t border-gray-800/80">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="priceRangeSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Price Range (₦)</label>
-              <span class="text-[11px] text-gray-400" id="activePriceRangeLabel">All</span>
-            </div>
-            <select id="priceRangeSelect" onchange="onFilterDropdownChange('priceRange', this.value)" class="clean-dropdown"></select>
-          </div>
-
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="yearSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Year</label>
-              <span class="text-[11px] text-gray-400" id="activeYearLabel">All</span>
-            </div>
-            <select id="yearSelect" onchange="onFilterDropdownChange('year', this.value)" class="clean-dropdown"></select>
-          </div>
-
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div id="filterCard-trim" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <label for="trimSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Trim</label>
-              <span class="text-[11px] text-gray-400" id="activeTrimLabel">All</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-gray-400" id="activeTrimLabel">All</span>
+                <button type="button" data-remove-filter="trim" onclick="removeFilterOption('trim')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+              </div>
             </div>
             <select id="trimSelect" onchange="onFilterDropdownChange('trim', this.value)" class="clean-dropdown"></select>
           </div>
 
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="transmissionSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Transmission</label>
-              <span class="text-[11px] text-gray-400" id="activeTransmissionLabel">All</span>
-            </div>
-            <select id="transmissionSelect" onchange="onFilterDropdownChange('transmission', this.value)" class="clean-dropdown"></select>
-          </div>
-
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div id="filterCard-fuel" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <label for="fuelSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Fuel</label>
-              <span class="text-[11px] text-gray-400" id="activeFuelLabel">All</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-gray-400" id="activeFuelLabel">All</span>
+                <button type="button" data-remove-filter="fuel" onclick="removeFilterOption('fuel')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+              </div>
             </div>
             <select id="fuelSelect" onchange="onFilterDropdownChange('fuel', this.value)" class="clean-dropdown"></select>
           </div>
 
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div id="filterCard-engineCapacity" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <label for="engineCapacitySelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Engine Capacity</label>
-              <span class="text-[11px] text-gray-400" id="activeEngineCapacityLabel">All</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-gray-400" id="activeEngineCapacityLabel">All</span>
+                <button type="button" data-remove-filter="engineCapacity" onclick="removeFilterOption('engineCapacity')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+              </div>
             </div>
             <select id="engineCapacitySelect" onchange="onFilterDropdownChange('engineCapacity', this.value)" class="clean-dropdown"></select>
           </div>
 
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div id="filterCard-loadCapacity" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <label for="loadCapacitySelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Weight / Load Capacity</label>
-              <span class="text-[11px] text-gray-400" id="activeLoadCapacityLabel">All</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-gray-400" id="activeLoadCapacityLabel">All</span>
+                <button type="button" data-remove-filter="loadCapacity" onclick="removeFilterOption('loadCapacity')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+              </div>
             </div>
             <select id="loadCapacitySelect" onchange="onFilterDropdownChange('loadCapacity', this.value)" class="clean-dropdown"></select>
           </div>
 
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div id="filterCard-cylinder" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <label for="cylinderSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Cylinder</label>
-              <span class="text-[11px] text-gray-400" id="activeCylinderLabel">All</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-gray-400" id="activeCylinderLabel">All</span>
+                <button type="button" data-remove-filter="cylinder" onclick="removeFilterOption('cylinder')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+              </div>
             </div>
             <select id="cylinderSelect" onchange="onFilterDropdownChange('cylinder', this.value)" class="clean-dropdown"></select>
           </div>
 
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div id="filterCard-chassis" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <label for="chassisSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Chassis / VIN</label>
-              <span class="text-[11px] text-gray-400" id="activeChassisLabel">All</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-gray-400" id="activeChassisLabel">All</span>
+                <button type="button" data-remove-filter="chassis" onclick="removeFilterOption('chassis')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+              </div>
             </div>
             <select id="chassisSelect" onchange="onFilterDropdownChange('chassis', this.value)" class="clean-dropdown"></select>
           </div>
 
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="mileageSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Mileage</label>
-              <span class="text-[11px] text-gray-400" id="activeMileageLabel">All</span>
-            </div>
-            <select id="mileageSelect" onchange="onFilterDropdownChange('mileage', this.value)" class="clean-dropdown"></select>
-          </div>
-
-          <div class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div id="filterCard-status" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <label for="statusSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Status</label>
-              <span class="text-[11px] text-gray-400" id="activeStatusLabel">All</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-gray-400" id="activeStatusLabel">All</span>
+                <button type="button" data-remove-filter="status" onclick="removeFilterOption('status')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
+              </div>
             </div>
             <select id="statusSelect" onchange="onFilterDropdownChange('status', this.value)" class="clean-dropdown"></select>
           </div>
@@ -313,9 +358,9 @@
             aria-expanded="false"
             aria-controls="moreFiltersPanel"
             onclick="toggleMoreFilters()"
-            class="px-3.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer"
+            class="hidden px-3.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer"
           >
-            More Filters (11)
+            More Filters
           </button>
           <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-gray-400 hover:text-white underline cursor-pointer">
             Reset Filters
@@ -372,7 +417,7 @@
         <p class="text-xs font-bold tracking-widest uppercase gold-text mb-2">OTHER BUSINESS LINES</p>
         <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2">Dedicated Divisions &amp; Products</h2>
         <p class="text-sm text-gray-400 max-w-2xl">
-          Navigate product photos, review specifications, and reach the division manager directly for details and pricing.
+          Navigate product photos or short videos, review specifications, and reach the division manager directly for details and pricing.
         </p>
       </div>
       <button id="addBusinessLineBtn" type="button" onclick="openBusinessLineEditor(null)" class="hidden gold-bg font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer shrink-0">
@@ -390,14 +435,14 @@
         <p class="text-xs font-bold tracking-widest uppercase gold-text mb-2">ABOUT US</p>
         <h2 class="text-3xl font-bold text-white mb-4">ABM Kabara Motors Ltd.</h2>
         <p class="text-gray-300 leading-relaxed mb-6">
-          ABM Kabara Motors Ltd. is a trusted automotive dealership at No. 3 Obasanjo Road, Kofar Nassarawa, Kano 700103, Kano, Nigeria, providing inspected Brand New, Tokunbo, and Nigerian Used vehicles alongside dedicated business divisions. We operate daily from 09:00 – 18:00 hrs with transparent listings, multi-angle photo checks, and direct customer support.
+          ABM Kabara Motors Ltd. is a trusted automotive dealership at 3 Olusegun Obasanjo Way, Kofar Nassarawa, Kano 700103, Kano, Nigeria, providing inspected Brand New, Tokunbo, and Nigerian Used vehicles alongside dedicated business divisions. We operate daily from 09:00 – 18:00 hrs with transparent listings, multi-angle photo &amp; video checks, and direct customer support.
         </p>
         <div class="card-bg rounded-xl p-5 space-y-2.5 text-sm">
           <p class="text-gray-400"><strong class="text-white">Showroom Hours:</strong> Daily, 09:00 – 18:00 hrs</p>
           <p class="text-gray-400">
-            <strong class="text-white">Location:</strong> No. 3 Obasanjo Road, Kofar Nassarawa, Kano 700103, Kano
+            <strong class="text-white">Location:</strong> 3 Olusegun Obasanjo Way, Kofar Nassarawa, Kano 700103, Kano, Nigeria
             <a
-              href="https://www.google.com/maps/search/?api=1&query=No.+3+Obasanjo+Road%2C+Kofar+Nassarawa%2C+Kano+700103%2C+Kano"
+              href="https://www.google.com/maps/dir/?api=1&destination=3+Olusegun+Obasanjo+Way%2C+Kofar+Nassarawa%2C+Kano+700103%2C+Kano%2C+Nigeria"
               target="_blank"
               rel="noopener noreferrer"
               class="ml-2 text-xs font-bold gold-text underline"
@@ -405,7 +450,7 @@
               Get Directions &rarr;
             </a>
           </p>
-          <p class="text-gray-400"><strong class="text-white">Inspection Policy:</strong> Multi-angle gallery viewing, enlarged photo inspection &amp; engine checks</p>
+          <p class="text-gray-400"><strong class="text-white">Inspection Policy:</strong> Multi-angle gallery &amp; video viewing, enlarged inspection &amp; engine checks</p>
           <p class="text-gray-400"><strong class="text-white">Primary WhatsApp Line:</strong> <span id="aboutWhatsappSummary">+234 816 686 2712</span></p>
         </div>
       </div>
@@ -433,23 +478,65 @@
           <div class="card-bg rounded-xl p-5 space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h3 class="text-base font-bold text-white mb-1">Location</h3>
-                <p class="text-sm text-gray-300">No. 3 Obasanjo Road, Kofar Nassarawa, Kano 700103, Kano</p>
+                <h3 class="text-base font-bold text-white mb-1">Location &amp; Interactive Map</h3>
+                <p class="text-sm text-gray-300">3 Olusegun Obasanjo Way, Kofar Nassarawa, Kano 700103, Kano, Nigeria</p>
               </div>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=No.+3+Obasanjo+Road%2C+Kofar+Nassarawa%2C+Kano+700103%2C+Kano"
+                href="https://www.google.com/maps/dir/?api=1&destination=3+Olusegun+Obasanjo+Way%2C+Kofar+Nassarawa%2C+Kano+700103%2C+Kano%2C+Nigeria"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 gold-bg text-xs font-bold px-3.5 py-2 rounded-md transition shrink-0"
               >
-                Get Directions
+                Open Directions
               </a>
             </div>
 
-            <div class="w-full h-52 rounded-lg overflow-hidden border border-gray-800 bg-[#0b0d10]">
+            <div class="flex flex-wrap items-center gap-2 pt-1" role="tablist" aria-label="Map view modes">
+              <button type="button" id="mapTab2d" onclick="setContactMapMode('2d')" class="px-3 py-1.5 rounded-lg text-xs font-bold gold-bg transition cursor-pointer">
+                2D Map
+              </button>
+              <button type="button" id="mapTab3d" onclick="setContactMapMode('3d')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1b212b] hover:bg-[#252d3a] text-gray-200 border border-gray-700 transition cursor-pointer">
+                3D / Satellite
+              </button>
+              <button type="button" id="mapTabStreet" onclick="setContactMapMode('street')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1b212b] hover:bg-[#252d3a] text-gray-200 border border-gray-700 transition cursor-pointer">
+                Street View
+              </button>
+              <button type="button" id="mapTabDirections" onclick="setContactMapMode('directions')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1b212b] hover:bg-[#252d3a] text-gray-200 border border-gray-700 transition cursor-pointer">
+                Directions
+              </button>
+            </div>
+
+            <div id="contactMapDirectionsBar" class="hidden bg-[#0e1116] border border-gray-800 rounded-lg p-3 space-y-2">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="mapOriginInput"
+                  type="text"
+                  placeholder="Enter your starting location in Kano (optional)..."
+                  class="flex-1 bg-[#0b0d10] border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white gold-focus"
+                />
+                <button type="button" onclick="updateDirectionsPreview()" class="gold-bg px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer shrink-0">
+                  Update Route
+                </button>
+                <a
+                  id="externalDirectionsLink"
+                  href="https://www.google.com/maps/dir/?api=1&destination=3+Olusegun+Obasanjo+Way%2C+Kofar+Nassarawa%2C+Kano+700103%2C+Kano%2C+Nigeria"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold text-center shrink-0"
+                >
+                  Google Maps App
+                </a>
+              </div>
+              <p id="contactMapHelperText" class="text-[11px] text-gray-400">
+                Showing 2D street map for 3 Olusegun Obasanjo Way, Kofar Nassarawa, Kano 700103, Kano, Nigeria.
+              </p>
+            </div>
+
+            <div class="w-full h-56 rounded-lg overflow-hidden border border-gray-800 bg-[#0b0d10]">
               <iframe
+                id="contactMapIframe"
                 title="ABM Kabara Motors Showroom Map"
-                src="https://maps.google.com/maps?q=No.%203%20Obasanjo%20Road%2C%20Kofar%20Nassarawa%2C%20Kano%20700103%2C%20Kano&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=3%20Olusegun%20Obasanjo%20Way%2C%20Kofar%20Nassarawa%2C%20Kano%20700103%2C%20Kano%2C%20Nigeria&t=m&z=16&ie=UTF8&iwloc=&output=embed"
                 class="w-full h-full border-0"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
@@ -482,7 +569,7 @@
 
       <div class="flex flex-wrap items-center justify-center gap-4 text-gray-400">
         <button type="button" onclick="openLegalModal('terms')" class="hover:text-[#E5C158] underline cursor-pointer">
-          Terms of Sale
+          Terms of Sales
         </button>
         <button type="button" onclick="openLegalModal('privacy')" class="hover:text-[#E5C158] underline cursor-pointer">
           Privacy Policy
@@ -492,8 +579,11 @@
         </button>
       </div>
 
-      <div class="inline-flex items-center gap-2">
-        <span id="footerCloudStatus" class="px-2.5 py-1 rounded-md bg-red-950/80 text-red-400 border border-red-700/50 font-semibold">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2">
+        <button id="footerChangePasscodeBtn" type="button" onclick="openPasscodeModal()" class="hidden px-2.5 py-1 rounded-md bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 font-semibold transition cursor-pointer">
+          Change Passcode
+        </button>
+        <span id="footerCloudStatus" class="px-2.5 py-1 rounded-full bg-red-950/80 text-red-400 border border-red-700/50 font-semibold">
           Local browser
         </span>
         <button id="footerAuthBtn" type="button" onclick="handleTopAuthButton()" class="gold-bg font-bold px-2.5 py-1 rounded-md transition cursor-pointer">
@@ -503,7 +593,7 @@
     </div>
   </footer>
 
-  <!-- LEGAL INFO MODAL -->
+  <!-- LEGAL INFO MODAL (CUSTOMERS VIEW; MANAGERS EDIT/POST) -->
   <div id="legalModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target.id==='legalModal') closeLegalModal()">
     <div class="card-bg rounded-2xl max-w-xl w-full p-6 space-y-4 my-8 border border-[#D4AF37]/40">
       <div class="flex items-center justify-between border-b border-gray-800 pb-3 gap-3">
@@ -514,18 +604,18 @@
         <button type="button" onclick="closeLegalModal()" class="text-gray-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
       </div>
 
-      <!-- READ VIEW (VISITORS & STAFF) -->
+      <!-- READ VIEW (VISITORS & MANAGERS) -->
       <div id="legalModalReadView" class="space-y-4">
         <div id="legalModalBody" class="text-sm text-gray-300 space-y-3 leading-relaxed"></div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gray-800">
           <button id="editLegalPolicyBtn" type="button" onclick="enterLegalEditMode()" class="hidden px-3.5 py-2 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer">
-            Edit Policy Text
+            Edit / Post Policy
           </button>
           <button type="button" onclick="closeLegalModal()" class="gold-bg px-4 py-2 rounded-lg text-xs font-bold cursor-pointer ml-auto">Close</button>
         </div>
       </div>
 
-      <!-- EDIT VIEW (STAFF MODE ONLY) -->
+      <!-- EDIT / POST VIEW (MANAGER MODE ONLY) -->
       <form id="legalModalEditForm" onsubmit="saveLegalPolicy(event)" class="hidden space-y-4">
         <div>
           <label for="legalEditTitleInput" class="block text-xs font-semibold text-gray-300 mb-1">Policy Title</label>
@@ -533,7 +623,7 @@
         </div>
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label for="legalEditParagraphsInput" class="block text-xs font-semibold text-gray-300">Policy Paragraphs</label>
+            <label for="legalEditParagraphsInput" class="block text-xs font-semibold text-gray-300">Policy Text / New Post</label>
             <span class="text-[11px] text-gray-400">Separate paragraphs with a blank line</span>
           </div>
           <textarea id="legalEditParagraphsInput" rows="7" required class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-gray-200 leading-relaxed gold-focus"></textarea>
@@ -547,7 +637,7 @@
               Cancel
             </button>
             <button type="submit" class="gold-bg px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
-              Save Policy
+              Publish Policy
             </button>
           </div>
         </div>
@@ -555,7 +645,35 @@
     </div>
   </div>
 
-  <!-- VEHICLE EDITOR MODAL (STAFF) -->
+  <!-- MANAGER PASSCODE EDITOR MODAL -->
+  <div id="passcodeModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target.id==='passcodeModal') closePasscodeModal()">
+    <form id="passcodeForm" onsubmit="saveNewManagerPasscode(event)" class="card-bg rounded-2xl max-w-md w-full p-6 space-y-4 border border-[#D4AF37]/40">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">BOTTOM BANNER SECURITY</span>
+          <h3 class="text-lg font-bold text-white">Change Manager Passcode</h3>
+        </div>
+        <button type="button" onclick="closePasscodeModal()" class="text-gray-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div>
+        <label for="newManagerPasscodeInput" class="block text-xs font-semibold text-gray-300 mb-1">New Manager Passcode</label>
+        <input id="newManagerPasscodeInput" type="password" required minlength="4" placeholder="Enter new passcode (min 4 chars)..." class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white gold-focus" />
+      </div>
+      <div>
+        <label for="confirmManagerPasscodeInput" class="block text-xs font-semibold text-gray-300 mb-1">Confirm New Passcode</label>
+        <input id="confirmManagerPasscodeInput" type="password" required minlength="4" placeholder="Re-enter new passcode..." class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white gold-focus" />
+      </div>
+      <p id="passcodeFeedback" class="text-xs hidden"></p>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-gray-800">
+        <button type="button" onclick="closePasscodeModal()" class="px-4 py-2 text-xs text-gray-300 hover:text-white cursor-pointer">Cancel</button>
+        <button type="submit" class="gold-bg px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Save Passcode</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- VEHICLE EDITOR MODAL (STAFF / MANAGER) -->
   <div id="vehicleEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <form id="vehicleEditorForm" onsubmit="saveVehicleForm(event)" class="card-bg rounded-2xl max-w-2xl w-full p-6 space-y-4 my-8 border border-[#D4AF37]/40">
       <div class="flex items-center justify-between border-b border-gray-800 pb-3">
@@ -731,14 +849,14 @@
       </div>
 
       <div>
-        <label for="vehPhotoFiles" class="block text-xs font-semibold text-gray-300 mb-1">Upload Vehicle Photos (Up to 10 — Uploaded to Cloud Storage)</label>
-        <input id="vehPhotoFiles" type="file" accept="image/*" multiple onchange="handleVehiclePhotoUpload(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#1b212b] file:text-[#E5C158] file:font-semibold hover:file:bg-[#252d3a] cursor-pointer" />
+        <label for="vehPhotoFiles" class="block text-xs font-semibold text-gray-300 mb-1">Upload Vehicle Deck Photos &amp; Short Videos (Up to 10 items — Cloud Storage)</label>
+        <input id="vehPhotoFiles" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple onchange="handleVehiclePhotoUpload(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#1b212b] file:text-[#E5C158] file:font-semibold hover:file:bg-[#252d3a] cursor-pointer" />
         <p id="vehUploadStatus" class="text-[11px] text-gray-400 mt-1"></p>
       </div>
 
       <div>
-        <label for="vehPhotoUrls" class="block text-xs font-semibold text-gray-300 mb-1">Or Image URLs / Paths (One per line)</label>
-        <textarea id="vehPhotoUrls" rows="3" placeholder="https://... or images/car-front.jpg" class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3 py-2 text-xs text-white gold-focus"></textarea>
+        <label for="vehPhotoUrls" class="block text-xs font-semibold text-gray-300 mb-1">Or Image / Short Video URLs (One per line)</label>
+        <textarea id="vehPhotoUrls" rows="3" placeholder="https://... or images/car-front.jpg or https://.../walkaround.mp4" class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3 py-2 text-xs text-white gold-focus"></textarea>
       </div>
 
       <div id="vehPhotoPreviewList" class="flex flex-wrap gap-2"></div>
@@ -750,7 +868,7 @@
     </form>
   </div>
 
-  <!-- BUSINESS LINE EDITOR MODAL (STAFF) -->
+  <!-- BUSINESS LINE EDITOR MODAL (STAFF / MANAGER) -->
   <div id="businessLineEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <form id="businessLineForm" onsubmit="saveBusinessLineForm(event)" class="card-bg rounded-2xl max-w-xl w-full p-6 space-y-4 my-8 border border-[#D4AF37]/40">
       <div class="flex items-center justify-between border-b border-gray-800 pb-3">
@@ -785,14 +903,14 @@
       </div>
 
       <div>
-        <label for="bizPhotoFiles" class="block text-xs font-semibold text-gray-300 mb-1">Upload Product Photos (Uploaded to Cloud Storage)</label>
-        <input id="bizPhotoFiles" type="file" accept="image/*" multiple onchange="handleBizPhotoUpload(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#1b212b] file:text-[#E5C158] file:font-semibold hover:file:bg-[#252d3a] cursor-pointer" />
+        <label for="bizPhotoFiles" class="block text-xs font-semibold text-gray-300 mb-1">Upload Multiple Photos &amp; Short Videos (Up to 10 items — Cloud Storage)</label>
+        <input id="bizPhotoFiles" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple onchange="handleBizPhotoUpload(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#1b212b] file:text-[#E5C158] file:font-semibold hover:file:bg-[#252d3a] cursor-pointer" />
         <p id="bizUploadStatus" class="text-[11px] text-gray-400 mt-1"></p>
       </div>
 
       <div>
-        <label for="bizPhotoUrls" class="block text-xs font-semibold text-gray-300 mb-1">Or Image URLs / Paths (One per line)</label>
-        <textarea id="bizPhotoUrls" rows="2" placeholder="https://... or images/parts.jpg" class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3 py-2 text-xs text-white gold-focus"></textarea>
+        <label for="bizPhotoUrls" class="block text-xs font-semibold text-gray-300 mb-1">Or Image / Short Video URLs (One per line)</label>
+        <textarea id="bizPhotoUrls" rows="2" placeholder="https://... or images/parts.jpg or https://.../clip.mp4" class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3 py-2 text-xs text-white gold-focus"></textarea>
       </div>
 
       <div id="bizPhotoPreviewList" class="flex flex-wrap gap-2"></div>
@@ -838,7 +956,7 @@
     </div>
   </div>
 
-  <!-- ENLARGED IMAGE LIGHTBOX MODAL (VISITORS & STAFF) -->
+  <!-- ENLARGED IMAGE & SHORT VIDEO LIGHTBOX MODAL (VISITORS & STAFF) -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleLightboxBackdrop(event)">
     <div id="lightboxCard" class="card-bg rounded-2xl max-w-4xl w-full overflow-hidden border border-[#D4AF37]/40 flex flex-col max-h-[95vh]">
       <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-gray-800 bg-[#0e1116]">
@@ -854,14 +972,15 @@
         </div>
       </div>
 
-      <div class="relative bg-black flex-1 flex items-center justify-center min-h-[300px] sm:min-h-[440px]">
-        <button type="button" onclick="stepLightbox(-1)" aria-label="Previous photo" class="absolute left-3 z-10 w-10 h-10 rounded-full bg-black/75 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center text-xl font-bold transition cursor-pointer">
+      <div id="lightboxStage" class="relative bg-black flex-1 flex items-center justify-center min-h-[300px] sm:min-h-[440px]">
+        <button type="button" onclick="stepLightbox(-1)" aria-label="Previous media item" class="absolute left-3 z-10 w-10 h-10 rounded-full bg-black/75 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center text-xl font-bold transition cursor-pointer">
           &lsaquo;
         </button>
 
         <img id="lightboxImg" src="" alt="Enlarged view" class="max-h-[70vh] w-full object-contain" />
+        <video id="lightboxVideo" src="" controls playsinline class="hidden max-h-[70vh] w-full object-contain bg-black"></video>
 
-        <button type="button" onclick="stepLightbox(1)" aria-label="Next photo" class="absolute right-3 z-10 w-10 h-10 rounded-full bg-black/75 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center text-xl font-bold transition cursor-pointer">
+        <button type="button" onclick="stepLightbox(1)" aria-label="Next media item" class="absolute right-3 z-10 w-10 h-10 rounded-full bg-black/75 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center text-xl font-bold transition cursor-pointer">
           &rsaquo;
         </button>
       </div>
@@ -879,25 +998,37 @@
     </div>
   </div>
 
-  <!-- ADMIN SEARCH ANALYTICS DASHBOARD MODAL (STAFF) -->
+  <!-- ADMIN SEARCH ANALYTICS DASHBOARD MODAL (STAFF / MANAGER) -->
   <div id="analyticsModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target.id==='analyticsModal') closeAnalyticsModal()">
-    <div class="card-bg rounded-2xl max-w-4xl w-full p-6 space-y-5 my-8 border border-[#D4AF37]/40">
-      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+    <div class="card-bg rounded-2xl max-w-5xl w-full p-6 space-y-5 my-8 border border-[#D4AF37]/40">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-800 pb-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">ADMIN ANALYTICS DASHBOARD</span>
-          <h3 class="text-xl font-bold text-white">Customer Search &amp; Demand Insights</h3>
+          <h3 class="text-xl font-bold text-white">Customer Search, Demand &amp; Business Line Insights</h3>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="analyticsPeriodSelect" onchange="renderAnalyticsDashboard()" class="bg-[#0b0d10] border border-gray-700 rounded-lg px-3 py-1.5 text-xs font-bold text-[#E5C158] gold-focus cursor-pointer">
+            <option value="weekly">Weekly (7 Days)</option>
+            <option value="monthly" selected>Monthly (30 Days)</option>
+            <option value="quarterly">Quarterly (90 Days)</option>
+            <option value="yearly">Yearly (365 Days)</option>
+          </select>
+          <button type="button" onclick="exportAnalyticsOffice('excel')" class="px-3 py-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/50 text-xs font-bold cursor-pointer">
+            Export Excel (.xls)
+          </button>
+          <button type="button" onclick="exportAnalyticsOffice('word')" class="px-3 py-1.5 rounded-lg bg-sky-950/80 hover:bg-sky-900 text-sky-300 border border-sky-700/50 text-xs font-bold cursor-pointer">
+            Export Word (.doc)
+          </button>
           <button type="button" onclick="resetSearchAnalytics()" class="px-3 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-semibold cursor-pointer">
-            Reset Analytics
+            Reset
           </button>
           <button type="button" onclick="closeAnalyticsModal()" class="text-gray-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-3.5">
-          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Total Searches / Filters</span>
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Searches / Filters</span>
           <strong id="analyticsTotalEvents" class="text-2xl font-extrabold gold-text mt-1 block">0</strong>
         </div>
         <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-3.5">
@@ -912,53 +1043,57 @@
           <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Top Price Bracket</span>
           <strong id="analyticsTopPrice" class="text-base font-bold text-white mt-1 block truncate">—</strong>
         </div>
+        <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-3.5">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Top Business Line</span>
+          <strong id="analyticsTopBiz" class="text-base font-bold text-white mt-1 block truncate">—</strong>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
-          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Makes</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Makes (Visual Chart)</h4>
           <div id="analyticsMakesList" class="space-y-2 text-xs text-gray-300"></div>
         </div>
 
         <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
-          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Models</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Models (Visual Chart)</h4>
           <div id="analyticsModelsList" class="space-y-2 text-xs text-gray-300"></div>
         </div>
 
         <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
-          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Most-Searched Price Brackets</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Price Brackets &amp; Extra Parameters</h4>
           <div id="analyticsPricesList" class="space-y-2 text-xs text-gray-300"></div>
         </div>
 
         <div class="bg-[#0e1116] border border-gray-800 rounded-xl p-4 space-y-2.5">
-          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Top Search Bar Keywords &amp; WhatsApp Clicks</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider gold-text">Other Business Lines, Keywords &amp; WhatsApp Clicks</h4>
           <div id="analyticsKeywordsList" class="space-y-2 text-xs text-gray-300"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- STAFF AUTHORIZED LOGIN MODAL -->
+  <!-- STAFF / MANAGER AUTHORIZED LOGIN MODAL -->
   <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <form id="authForm" onsubmit="loginStaff(event)" class="card-bg rounded-xl max-w-md w-full p-6 space-y-4 border border-[#D4AF37]/40">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-white">Authorized Staff Login</h3>
+        <h3 class="text-lg font-bold text-white">Authorized Manager / Staff Login</h3>
         <button type="button" onclick="toggleAuthModal()" class="text-gray-400 hover:text-white text-xl cursor-pointer">&times;</button>
       </div>
       <p class="text-xs text-gray-400">
-        Enter staff passcode to manage showroom vehicles, upload up to 10 photos per vehicle, edit business lines &amp; manage social/manager contacts.
+        Enter manager passcode to manage showroom vehicles, upload photos &amp; short videos, edit business lines, post/edit policies, and change passcode.
       </p>
-      <input type="password" id="staffPasscode" placeholder="Enter staff passcode..." class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white gold-focus" />
+      <input type="password" id="staffPasscode" placeholder="Enter manager passcode..." class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-white gold-focus" />
       <p id="authError" class="text-xs text-red-400 hidden">Invalid passcode. Please try again.</p>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="toggleAuthModal()" class="px-4 py-2 text-xs text-gray-300 hover:text-white cursor-pointer">Cancel</button>
-        <button type="submit" class="gold-bg px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Unlock Staff Mode</button>
+        <button type="submit" class="gold-bg px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">Unlock Manager Mode</button>
       </div>
     </form>
   </div>
 
   <script>
-    const STAFF_PASSCODE = "abm2026";
+    const DEFAULT_STAFF_PASSCODE = "abm2026";
     const STORAGE_KEY = "abm_kabara_motors_data_v1";
     const STAFF_SESSION_KEY = "abm_kabara_staff_session_v1";
 
@@ -974,30 +1109,12 @@
     const DEFAULT_TRIMS = ["LE", "XLE", "V6", "V4", "V8"];
     const DEFAULT_COLORS = ["Silver", "Black", "White", "Grey", "Red", "Blue", "Gold", "Burgundy"];
     const DEFAULT_ENGINE_CAPACITIES = [
-      "1.4 Ltr",
-      "1.6 Ltr",
-      "1.8 Ltr",
-      "2.0 Ltr",
-      "2.4 Ltr",
-      "2.5 Ltr",
-      "2.8 Ltr",
-      "3.0 Ltr",
-      "3.5 Ltr",
-      "5.0 Ltr"
+      "1.4 Ltr", "1.6 Ltr", "1.8 Ltr", "2.0 Ltr", "2.4 Ltr",
+      "2.5 Ltr", "2.8 Ltr", "3.0 Ltr", "3.5 Ltr", "5.0 Ltr"
     ];
     const DEFAULT_LOAD_CAPACITIES = [
-      "1 ton",
-      "1.5 ton",
-      "2 ton",
-      "2.5 ton",
-      "3 ton",
-      "4 ton",
-      "5 ton",
-      "6 ton",
-      "7 ton",
-      "8 ton",
-      "9 ton",
-      "10 ton"
+      "1 ton", "1.5 ton", "2 ton", "2.5 ton", "3 ton", "4 ton",
+      "5 ton", "6 ton", "7 ton", "8 ton", "9 ton", "10 ton"
     ];
     const DEFAULT_CYLINDERS = ["V4", "V6", "V8", "V12"];
     const DEFAULT_CHASSIS_TYPES = [
@@ -1026,9 +1143,9 @@
 
     const DEFAULT_LEGAL_PAGES = {
       terms: {
-        title: "Terms of Sale",
+        title: "Terms of Sales",
         paragraphs: [
-          "All vehicles listed on ABM Kabara Motors Ltd. are subject to prior sale and physical inspection at our showroom (No. 3 Obasanjo Road, Kofar Nassarawa, Kano 700103, Kano).",
+          "All vehicles listed on ABM Kabara Motors Ltd. are subject to prior sale and physical inspection at our showroom (3 Olusegun Obasanjo Way, Kofar Nassarawa, Kano 700103, Kano, Nigeria).",
           "Price guides shown on listings are indicative and negotiable upon confirmation with our sales team. Vehicles are sold on an inspected basis unless a written pre-delivery agreement states otherwise."
         ]
       },
@@ -1181,6 +1298,60 @@
       activeLegalPolicyKey = null;
     }
 
+    // MANAGER PASSCODE MODAL
+    function openPasscodeModal() {
+      if (!isStaff) return;
+      const modal = document.getElementById("passcodeModal");
+      const fb = document.getElementById("passcodeFeedback");
+      document.getElementById("newManagerPasscodeInput").value = "";
+      document.getElementById("confirmManagerPasscodeInput").value = "";
+      if (fb) {
+        fb.textContent = "";
+        fb.className = "text-xs hidden";
+      }
+      modal?.classList.remove("hidden");
+    }
+
+    function closePasscodeModal() {
+      document.getElementById("passcodeModal")?.classList.add("hidden");
+    }
+
+    function saveNewManagerPasscode(event) {
+      event.preventDefault();
+      if (!isStaff) return;
+      const nextPass = (document.getElementById("newManagerPasscodeInput")?.value || "").trim();
+      const confirmPass = (document.getElementById("confirmManagerPasscodeInput")?.value || "").trim();
+      const fb = document.getElementById("passcodeFeedback");
+
+      if (nextPass.length < 4) {
+        if (fb) {
+          fb.textContent = "Passcode must be at least 4 characters.";
+          fb.className = "text-xs text-red-400";
+        }
+        return;
+      }
+      if (nextPass !== confirmPass) {
+        if (fb) {
+          fb.textContent = "Passcodes do not match.";
+          fb.className = "text-xs text-red-400";
+        }
+        return;
+      }
+
+      appData.managerPasscode = nextPass;
+      saveAppData();
+      if (fb) {
+        fb.textContent = "Manager passcode updated and synced.";
+        fb.className = "text-xs text-emerald-400";
+      }
+      setTimeout(() => closePasscodeModal(), 700);
+    }
+
+    function getActiveManagerPasscode() {
+      const saved = String(appData?.managerPasscode || "").trim();
+      return saved || DEFAULT_STAFF_PASSCODE;
+    }
+
     function normalizeBodyTypeName(bodyName) {
       const clean = String(bodyName || "").trim();
       if (!clean) return "";
@@ -1195,6 +1366,15 @@
       if (!clean) return "Handle";
       if (/^whasapp\s*2$/i.test(clean)) return "WhatsApp 2";
       return clean;
+    }
+
+    function isVideoSource(src) {
+      const clean = String(src || "").trim().toLowerCase();
+      if (!clean) return false;
+      return (
+        clean.startsWith("data:video/") ||
+        /\.(mp4|webm|mov|m4v|ogg)(\?|#|$)/i.test(clean)
+      );
     }
 
     const DEFAULT_VEHICLE_CATALOG = {
@@ -1225,7 +1405,7 @@
           <rect x="24" y="24" width="752" height="452" rx="18" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="2"/>
           <text x="400" y="205" text-anchor="middle" fill="${accent}" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">ABM KABARA MOTORS LTD. • KANO</text>
           <text x="400" y="258" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">${safeLabel}</text>
-          <text x="400" y="302" text-anchor="middle" fill="#9ca3af" font-family="Inter, Arial, sans-serif" font-size="18">Click photo to enlarge • Use arrows to browse angles</text>
+          <text x="400" y="302" text-anchor="middle" fill="#9ca3af" font-family="Inter, Arial, sans-serif" font-size="18">Click photo/video to enlarge • Use arrows to browse angles</text>
         </svg>
       `;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
@@ -1233,13 +1413,21 @@
 
     const DEFAULT_DATA = {
       lastUpdated: 0,
+      managerPasscode: DEFAULT_STAFF_PASSCODE,
       analytics: {
         totalSearches: 0,
         makes: {},
         models: {},
         priceRanges: {},
+        conditions: {},
+        bodies: {},
+        years: {},
+        transmissions: {},
+        mileages: {},
+        businessLines: {},
         keywords: {},
-        enquiries: {}
+        enquiries: {},
+        events: []
       },
       primaryWhatsapp: "2348166862712",
       legalPages: normalizeLegalPages(null),
@@ -1268,6 +1456,7 @@
           engineCapacity: "3.5 Ltr",
           loadCapacity: "",
           cylinder: "V6",
+          mileage: "30,000 – 60,000 km",
           color: "Silver",
           priceRange: "₦20M – ₦30M",
           status: "Available",
@@ -1289,6 +1478,7 @@
           engineCapacity: "3.5 Ltr",
           loadCapacity: "",
           cylinder: "V6",
+          mileage: "30,000 – 60,000 km",
           color: "Black",
           priceRange: "₦20M – ₦30M",
           status: "Available",
@@ -1310,6 +1500,7 @@
           engineCapacity: "2.5 Ltr",
           loadCapacity: "",
           cylinder: "V4",
+          mileage: "60,000 – 100,000 km",
           color: "Grey",
           priceRange: "₦5M – ₦10M",
           status: "Available",
@@ -1488,11 +1679,19 @@
         makes: rawAnalytics.makes && typeof rawAnalytics.makes === "object" ? { ...rawAnalytics.makes } : {},
         models: rawAnalytics.models && typeof rawAnalytics.models === "object" ? { ...rawAnalytics.models } : {},
         priceRanges: rawAnalytics.priceRanges && typeof rawAnalytics.priceRanges === "object" ? { ...rawAnalytics.priceRanges } : {},
+        conditions: rawAnalytics.conditions && typeof rawAnalytics.conditions === "object" ? { ...rawAnalytics.conditions } : {},
+        bodies: rawAnalytics.bodies && typeof rawAnalytics.bodies === "object" ? { ...rawAnalytics.bodies } : {},
+        years: rawAnalytics.years && typeof rawAnalytics.years === "object" ? { ...rawAnalytics.years } : {},
+        transmissions: rawAnalytics.transmissions && typeof rawAnalytics.transmissions === "object" ? { ...rawAnalytics.transmissions } : {},
+        mileages: rawAnalytics.mileages && typeof rawAnalytics.mileages === "object" ? { ...rawAnalytics.mileages } : {},
+        businessLines: rawAnalytics.businessLines && typeof rawAnalytics.businessLines === "object" ? { ...rawAnalytics.businessLines } : {},
         keywords: rawAnalytics.keywords && typeof rawAnalytics.keywords === "object" ? { ...rawAnalytics.keywords } : {},
-        enquiries: rawAnalytics.enquiries && typeof rawAnalytics.enquiries === "object" ? { ...rawAnalytics.enquiries } : {}
+        enquiries: rawAnalytics.enquiries && typeof rawAnalytics.enquiries === "object" ? { ...rawAnalytics.enquiries } : {},
+        events: Array.isArray(rawAnalytics.events) ? rawAnalytics.events.slice(-1000) : []
       };
       return {
         lastUpdated: Number(parsed.lastUpdated) || 0,
+        managerPasscode: String(parsed.managerPasscode || DEFAULT_STAFF_PASSCODE).trim() || DEFAULT_STAFF_PASSCODE,
         analytics: normalizedAnalytics,
         primaryWhatsapp: parsed.primaryWhatsapp || DEFAULT_DATA.primaryWhatsapp,
         legalPages: normalizeLegalPages(parsed.legalPages),
@@ -1714,7 +1913,29 @@
       return `https://wa.me/${digits}?text=${text}`;
     }
 
-    function compressToJpegBlob(file, maxWidth = 960, quality = 0.72) {
+    function buildVehicleWhatsappUrl(v) {
+      const trimLabel = String(v.trim || "").trim();
+      const title = `${v.year || ""} ${v.make || ""} ${v.model || ""}${trimLabel ? ` ${trimLabel}` : ""}`.trim();
+      const specs = [
+        v.condition,
+        v.body ? normalizeBodyTypeName(v.body) : "",
+        v.transmission,
+        v.fuel,
+        v.engineCapacity,
+        v.mileage,
+        v.priceRange
+      ].filter(Boolean).join(" • ");
+      const msg = `Hello ABM Kabara Motors, I am interested in ${title} (${specs}). Please share price & availability details.`;
+      return buildWhatsappLink(appData.primaryWhatsapp, msg);
+    }
+
+    async function compressMediaForUpload(file, maxWidth = 960, quality = 0.72) {
+      const mime = String(file.type || "").toLowerCase();
+      if (mime.startsWith("video/") || isVideoSource(file.name)) {
+        const rawExt = (file.name.split(".").pop() || "mp4").toLowerCase().replace(/[^a-z0-9]/g, "") || "mp4";
+        return { blob: file, ext: rawExt, contentType: file.type || "video/mp4" };
+      }
+
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -1762,7 +1983,7 @@
     }
 
     async function uploadPhotoToSupabaseStorage(file, folder = "vehicles") {
-      const { blob, ext, contentType } = await compressToJpegBlob(file);
+      const { blob, ext, contentType } = await compressMediaForUpload(file);
       const uniqueName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
       const uploadUrl = `${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${uniqueName}`;
 
@@ -1801,7 +2022,7 @@
       }
     }
 
-    // AUTH & STAFF MODE
+    // AUTH & MANAGER MODE
     function toggleAuthModal() {
       const modal = document.getElementById("authModal");
       const input = document.getElementById("staffPasscode");
@@ -1823,7 +2044,7 @@
       const err = document.getElementById("authError");
       const entered = (input?.value || "").trim();
 
-      if (entered && entered === STAFF_PASSCODE) {
+      if (entered && entered === getActiveManagerPasscode()) {
         isStaff = true;
         sessionStorage.setItem(STAFF_SESSION_KEY, "true");
         if (err) err.classList.add("hidden");
@@ -1852,6 +2073,10 @@
 
     function syncStaffUI() {
       const footerAuthBtn = document.getElementById("footerAuthBtn");
+      const changePasscodeBtn = document.getElementById("footerChangePasscodeBtn");
+      const toggleMoreBtn = document.getElementById("toggleMoreFiltersBtn");
+      const morePanel = document.getElementById("moreFiltersPanel");
+
       const staffButtonIds = [
         "analyticsDashboardBtn",
         "editSocialsBtn",
@@ -1866,13 +2091,29 @@
         if (el) el.classList.toggle("hidden", !isStaff);
       });
 
+      if (changePasscodeBtn) {
+        changePasscodeBtn.classList.toggle("hidden", !isStaff);
+      }
+
+      if (toggleMoreBtn) {
+        toggleMoreBtn.classList.toggle("hidden", !isStaff);
+      }
+
+      if (!isStaff && morePanel) {
+        morePanel.classList.add("hidden");
+      }
+
+      document.querySelectorAll("[data-remove-filter]").forEach((btn) => {
+        btn.classList.toggle("hidden", !isStaff);
+      });
+
       if (footerAuthBtn) {
         if (isStaff) {
           footerAuthBtn.textContent = "Logout";
           footerAuthBtn.className = "px-3.5 py-1.5 rounded-md bg-[#1b212b] hover:bg-[#252d3a] text-gray-200 border border-gray-700 font-bold transition cursor-pointer";
         } else {
           footerAuthBtn.textContent = "Login";
-          footerAuthBtn.className = "gold-bg font-bold px-3.5 py-1.5 rounded-md transition cursor-pointer";
+          footerAuthBtn.className = "gold-bg font-bold px-2.5 py-1 rounded-md transition cursor-pointer";
         }
       }
 
@@ -1893,6 +2134,68 @@
       syncContactsSummary();
       renderBusinessLines();
       renderSocials();
+    }
+
+    // INTERACTIVE MAP (2D, 3D / SATELLITE, STREET VIEW, DIRECTIONS)
+    const SHOWROOM_ADDRESS = "3 Olusegun Obasanjo Way, Kofar Nassarawa, Kano 700103, Kano, Nigeria";
+    let currentMapMode = "2d";
+
+    function setContactMapMode(mode) {
+      currentMapMode = mode;
+      const modes = ["2d", "3d", "street", "directions"];
+      modes.forEach((m) => {
+        const tab = document.getElementById(`mapTab${m.charAt(0).toUpperCase() + m.slice(1)}`);
+        if (!tab) return;
+        if (m === mode) {
+          tab.className = "px-3 py-1.5 rounded-lg text-xs font-bold gold-bg transition cursor-pointer";
+        } else {
+          tab.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1b212b] hover:bg-[#252d3a] text-gray-200 border border-gray-700 transition cursor-pointer";
+        }
+      });
+
+      const dirBar = document.getElementById("contactMapDirectionsBar");
+      if (dirBar) {
+        dirBar.classList.toggle("hidden", mode !== "directions");
+      }
+
+      updateContactMapIframe();
+    }
+
+    function updateDirectionsPreview() {
+      updateContactMapIframe();
+    }
+
+    function updateContactMapIframe() {
+      const iframe = document.getElementById("contactMapIframe");
+      const helper = document.getElementById("contactMapHelperText");
+      const extLink = document.getElementById("externalDirectionsLink");
+      if (!iframe) return;
+
+      const encodedDest = encodeURIComponent(SHOWROOM_ADDRESS);
+      const originRaw = (document.getElementById("mapOriginInput")?.value || "").trim();
+
+      if (currentMapMode === "3d") {
+        iframe.src = `https://maps.google.com/maps?q=${encodedDest}&t=k&z=18&ie=UTF8&iwloc=&output=embed`;
+        if (helper) helper.textContent = `3D / Satellite aerial view for ${SHOWROOM_ADDRESS}.`;
+      } else if (currentMapMode === "street") {
+        iframe.src = `https://maps.google.com/maps?q=${encodedDest}&layer=c&t=m&z=17&ie=UTF8&iwloc=&output=embed`;
+        if (helper) helper.textContent = `Street-level map & surroundings for ${SHOWROOM_ADDRESS}.`;
+      } else if (currentMapMode === "directions") {
+        const originParam = originRaw ? `&saddr=${encodeURIComponent(originRaw)}` : "";
+        iframe.src = `https://maps.google.com/maps?${originParam ? `${originParam.slice(1)}&` : ""}daddr=${encodedDest}&t=m&z=15&ie=UTF8&iwloc=&output=embed`;
+        const mapsUrl = originRaw
+          ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originRaw)}&destination=${encodedDest}`
+          : `https://www.google.com/maps/dir/?api=1&destination=${encodedDest}`;
+        if (extLink) extLink.href = mapsUrl;
+        if (helper) {
+          helper.textContent = originRaw
+            ? `Routing from "${originRaw}" to ${SHOWROOM_ADDRESS}.`
+            : `Enter your starting point above or open Google Maps for turn-by-turn directions to ${SHOWROOM_ADDRESS}.`;
+        }
+      } else {
+        iframe.src = `https://maps.google.com/maps?q=${encodedDest}&t=m&z=16&ie=UTF8&iwloc=&output=embed`;
+        if (helper) helper.textContent = `Showing 2D map for ${SHOWROOM_ADDRESS}.`;
+      }
     }
 
     // CONTACTS & SOCIALS WITH PLATFORM ICONS AND TAGS
@@ -2011,7 +2314,7 @@
       closeSocialEditor();
     }
 
-    // DROPDOWN FILTERS & SEARCH
+    // DROPDOWN FILTERS, OPTION REMOVAL & SEARCH
     const FILTER_CONFIG = [
       { key: "condition", field: "condition", selectId: "conditionSelect", labelId: "activeConditionLabel", allLabel: "All Conditions" },
       { key: "make", field: "make", selectId: "makeSelect", labelId: "activeMakeLabel", allLabel: "All Makes" },
@@ -2134,6 +2437,57 @@
       return unique.sort((a, b) => a.localeCompare(b));
     }
 
+    function removeFilterOption(filterKey) {
+      if (!isStaff) return;
+      const cfg = FILTER_CONFIG.find((c) => c.key === filterKey);
+      if (!cfg) return;
+      const select = document.getElementById(cfg.selectId);
+      const chosenVal = String(select?.value || "").trim();
+      if (!chosenVal || chosenVal === "All") {
+        window.alert(`Select a specific ${cfg.labelId.replace("active", "").replace("Label", "")} option first to remove it.`);
+        return;
+      }
+
+      if (!window.confirm(`Remove "${chosenVal}" from ${cfg.allLabel}?`)) return;
+
+      if (filterKey === "make") {
+        const key = Object.keys(appData.catalog || {}).find((k) => k.toLowerCase() === chosenVal.toLowerCase());
+        if (key) delete appData.catalog[key];
+      } else if (filterKey === "model") {
+        Object.keys(appData.catalog || {}).forEach((mk) => {
+          if (Array.isArray(appData.catalog[mk])) {
+            appData.catalog[mk] = appData.catalog[mk].filter((m) => m.toLowerCase() !== chosenVal.toLowerCase());
+          }
+        });
+      } else {
+        const listMap = {
+          body: "bodyTypes",
+          fuel: "fuelTypes",
+          trim: "trimTypes",
+          engineCapacity: "engineCapacities",
+          loadCapacity: "loadCapacities",
+          cylinder: "cylinderTypes",
+          chassis: "chassisTypes",
+          mileage: "mileageRanges",
+          priceRange: "priceRanges"
+        };
+        const listKey = listMap[filterKey];
+        if (listKey && Array.isArray(appData[listKey])) {
+          appData[listKey] = appData[listKey].filter((item) => String(item).toLowerCase() !== chosenVal.toLowerCase());
+        }
+        appData.vehicles.forEach((v) => {
+          if (String(v[cfg.field] || "").trim().toLowerCase() === chosenVal.toLowerCase()) {
+            v[cfg.field] = "";
+          }
+        });
+      }
+
+      selectedFilters[filterKey] = "All";
+      saveAppData();
+      renderFilterDropdowns();
+      applyFilters();
+    }
+
     function onFilterDropdownChange(key, value) {
       const normalizedVal = key === "body" && value !== "All" ? normalizeBodyTypeName(value) : (value || "All");
       selectedFilters[key] = normalizedVal;
@@ -2141,7 +2495,12 @@
         recordSearchAnalytics({
           make: key === "make" ? normalizedVal : "",
           model: key === "model" ? normalizedVal : "",
-          priceRange: key === "priceRange" ? normalizedVal : ""
+          priceRange: key === "priceRange" ? normalizedVal : "",
+          condition: key === "condition" ? normalizedVal : "",
+          body: key === "body" ? normalizedVal : "",
+          year: key === "year" ? normalizedVal : "",
+          transmission: key === "transmission" ? normalizedVal : "",
+          mileage: key === "mileage" ? normalizedVal : ""
         });
       }
       if (key === "make") {
@@ -2203,22 +2562,9 @@
 
         if (mainQuery) {
           const haystack = [
-            v.make,
-            v.model,
-            v.trim,
-            v.year,
-            v.condition,
-            vBody,
-            v.transmission,
-            v.fuel,
-            v.engineCapacity,
-            v.loadCapacity,
-            v.cylinder,
-            v.chassis,
-            v.mileage,
-            v.color,
-            v.priceRange,
-            v.status
+            v.make, v.model, v.trim, v.year, v.condition, vBody, v.transmission,
+            v.fuel, v.engineCapacity, v.loadCapacity, v.cylinder, v.chassis,
+            v.mileage, v.color, v.priceRange, v.status
           ].join(" ").toLowerCase();
           if (!haystack.includes(mainQuery)) return false;
         }
@@ -2235,17 +2581,7 @@
     }
 
     const ADVANCED_FILTER_KEYS = [
-      "priceRange",
-      "year",
-      "trim",
-      "transmission",
-      "fuel",
-      "engineCapacity",
-      "loadCapacity",
-      "cylinder",
-      "chassis",
-      "mileage",
-      "status"
+      "trim", "fuel", "engineCapacity", "loadCapacity", "cylinder", "chassis", "status"
     ];
 
     function updateMoreFiltersButton() {
@@ -2267,6 +2603,7 @@
     }
 
     function toggleMoreFilters() {
+      if (!isStaff) return;
       const panel = document.getElementById("moreFiltersPanel");
       if (!panel) return;
       panel.classList.toggle("hidden");
@@ -2293,7 +2630,7 @@
       applyFilters();
     }
 
-    // INVENTORY RENDERING & PHOTO NAVIGATION
+    // INVENTORY RENDERING & PHOTO / SHORT VIDEO NAVIGATION
     function getVehiclePhotos(vehicle) {
       if (Array.isArray(vehicle.photos) && vehicle.photos.length) return vehicle.photos;
       return [createPlaceholderPhoto(`${vehicle.year || ""} ${vehicle.make || ""} ${vehicle.model || ""}`.trim())];
@@ -2306,6 +2643,15 @@
       const photos = getVehiclePhotos(veh);
       const current = cardPhotoIndex[vehicleId] || 0;
       cardPhotoIndex[vehicleId] = (current + delta + photos.length) % photos.length;
+      applyFilters();
+    }
+
+    function toggleVehicleSoldStatus(vehicleId) {
+      if (!isStaff) return;
+      const veh = appData.vehicles.find((v) => v.id === vehicleId);
+      if (!veh) return;
+      veh.status = String(veh.status || "").toLowerCase() === "sold" ? "Available" : "Sold";
+      saveAppData();
       applyFilters();
     }
 
@@ -2330,6 +2676,7 @@
         const photos = getVehiclePhotos(v);
         const idx = (cardPhotoIndex[v.id] || 0) % photos.length;
         const activePhoto = photos[idx];
+        const isVid = isVideoSource(activePhoto);
         const bodyLabel = normalizeBodyTypeName(v.body);
         const trimLabel = String(v.trim || "").trim();
         const engineLabel = String(v.engineCapacity || "").trim();
@@ -2350,12 +2697,23 @@
           <article class="card-bg rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D4AF37]/60 transition ${isSold ? "opacity-90" : ""}">
             <div>
               <div class="relative h-52 bg-black overflow-hidden group cursor-pointer" onclick="openVehicleLightbox('${escapeHtml(v.id)}', ${idx})">
-                <img
-                  src="${escapeHtml(activePhoto)}"
-                  alt="${escapeHtml(title)}"
-                  class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300 ${isSold ? "grayscale-[35%]" : ""}"
-                  onerror="this.src='${escapeHtml(createPlaceholderPhoto(title))}'"
-                />
+                ${isVid ? `
+                  <video
+                    src="${escapeHtml(activePhoto)}"
+                    muted
+                    loop
+                    playsinline
+                    autoplay
+                    class="w-full h-full object-cover ${isSold ? "grayscale-[35%]" : ""}"
+                  ></video>
+                ` : `
+                  <img
+                    src="${escapeHtml(activePhoto)}"
+                    alt="${escapeHtml(title)}"
+                    class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300 ${isSold ? "grayscale-[35%]" : ""}"
+                    onerror="this.src='${escapeHtml(createPlaceholderPhoto(title))}'"
+                  />
+                `}
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 text-[#E5C158] text-[11px] font-bold uppercase tracking-wider">
                   ${escapeHtml(v.condition)}
                 </span>
@@ -2363,10 +2721,10 @@
                   ${escapeHtml(isSold ? "SOLD" : v.status)}
                 </span>
                 ${photos.length > 1 ? `
-                  <button type="button" onclick="stepVehiclePhoto('${escapeHtml(v.id)}', -1, event)" aria-label="Previous vehicle photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center font-bold cursor-pointer">&lsaquo;</button>
-                  <button type="button" onclick="stepVehiclePhoto('${escapeHtml(v.id)}', 1, event)" aria-label="Next vehicle photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center font-bold cursor-pointer">&rsaquo;</button>
-                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 text-[11px] text-gray-200">${idx + 1} / ${photos.length}</span>
-                ` : ""}
+                  <button type="button" onclick="stepVehiclePhoto('${escapeHtml(v.id)}', -1, event)" aria-label="Previous vehicle media" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center font-bold cursor-pointer">&lsaquo;</button>
+                  <button type="button" onclick="stepVehiclePhoto('${escapeHtml(v.id)}', 1, event)" aria-label="Next vehicle media" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center font-bold cursor-pointer">&rsaquo;</button>
+                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 text-[11px] text-gray-200">${isVid ? "VIDEO • " : ""}${idx + 1} / ${photos.length}</span>
+                ` : (isVid ? `<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 text-[11px] text-[#E5C158] font-semibold">VIDEO</span>` : "")}
               </div>
 
               <div class="p-5 space-y-3">
@@ -2412,7 +2770,7 @@
       }).join("");
     }
 
-    // VEHICLE EDITOR (STAFF) — MAKE, MODEL, TRIM, BODY TYPE, FUEL, ENGINE CAPACITY, LOAD CAPACITY, CYLINDER, COLOR & PRICE RANGE
+    // VEHICLE EDITOR CATALOG & OPTIONAL LIST HELPERS
     function registerCatalogEntry(make, model) {
       const cleanMake = String(make || "").trim();
       const cleanModel = String(model || "").trim();
@@ -2550,13 +2908,7 @@
     }
 
     function editOptionalListItem({
-      selectId,
-      listKey,
-      defaultList,
-      vehicleField,
-      filterKey,
-      labelNoun,
-      repopulateFn
+      selectId, listKey, defaultList, vehicleField, filterKey, labelNoun, repopulateFn
     }) {
       if (!isStaff) return;
       const select = document.getElementById(selectId);
@@ -2592,13 +2944,7 @@
     }
 
     function removeOptionalListItem({
-      selectId,
-      listKey,
-      defaultList,
-      vehicleField,
-      filterKey,
-      labelNoun,
-      repopulateFn
+      selectId, listKey, defaultList, vehicleField, filterKey, labelNoun, repopulateFn
     }) {
       if (!isStaff) return;
       const select = document.getElementById(selectId);
@@ -2664,25 +3010,15 @@
 
     function editSelectedTrim() {
       editOptionalListItem({
-        selectId: "vehTrim",
-        listKey: "trimTypes",
-        defaultList: DEFAULT_TRIMS,
-        vehicleField: "trim",
-        filterKey: "trim",
-        labelNoun: "Trim",
-        repopulateFn: populateEditorTrimDropdown
+        selectId: "vehTrim", listKey: "trimTypes", defaultList: DEFAULT_TRIMS,
+        vehicleField: "trim", filterKey: "trim", labelNoun: "Trim", repopulateFn: populateEditorTrimDropdown
       });
     }
 
     function removeSelectedTrim() {
       removeOptionalListItem({
-        selectId: "vehTrim",
-        listKey: "trimTypes",
-        defaultList: DEFAULT_TRIMS,
-        vehicleField: "trim",
-        filterKey: "trim",
-        labelNoun: "Trim",
-        repopulateFn: populateEditorTrimDropdown
+        selectId: "vehTrim", listKey: "trimTypes", defaultList: DEFAULT_TRIMS,
+        vehicleField: "trim", filterKey: "trim", labelNoun: "Trim", repopulateFn: populateEditorTrimDropdown
       });
     }
 
@@ -2714,25 +3050,15 @@
 
     function editSelectedEngineCapacity() {
       editOptionalListItem({
-        selectId: "vehEngineCapacity",
-        listKey: "engineCapacities",
-        defaultList: DEFAULT_ENGINE_CAPACITIES,
-        vehicleField: "engineCapacity",
-        filterKey: "engineCapacity",
-        labelNoun: "Engine capacity",
-        repopulateFn: populateEditorEngineCapacityDropdown
+        selectId: "vehEngineCapacity", listKey: "engineCapacities", defaultList: DEFAULT_ENGINE_CAPACITIES,
+        vehicleField: "engineCapacity", filterKey: "engineCapacity", labelNoun: "Engine capacity", repopulateFn: populateEditorEngineCapacityDropdown
       });
     }
 
     function removeSelectedEngineCapacity() {
       removeOptionalListItem({
-        selectId: "vehEngineCapacity",
-        listKey: "engineCapacities",
-        defaultList: DEFAULT_ENGINE_CAPACITIES,
-        vehicleField: "engineCapacity",
-        filterKey: "engineCapacity",
-        labelNoun: "Engine capacity",
-        repopulateFn: populateEditorEngineCapacityDropdown
+        selectId: "vehEngineCapacity", listKey: "engineCapacities", defaultList: DEFAULT_ENGINE_CAPACITIES,
+        vehicleField: "engineCapacity", filterKey: "engineCapacity", labelNoun: "Engine capacity", repopulateFn: populateEditorEngineCapacityDropdown
       });
     }
 
@@ -2764,25 +3090,15 @@
 
     function editSelectedLoadCapacity() {
       editOptionalListItem({
-        selectId: "vehLoadCapacity",
-        listKey: "loadCapacities",
-        defaultList: DEFAULT_LOAD_CAPACITIES,
-        vehicleField: "loadCapacity",
-        filterKey: "loadCapacity",
-        labelNoun: "Weight / load capacity",
-        repopulateFn: populateEditorLoadCapacityDropdown
+        selectId: "vehLoadCapacity", listKey: "loadCapacities", defaultList: DEFAULT_LOAD_CAPACITIES,
+        vehicleField: "loadCapacity", filterKey: "loadCapacity", labelNoun: "Weight / load capacity", repopulateFn: populateEditorLoadCapacityDropdown
       });
     }
 
     function removeSelectedLoadCapacity() {
       removeOptionalListItem({
-        selectId: "vehLoadCapacity",
-        listKey: "loadCapacities",
-        defaultList: DEFAULT_LOAD_CAPACITIES,
-        vehicleField: "loadCapacity",
-        filterKey: "loadCapacity",
-        labelNoun: "Weight / load capacity",
-        repopulateFn: populateEditorLoadCapacityDropdown
+        selectId: "vehLoadCapacity", listKey: "loadCapacities", defaultList: DEFAULT_LOAD_CAPACITIES,
+        vehicleField: "loadCapacity", filterKey: "loadCapacity", labelNoun: "Weight / load capacity", repopulateFn: populateEditorLoadCapacityDropdown
       });
     }
 
@@ -2814,25 +3130,15 @@
 
     function editSelectedCylinder() {
       editOptionalListItem({
-        selectId: "vehCylinder",
-        listKey: "cylinderTypes",
-        defaultList: DEFAULT_CYLINDERS,
-        vehicleField: "cylinder",
-        filterKey: "cylinder",
-        labelNoun: "Cylinder",
-        repopulateFn: populateEditorCylinderDropdown
+        selectId: "vehCylinder", listKey: "cylinderTypes", defaultList: DEFAULT_CYLINDERS,
+        vehicleField: "cylinder", filterKey: "cylinder", labelNoun: "Cylinder", repopulateFn: populateEditorCylinderDropdown
       });
     }
 
     function removeSelectedCylinder() {
       removeOptionalListItem({
-        selectId: "vehCylinder",
-        listKey: "cylinderTypes",
-        defaultList: DEFAULT_CYLINDERS,
-        vehicleField: "cylinder",
-        filterKey: "cylinder",
-        labelNoun: "Cylinder",
-        repopulateFn: populateEditorCylinderDropdown
+        selectId: "vehCylinder", listKey: "cylinderTypes", defaultList: DEFAULT_CYLINDERS,
+        vehicleField: "cylinder", filterKey: "cylinder", labelNoun: "Cylinder", repopulateFn: populateEditorCylinderDropdown
       });
     }
 
@@ -2864,25 +3170,15 @@
 
     function editSelectedChassis() {
       editOptionalListItem({
-        selectId: "vehChassis",
-        listKey: "chassisTypes",
-        defaultList: DEFAULT_CHASSIS_TYPES,
-        vehicleField: "chassis",
-        filterKey: "chassis",
-        labelNoun: "Chassis / VIN",
-        repopulateFn: populateEditorChassisDropdown
+        selectId: "vehChassis", listKey: "chassisTypes", defaultList: DEFAULT_CHASSIS_TYPES,
+        vehicleField: "chassis", filterKey: "chassis", labelNoun: "Chassis / VIN", repopulateFn: populateEditorChassisDropdown
       });
     }
 
     function removeSelectedChassis() {
       removeOptionalListItem({
-        selectId: "vehChassis",
-        listKey: "chassisTypes",
-        defaultList: DEFAULT_CHASSIS_TYPES,
-        vehicleField: "chassis",
-        filterKey: "chassis",
-        labelNoun: "Chassis / VIN",
-        repopulateFn: populateEditorChassisDropdown
+        selectId: "vehChassis", listKey: "chassisTypes", defaultList: DEFAULT_CHASSIS_TYPES,
+        vehicleField: "chassis", filterKey: "chassis", labelNoun: "Chassis / VIN", repopulateFn: populateEditorChassisDropdown
       });
     }
 
@@ -2914,25 +3210,15 @@
 
     function editSelectedMileage() {
       editOptionalListItem({
-        selectId: "vehMileage",
-        listKey: "mileageRanges",
-        defaultList: DEFAULT_MILEAGE_RANGES,
-        vehicleField: "mileage",
-        filterKey: "mileage",
-        labelNoun: "Mileage",
-        repopulateFn: populateEditorMileageDropdown
+        selectId: "vehMileage", listKey: "mileageRanges", defaultList: DEFAULT_MILEAGE_RANGES,
+        vehicleField: "mileage", filterKey: "mileage", labelNoun: "Mileage", repopulateFn: populateEditorMileageDropdown
       });
     }
 
     function removeSelectedMileage() {
       removeOptionalListItem({
-        selectId: "vehMileage",
-        listKey: "mileageRanges",
-        defaultList: DEFAULT_MILEAGE_RANGES,
-        vehicleField: "mileage",
-        filterKey: "mileage",
-        labelNoun: "Mileage",
-        repopulateFn: populateEditorMileageDropdown
+        selectId: "vehMileage", listKey: "mileageRanges", defaultList: DEFAULT_MILEAGE_RANGES,
+        vehicleField: "mileage", filterKey: "mileage", labelNoun: "Mileage", repopulateFn: populateEditorMileageDropdown
       });
     }
 
@@ -2964,25 +3250,15 @@
 
     function editSelectedColor() {
       editOptionalListItem({
-        selectId: "vehColor",
-        listKey: "colorTypes",
-        defaultList: DEFAULT_COLORS,
-        vehicleField: "color",
-        filterKey: null,
-        labelNoun: "Exterior color",
-        repopulateFn: populateEditorColorDropdown
+        selectId: "vehColor", listKey: "colorTypes", defaultList: DEFAULT_COLORS,
+        vehicleField: "color", filterKey: null, labelNoun: "Exterior color", repopulateFn: populateEditorColorDropdown
       });
     }
 
     function removeSelectedColor() {
       removeOptionalListItem({
-        selectId: "vehColor",
-        listKey: "colorTypes",
-        defaultList: DEFAULT_COLORS,
-        vehicleField: "color",
-        filterKey: null,
-        labelNoun: "Exterior color",
-        repopulateFn: populateEditorColorDropdown
+        selectId: "vehColor", listKey: "colorTypes", defaultList: DEFAULT_COLORS,
+        vehicleField: "color", filterKey: null, labelNoun: "Exterior color", repopulateFn: populateEditorColorDropdown
       });
     }
 
@@ -3436,7 +3712,7 @@
       if (saveBtn) saveBtn.disabled = true;
       for (let i = 0; i < files.length; i++) {
         if (editorPhotosTemp.length >= 10) break;
-        if (statusEl) statusEl.textContent = `Uploading photo ${i + 1} of ${files.length} to Supabase Storage...`;
+        if (statusEl) statusEl.textContent = `Uploading item ${i + 1} of ${files.length} to Supabase Storage...`;
         try {
           const publicUrl = await uploadPhotoToSupabaseStorage(files[i], "vehicles");
           editorPhotosTemp.push(publicUrl);
@@ -3448,7 +3724,7 @@
         }
       }
       if (statusEl && !statusEl.textContent.startsWith("Upload error")) {
-        statusEl.textContent = `${editorPhotosTemp.length} photo(s) ready.`;
+        statusEl.textContent = `${editorPhotosTemp.length} photo/video item(s) ready.`;
       }
       if (saveBtn) saveBtn.disabled = false;
       event.target.value = "";
@@ -3457,12 +3733,20 @@
     function renderEditorPhotoPreviews(containerId, list) {
       const box = document.getElementById(containerId);
       if (!box) return;
-      box.innerHTML = list.map((src, idx) => `
-        <div class="relative w-20 h-14 rounded-lg overflow-hidden border border-gray-700 bg-black">
-          <img src="${escapeHtml(src)}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" />
-          <button type="button" onclick="removeTempPhoto('${containerId}', ${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-black/80 text-white text-xs leading-none cursor-pointer">&times;</button>
-        </div>
-      `).join("");
+      box.innerHTML = list.map((src, idx) => {
+        const isVid = isVideoSource(src);
+        return `
+          <div class="relative w-24 h-16 rounded-lg overflow-hidden border border-gray-700 bg-black flex items-center justify-center">
+            ${isVid ? `
+              <video src="${escapeHtml(src)}" muted playsinline class="w-full h-full object-cover"></video>
+              <span class="absolute bottom-0.5 left-0.5 px-1 rounded bg-black/80 text-[9px] font-bold text-[#E5C158]">VID</span>
+            ` : `
+              <img src="${escapeHtml(src)}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" />
+            `}
+            <button type="button" onclick="removeTempPhoto('${containerId}', ${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-black/80 text-white text-xs leading-none cursor-pointer">&times;</button>
+          </div>
+        `;
+      }).join("");
     }
 
     function removeTempPhoto(containerId, index) {
@@ -3570,7 +3854,7 @@
       applyFilters();
     }
 
-    // BUSINESS LINES
+    // BUSINESS LINES (MULTI-PHOTO & SHORT VIDEO SUPPORT)
     function getBizPhotos(biz) {
       if (Array.isArray(biz.photos) && biz.photos.length) return biz.photos;
       return [createPlaceholderPhoto(biz.title || "ABM Kabara Business Line")];
@@ -3594,6 +3878,7 @@
         const photos = getBizPhotos(biz);
         const idx = (bizPhotoIndex[biz.id] || 0) % photos.length;
         const activePhoto = photos[idx];
+        const isVid = isVideoSource(activePhoto);
         const waUrl = buildWhatsappLink(
           biz.whatsapp || appData.primaryWhatsapp,
           `Hello ABM Kabara Motors (${biz.title}), I would like details and pricing.`
@@ -3603,17 +3888,28 @@
           <article class="card-bg rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D4AF37]/60 transition">
             <div>
               <div class="relative h-48 bg-black overflow-hidden group cursor-pointer" onclick="openBizLightbox('${escapeHtml(biz.id)}', ${idx})">
-                <img
-                  src="${escapeHtml(activePhoto)}"
-                  alt="${escapeHtml(biz.title)}"
-                  class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
-                  onerror="this.src='${escapeHtml(createPlaceholderPhoto(biz.title))}'"
-                />
+                ${isVid ? `
+                  <video
+                    src="${escapeHtml(activePhoto)}"
+                    muted
+                    loop
+                    playsinline
+                    autoplay
+                    class="w-full h-full object-cover"
+                  ></video>
+                ` : `
+                  <img
+                    src="${escapeHtml(activePhoto)}"
+                    alt="${escapeHtml(biz.title)}"
+                    class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+                    onerror="this.src='${escapeHtml(createPlaceholderPhoto(biz.title))}'"
+                  />
+                `}
                 ${photos.length > 1 ? `
-                  <button type="button" onclick="stepBizPhoto('${escapeHtml(biz.id)}', -1, event)" aria-label="Previous division photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center font-bold cursor-pointer">&lsaquo;</button>
-                  <button type="button" onclick="stepBizPhoto('${escapeHtml(biz.id)}', 1, event)" aria-label="Next division photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center font-bold cursor-pointer">&rsaquo;</button>
-                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 text-[11px] text-gray-200">${idx + 1} / ${photos.length}</span>
-                ` : ""}
+                  <button type="button" onclick="stepBizPhoto('${escapeHtml(biz.id)}', -1, event)" aria-label="Previous division media" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center font-bold cursor-pointer">&lsaquo;</button>
+                  <button type="button" onclick="stepBizPhoto('${escapeHtml(biz.id)}', 1, event)" aria-label="Next division media" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center font-bold cursor-pointer">&rsaquo;</button>
+                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 text-[11px] text-gray-200">${isVid ? "VIDEO • " : ""}${idx + 1} / ${photos.length}</span>
+                ` : (isVid ? `<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 text-[11px] text-[#E5C158] font-semibold">VIDEO</span>` : "")}
               </div>
 
               <div class="p-5 space-y-2.5">
@@ -3624,7 +3920,7 @@
             </div>
 
             <div class="px-5 pb-5 pt-2 flex flex-wrap items-center justify-between gap-2">
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-4 py-2 rounded-lg text-xs transition">
+              <a href="${waUrl}" onclick="trackBusinessLineClick('${escapeHtml(biz.title)}')" target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-4 py-2 rounded-lg text-xs transition">
                 Message Division Manager
               </a>
               ${isStaff ? `
@@ -3675,7 +3971,7 @@
       if (saveBtn) saveBtn.disabled = true;
       for (let i = 0; i < files.length; i++) {
         if (bizPhotosTemp.length >= 10) break;
-        if (statusEl) statusEl.textContent = `Uploading photo ${i + 1} of ${files.length} to Supabase Storage...`;
+        if (statusEl) statusEl.textContent = `Uploading item ${i + 1} of ${files.length} to Supabase Storage...`;
         try {
           const publicUrl = await uploadPhotoToSupabaseStorage(files[i], "business-lines");
           bizPhotosTemp.push(publicUrl);
@@ -3687,7 +3983,7 @@
         }
       }
       if (statusEl && !statusEl.textContent.startsWith("Upload error")) {
-        statusEl.textContent = `${bizPhotosTemp.length} photo(s) ready.`;
+        statusEl.textContent = `${bizPhotosTemp.length} photo/video item(s) ready.`;
       }
       if (saveBtn) saveBtn.disabled = false;
       event.target.value = "";
@@ -3735,7 +4031,7 @@
       renderBusinessLines();
     }
 
-    // LIGHTBOX MODAL & FULL SCREEN VIEW
+    // LIGHTBOX MODAL & FULL SCREEN VIEW (IMAGE & SHORT VIDEO)
     function updateFullscreenButtonLabel() {
       const btn = document.getElementById("lightboxFullscreenBtn");
       const card = document.getElementById("lightboxCard");
@@ -3775,9 +4071,7 @@
       const colorLabel = String(v.color || "").trim();
       const priceRangeLabel = String(v.priceRange || "").trim();
       const metaParts = [
-        bodyLabel,
-        v.transmission,
-        v.fuel,
+        bodyLabel, v.transmission, v.fuel,
         engineLabel ? `Engine: ${engineLabel}` : "",
         cylinderLabel ? `Cylinder: ${cylinderLabel}` : "",
         loadLabel ? `Load: ${loadLabel}` : "",
@@ -3805,6 +4099,7 @@
       const b = appData.businessLines.find((item) => item.id === bizId);
       if (!b) return;
       const photos = getBizPhotos(b);
+      trackBusinessLineClick(b.title);
       lightboxState = {
         photos,
         index: startIndex % photos.length,
@@ -3824,16 +4119,37 @@
 
     function renderLightbox() {
       const { photos, index, badge, title, meta, specs, whatsappUrl } = lightboxState;
+      const currentSrc = photos[index] || "";
+      const isVid = isVideoSource(currentSrc);
       const img = document.getElementById("lightboxImg");
-      if (img) {
-        img.src = photos[index] || "";
-        img.alt = title;
+      const vid = document.getElementById("lightboxVideo");
+
+      if (isVid) {
+        img?.classList.add("hidden");
+        if (vid) {
+          vid.classList.remove("hidden");
+          vid.src = currentSrc;
+          vid.play().catch(() => {});
+        }
+      } else {
+        if (vid) {
+          vid.pause();
+          vid.removeAttribute("src");
+          vid.load();
+          vid.classList.add("hidden");
+        }
+        if (img) {
+          img.classList.remove("hidden");
+          img.src = currentSrc;
+          img.alt = title;
+        }
       }
+
       document.getElementById("lightboxBadge").textContent = badge;
       document.getElementById("lightboxTitle").textContent = title;
       document.getElementById("lightboxMeta").textContent = meta;
       document.getElementById("lightboxSpecs").textContent = specs;
-      document.getElementById("lightboxCounter").textContent = `Photo ${index + 1} of ${photos.length}`;
+      document.getElementById("lightboxCounter").textContent = `${isVid ? "Short Video • " : ""}Item ${index + 1} of ${photos.length}`;
       const enquireBtn = document.getElementById("lightboxEnquireBtn");
       if (enquireBtn) enquireBtn.href = whatsappUrl;
     }
@@ -3845,6 +4161,12 @@
     }
 
     function closeLightbox() {
+      const vid = document.getElementById("lightboxVideo");
+      if (vid) {
+        vid.pause();
+        vid.removeAttribute("src");
+        vid.load();
+      }
       const card = document.getElementById("lightboxCard");
       if (document.fullscreenElement && card && document.fullscreenElement === card && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
@@ -3857,6 +4179,302 @@
       if (event.target.id === "lightboxModal") closeLightbox();
     }
 
+    // SEARCH ANALYTICS, VISUAL CHARTS, BUSINESS LINES & WEEKLY-TO-YEARLY OFFICE EXPORTS
+    let keywordAnalyticsTimer = null;
+
+    function ensureAnalyticsBucket() {
+      if (!appData.analytics || typeof appData.analytics !== "object") {
+        appData.analytics = {
+          totalSearches: 0, makes: {}, models: {}, priceRanges: {},
+          conditions: {}, bodies: {}, years: {}, transmissions: {},
+          mileages: {}, businessLines: {}, keywords: {}, enquiries: {}, events: []
+        };
+      }
+      if (!Array.isArray(appData.analytics.events)) appData.analytics.events = [];
+    }
+
+    function incrementCountMap(mapObj, key) {
+      const k = String(key || "").trim();
+      if (!k) return;
+      mapObj[k] = (Number(mapObj[k]) || 0) + 1;
+    }
+
+    function recordSearchAnalytics(payload = {}) {
+      ensureAnalyticsBucket();
+      const now = Date.now();
+      appData.analytics.totalSearches = (Number(appData.analytics.totalSearches) || 0) + 1;
+
+      if (payload.make) incrementCountMap(appData.analytics.makes, payload.make);
+      if (payload.model) incrementCountMap(appData.analytics.models, payload.model);
+      if (payload.priceRange) incrementCountMap(appData.analytics.priceRanges, payload.priceRange);
+      if (payload.condition) incrementCountMap(appData.analytics.conditions, payload.condition);
+      if (payload.body) incrementCountMap(appData.analytics.bodies, payload.body);
+      if (payload.year) incrementCountMap(appData.analytics.years, String(payload.year));
+      if (payload.transmission) incrementCountMap(appData.analytics.transmissions, payload.transmission);
+      if (payload.mileage) incrementCountMap(appData.analytics.mileages, payload.mileage);
+      if (payload.keyword) incrementCountMap(appData.analytics.keywords, payload.keyword);
+
+      appData.analytics.events.push({
+        ts: now,
+        make: payload.make || "",
+        model: payload.model || "",
+        priceRange: payload.priceRange || "",
+        condition: payload.condition || "",
+        body: payload.body || "",
+        year: payload.year || "",
+        transmission: payload.transmission || "",
+        mileage: payload.mileage || "",
+        keyword: payload.keyword || "",
+        businessLine: ""
+      });
+      if (appData.analytics.events.length > 1000) {
+        appData.analytics.events = appData.analytics.events.slice(-1000);
+      }
+
+      saveAppData();
+    }
+
+    function scheduleKeywordAnalytics(query) {
+      clearTimeout(keywordAnalyticsTimer);
+      const clean = String(query || "").trim();
+      if (clean.length < 2) return;
+      keywordAnalyticsTimer = setTimeout(() => {
+        recordSearchAnalytics({ keyword: clean });
+      }, 650);
+    }
+
+    function trackVehicleWhatsappClick(vehicleId) {
+      ensureAnalyticsBucket();
+      const veh = appData.vehicles.find((v) => v.id === vehicleId);
+      const label = veh ? `${veh.year} ${veh.make} ${veh.model}` : vehicleId;
+      incrementCountMap(appData.analytics.enquiries, label);
+      appData.analytics.events.push({
+        ts: Date.now(),
+        make: veh?.make || "",
+        model: veh?.model || "",
+        priceRange: veh?.priceRange || "",
+        keyword: "",
+        businessLine: "",
+        enquiry: label
+      });
+      saveAppData();
+    }
+
+    function trackBusinessLineClick(bizTitle) {
+      ensureAnalyticsBucket();
+      const cleanTitle = String(bizTitle || "Business Line").trim();
+      incrementCountMap(appData.analytics.businessLines, cleanTitle);
+      appData.analytics.events.push({
+        ts: Date.now(),
+        make: "",
+        model: "",
+        priceRange: "",
+        keyword: "",
+        businessLine: cleanTitle
+      });
+      saveAppData();
+    }
+
+    function getPeriodCutoffMs(periodKey) {
+      const daysMap = { weekly: 7, monthly: 30, quarterly: 90, yearly: 365 };
+      const days = daysMap[periodKey] || 30;
+      return Date.now() - days * 24 * 60 * 60 * 1000;
+    }
+
+    function computeAnalyticsSnapshot(periodKey = "monthly") {
+      ensureAnalyticsBucket();
+      const cutoff = getPeriodCutoffMs(periodKey);
+      const events = appData.analytics.events || [];
+      const recentEvents = events.filter((ev) => Number(ev.ts || 0) >= cutoff);
+      const useFilteredEvents = recentEvents.length > 0;
+
+      const makes = {};
+      const models = {};
+      const priceRanges = {};
+      const extras = {};
+      const bizAndKeywords = {};
+
+      if (useFilteredEvents) {
+        recentEvents.forEach((ev) => {
+          if (ev.make) incrementCountMap(makes, ev.make);
+          if (ev.model) incrementCountMap(models, ev.model);
+          if (ev.priceRange) incrementCountMap(priceRanges, ev.priceRange);
+          if (ev.condition) incrementCountMap(extras, `Condition: ${ev.condition}`);
+          if (ev.body) incrementCountMap(extras, `Body: ${ev.body}`);
+          if (ev.year) incrementCountMap(extras, `Year: ${ev.year}`);
+          if (ev.transmission) incrementCountMap(extras, `Gearbox: ${ev.transmission}`);
+          if (ev.mileage) incrementCountMap(extras, `Mileage: ${ev.mileage}`);
+          if (ev.businessLine) incrementCountMap(bizAndKeywords, `Division: ${ev.businessLine}`);
+          if (ev.keyword) incrementCountMap(bizAndKeywords, `Keyword: "${ev.keyword}"`);
+          if (ev.enquiry) incrementCountMap(bizAndKeywords, `Enquiry: ${ev.enquiry}`);
+        });
+      } else {
+        Object.assign(makes, appData.analytics.makes || {});
+        Object.assign(models, appData.analytics.models || {});
+        Object.assign(priceRanges, appData.analytics.priceRanges || {});
+        Object.entries(appData.analytics.conditions || {}).forEach(([k, v]) => { extras[`Condition: ${k}`] = v; });
+        Object.entries(appData.analytics.bodies || {}).forEach(([k, v]) => { extras[`Body: ${k}`] = v; });
+        Object.entries(appData.analytics.years || {}).forEach(([k, v]) => { extras[`Year: ${k}`] = v; });
+        Object.entries(appData.analytics.transmissions || {}).forEach(([k, v]) => { extras[`Gearbox: ${k}`] = v; });
+        Object.entries(appData.analytics.mileages || {}).forEach(([k, v]) => { extras[`Mileage: ${k}`] = v; });
+        Object.entries(appData.analytics.businessLines || {}).forEach(([k, v]) => { bizAndKeywords[`Division: ${k}`] = v; });
+        Object.entries(appData.analytics.keywords || {}).forEach(([k, v]) => { bizAndKeywords[`Keyword: "${k}"`] = v; });
+        Object.entries(appData.analytics.enquiries || {}).forEach(([k, v]) => { bizAndKeywords[`Enquiry: ${k}`] = v; });
+      }
+
+      const sortEntries = (obj) => Object.entries(obj).sort((a, b) => Number(b[1]) - Number(a[1]));
+      const totalCount = useFilteredEvents
+        ? recentEvents.length
+        : (Number(appData.analytics.totalSearches) || 0);
+
+      return {
+        periodKey,
+        totalCount,
+        makesSorted: sortEntries(makes),
+        modelsSorted: sortEntries(models),
+        pricesSorted: sortEntries(priceRanges),
+        extrasSorted: sortEntries(extras),
+        bizKeywordsSorted: sortEntries(bizAndKeywords)
+      };
+    }
+
+    function renderVisualBarList(containerId, entries, emptyText) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      if (!entries.length) {
+        box.innerHTML = `<p class="text-gray-500">${escapeHtml(emptyText)}</p>`;
+        return;
+      }
+      const top = entries.slice(0, 6);
+      const maxVal = Math.max(...top.map(([, c]) => Number(c) || 1), 1);
+
+      box.innerHTML = top.map(([label, count]) => {
+        const num = Number(count) || 0;
+        const pct = Math.max(8, Math.round((num / maxVal) * 100));
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-gray-200 font-medium truncate">${escapeHtml(label)}</span>
+              <span class="gold-text font-bold shrink-0">${num}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#151a22] overflow-hidden">
+              <div class="h-full rounded-full bg-[#D4AF37]" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAnalyticsDashboard() {
+      if (!isStaff) return;
+      const periodKey = document.getElementById("analyticsPeriodSelect")?.value || "monthly";
+      const snap = computeAnalyticsSnapshot(periodKey);
+
+      document.getElementById("analyticsTotalEvents").textContent = String(snap.totalCount);
+      document.getElementById("analyticsTopMake").textContent = snap.makesSorted[0]?.[0] || "—";
+      document.getElementById("analyticsTopModel").textContent = snap.modelsSorted[0]?.[0] || "—";
+      document.getElementById("analyticsTopPrice").textContent = snap.pricesSorted[0]?.[0] || "—";
+      const topBizEntry = snap.bizKeywordsSorted.find(([k]) => k.startsWith("Division:"));
+      document.getElementById("analyticsTopBiz").textContent = topBizEntry ? topBizEntry[0].replace(/^Division:\s*/, "") : "—";
+
+      renderVisualBarList("analyticsMakesList", snap.makesSorted, "No make searches recorded yet.");
+      renderVisualBarList("analyticsModelsList", snap.modelsSorted, "No model searches recorded yet.");
+
+      const combinedPriceExtra = [
+        ...snap.pricesSorted.map(([k, v]) => [`Price: ${k}`, v]),
+        ...snap.extrasSorted
+      ].sort((a, b) => Number(b[1]) - Number(a[1]));
+      renderVisualBarList("analyticsPricesList", combinedPriceExtra, "No price range or parameter filters recorded yet.");
+      renderVisualBarList("analyticsKeywordsList", snap.bizKeywordsSorted, "No business line clicks, keywords, or enquiries yet.");
+    }
+
+    function openAnalyticsModal() {
+      if (!isStaff) return;
+      renderAnalyticsDashboard();
+      document.getElementById("analyticsModal")?.classList.remove("hidden");
+    }
+
+    function closeAnalyticsModal() {
+      document.getElementById("analyticsModal")?.classList.add("hidden");
+    }
+
+    function resetSearchAnalytics() {
+      if (!isStaff) return;
+      appData.analytics = {
+        totalSearches: 0, makes: {}, models: {}, priceRanges: {},
+        conditions: {}, bodies: {}, years: {}, transmissions: {},
+        mileages: {}, businessLines: {}, keywords: {}, enquiries: {}, events: []
+      };
+      saveAppData();
+      renderAnalyticsDashboard();
+    }
+
+    function exportAnalyticsOffice(format) {
+      if (!isStaff) return;
+      const periodKey = document.getElementById("analyticsPeriodSelect")?.value || "monthly";
+      const snap = computeAnalyticsSnapshot(periodKey);
+      const stamp = new Date().toISOString().slice(0, 10);
+
+      const allRows = [
+        ...snap.makesSorted.map(([k, v]) => ["Make", k, v]),
+        ...snap.modelsSorted.map(([k, v]) => ["Model", k, v]),
+        ...snap.pricesSorted.map(([k, v]) => ["Price Bracket", k, v]),
+        ...snap.extrasSorted.map(([k, v]) => ["Parameter", k, v]),
+        ...snap.bizKeywordsSorted.map(([k, v]) => ["Business Line / Keyword / Enquiry", k, v])
+      ];
+
+      if (format === "excel") {
+        const htmlTable = `
+          <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+          <head><meta charset="UTF-8" /></head>
+          <body>
+            <h3>ABM Kabara Motors Ltd. — Search Analytics (${escapeHtml(periodKey.toUpperCase())})</h3>
+            <table border="1">
+              <thead><tr><th>Category</th><th>Item</th><th>Count</th></tr></thead>
+              <tbody>
+                ${allRows.length
+                  ? allRows.map(([cat, item, cnt]) => `<tr><td>${escapeHtml(cat)}</td><td>${escapeHtml(item)}</td><td>${escapeHtml(String(cnt))}</td></tr>`).join("")
+                  : `<tr><td>Summary</td><td>Total Searches / Events</td><td>${escapeHtml(String(snap.totalCount))}</td></tr>`
+                }
+              </tbody>
+            </table>
+          </body></html>
+        `;
+        const blob = new Blob([htmlTable], { type: "application/vnd.ms-excel;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ABM-Kabara-Analytics-${periodKey}-${stamp}.xls`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } else {
+        const wordDoc = `
+          <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+          <head><meta charset="UTF-8" /><title>ABM Kabara Motors Analytics</title></head>
+          <body style="font-family: Calibri, Arial, sans-serif;">
+            <h2>ABM Kabara Motors Ltd. — Search &amp; Business Line Report</h2>
+            <p><strong>Reporting Window:</strong> ${escapeHtml(periodKey.toUpperCase())} | <strong>Generated:</strong> ${escapeHtml(stamp)} | <strong>Total Events:</strong> ${escapeHtml(String(snap.totalCount))}</p>
+            <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;">
+              <thead><tr><th>Category</th><th>Metric / Item</th><th>Count</th></tr></thead>
+              <tbody>
+                ${allRows.length
+                  ? allRows.map(([cat, item, cnt]) => `<tr><td>${escapeHtml(cat)}</td><td>${escapeHtml(item)}</td><td>${escapeHtml(String(cnt))}</td></tr>`).join("")
+                  : `<tr><td>Summary</td><td>Recorded Search Events</td><td>${escapeHtml(String(snap.totalCount))}</td></tr>`
+                }
+              </tbody>
+            </table>
+          </body></html>
+        `;
+        const blob = new Blob([wordDoc], { type: "application/msword;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ABM-Kabara-Analytics-${periodKey}-${stamp}.doc`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
     document.addEventListener("keydown", (event) => {
       if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "l") {
         event.preventDefault();
@@ -3864,13 +4482,11 @@
       }
     });
 
-    // =========================================================================
-    // ENHANCEMENT 1: AUTOMATED WHATSAPP MESSAGE PRE-FILL (WITH VEHICLE ID)
-    // =========================================================================
-    function buildVehicleWhatsappUrl(v) {
-      const trimLabel = String(v.trim || "").trim();
-      const title = `${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}`.trim();
-      const specs = [
-        v.condition,
-        v.body ? normalizeBodyTypeName(v.body) : "",
-        v.e
+    // INITIALIZATION
+    syncContactsSummary();
+    setContactMapMode("2d");
+    syncStaffUI();
+    pullFromSupabase();
+  </script>
+</body>
+</html>
