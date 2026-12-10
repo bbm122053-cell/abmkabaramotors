@@ -68,6 +68,26 @@
       background-color: #0e1116;
       color: #f3f4f6;
     }
+    [data-block-key] b,
+    [data-block-key] strong {
+      font-weight: 800;
+    }
+    [data-block-key] i,
+    [data-block-key] em {
+      font-style: italic;
+    }
+    [data-block-key] u {
+      text-decoration: underline;
+    }
+    .block-rich-input {
+      min-height: 2.75rem;
+      line-height: 1.55;
+      outline: none;
+    }
+    .block-rich-input:focus {
+      border-color: var(--royal-gold);
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#D4AF37] selection:text-black">
@@ -82,20 +102,15 @@
           alt="ABM Kabara Motors Logo"
           class="h-10 w-auto rounded bg-white/95 p-0.5 object-contain border border-[#D4AF37]/50"
         />
-        <span>
-          <span class="royal-gold-title">ABM</span>
-          <span class="text-white">Kabara</span>
-          <span class="royal-gold-title">Motors</span>
-          <span class="text-white text-sm sm:text-base font-semibold">Ltd.</span>
-        </span>
+        <span data-block-key="topBanner.brand"><span class="royal-gold-title">ABM</span> <span class="text-white">Kabara</span> <span class="royal-gold-title">Motors</span> <span class="text-white text-sm sm:text-base font-semibold">Ltd.</span></span>
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
-        <a href="#inventory" class="hover:text-[#E5C158] transition">Inventory</a>
-        <a href="#services" class="hover:text-[#E5C158] transition">Services</a>
-        <a href="#business-lines" class="hover:text-[#E5C158] transition">Business Lines</a>
-        <a href="#about" class="hover:text-[#E5C158] transition">About</a>
-        <a href="#contact" class="hover:text-[#E5C158] transition">Contact</a>
+        <a href="#inventory" data-block-key="topBanner.nav1" class="hover:text-[#E5C158] transition">Inventory</a>
+        <a href="#services" data-block-key="topBanner.nav2" class="hover:text-[#E5C158] transition">Services</a>
+        <a href="#business-lines" data-block-key="topBanner.nav3" class="hover:text-[#E5C158] transition">Business Lines</a>
+        <a href="#about" data-block-key="topBanner.nav4" class="hover:text-[#E5C158] transition">About</a>
+        <a href="#contact" data-block-key="topBanner.nav5" class="hover:text-[#E5C158] transition">Contact</a>
       </nav>
     </div>
   </header>
@@ -103,37 +118,37 @@
   <!-- HERO SECTION (CENTRALISED) -->
   <section class="relative overflow-hidden border-b border-gray-800/80 bg-gradient-to-b from-[#13171d] to-[#0b0d10] py-16 sm:py-24 px-4 sm:px-6 text-center">
     <div class="max-w-7xl mx-auto">
-      <p class="text-xs sm:text-sm font-bold tracking-widest uppercase gold-text mb-3">
+      <p data-block-key="hero.eyebrow" class="text-xs sm:text-sm font-bold tracking-widest uppercase gold-text mb-3">
         KANO'S TRUSTED CAR DEALER
       </p>
-      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight mb-5">
+      <h1 data-block-key="hero.title" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight mb-5">
         Drive your dream car today.
       </h1>
-      <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+      <p data-block-key="hero.subtitle" class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed">
         Brand New, Tokunbo, and Nigerian Used: SUVs, sedans, trucks, and luxury vehicles — inspected and ready to hit the road.
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
-        <a href="#inventory" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
+        <a href="#inventory" data-block-key="hero.ctaPrimary" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
           View Inventory
         </a>
-        <a href="#business-lines" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
+        <a href="#business-lines" data-block-key="hero.ctaSecondary" class="gold-bg font-bold px-6 py-3.5 rounded-lg text-sm sm:text-base transition shadow-lg">
           Explore Business Lines
         </a>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-6 border-t border-gray-800">
         <div>
-          <span class="font-bold royal-gold-title block">Brand New &amp; Tokunbo</span>
-          <span class="text-sm text-gray-400">Zero mileage &amp; foreign used</span>
+          <span data-block-key="hero.stat1.title" class="font-bold royal-gold-title block">Brand New &amp; Tokunbo</span>
+          <span data-block-key="hero.stat1.sub" class="text-sm text-gray-400">Zero mileage &amp; foreign used</span>
         </div>
         <div>
-          <span class="font-bold royal-gold-title block">Nigerian Used</span>
-          <span class="text-sm text-gray-400">Every budget</span>
+          <span data-block-key="hero.stat2.title" class="font-bold royal-gold-title block">Nigerian Used</span>
+          <span data-block-key="hero.stat2.sub" class="text-sm text-gray-400">Every budget</span>
         </div>
         <div>
-          <span class="font-bold royal-gold-title block">Open Daily</span>
-          <span class="text-sm text-gray-400">09:00 – 18:00 hrs</span>
+          <span data-block-key="hero.stat3.title" class="font-bold royal-gold-title block">Open Daily</span>
+          <span data-block-key="hero.stat3.sub" class="text-sm text-gray-400">09:00 – 18:00 hrs</span>
         </div>
       </div>
     </div>
@@ -143,13 +158,16 @@
   <section id="inventory" class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
       <div>
-        <p class="text-xs font-bold tracking-widest uppercase gold-text mb-2">FEATURED INVENTORY</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2">Vehicles in Our Showroom</h2>
-        <p class="text-sm text-gray-400 max-w-2xl">
+        <p data-block-key="inventory.eyebrow" class="text-xs font-bold tracking-widest uppercase gold-text mb-2">FEATURED INVENTORY</p>
+        <h2 data-block-key="inventory.title" class="text-3xl sm:text-4xl font-bold text-white mb-2">Vehicles in Our Showroom</h2>
+        <p data-block-key="inventory.subtitle" class="text-sm text-gray-400 max-w-2xl">
           Use the centered search bar or dropdown menus below. Click any vehicle photo or video to enlarge and use the arrow controls to browse all angles.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="openPageTextEditorBtn" type="button" onclick="openPageTextEditorView()" class="hidden px-3.5 py-2.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer">
+          Edit Page &amp; Banner Text
+        </button>
         <button id="analyticsDashboardBtn" type="button" onclick="openAnalyticsModal()" class="hidden px-3.5 py-2.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer">
           Search Analytics
         </button>
@@ -380,36 +398,36 @@
 <!-- OUR SERVICES SECTION -->
   <section id="services" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#0e1116] border-y border-gray-800/80">
     <div class="max-w-7xl mx-auto">
-      <p class="text-xs font-bold tracking-widest uppercase gold-text mb-2">OUR SERVICES</p>
-      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2">What ABM Kabara Motors Offers</h2>
-      <p class="text-sm text-gray-400 mb-10">Clear, focused dealership solutions connecting you directly to the next step.</p>
+      <p data-block-key="services.eyebrow" class="text-xs font-bold tracking-widest uppercase gold-text mb-2">OUR SERVICES</p>
+      <h2 data-block-key="services.title" class="text-3xl sm:text-4xl font-bold text-white mb-2">What ABM Kabara Motors Offers</h2>
+      <p data-block-key="services.subtitle" class="text-sm text-gray-400 mb-10">Clear, focused dealership solutions connecting you directly to the next step.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <a href="#inventory" class="card-bg rounded-xl p-6 hover:border-[#D4AF37] transition group block">
           <span class="text-sm font-extrabold gold-text block mb-3">01</span>
-          <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#E5C158] transition">Brand New, Tokunbo &amp; Nigerian Used</h3>
-          <p class="text-sm text-gray-400 leading-relaxed mb-4">
+          <h3 data-block-key="services.card1.title" class="text-xl font-bold text-white mb-2 group-hover:text-[#E5C158] transition">Brand New, Tokunbo &amp; Nigerian Used</h3>
+          <p data-block-key="services.card1.body" class="text-sm text-gray-400 leading-relaxed mb-4">
             Verified SUVs, sedans, trucks, and luxury cars ready for inspection.
           </p>
-          <span class="text-xs font-bold gold-text">Proceed to Inventory &rarr;</span>
+          <span data-block-key="services.card1.link" class="text-xs font-bold gold-text">Proceed to Inventory &rarr;</span>
         </a>
 
         <a href="#business-lines" class="card-bg rounded-xl p-6 hover:border-[#D4AF37] transition group block">
           <span class="text-sm font-extrabold gold-text block mb-3">02</span>
-          <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#E5C158] transition">Specialized Business Lines</h3>
-          <p class="text-sm text-gray-400 leading-relaxed mb-4">
+          <h3 data-block-key="services.card2.title" class="text-xl font-bold text-white mb-2 group-hover:text-[#E5C158] transition">Specialized Business Lines</h3>
+          <p data-block-key="services.card2.body" class="text-sm text-gray-400 leading-relaxed mb-4">
             Genuine auto parts, fleet support, and tailored vehicle sourcing in Kano.
           </p>
-          <span class="text-xs font-bold gold-text">Proceed to Business Lines &rarr;</span>
+          <span data-block-key="services.card2.link" class="text-xs font-bold gold-text">Proceed to Business Lines &rarr;</span>
         </a>
 
         <a href="#contact" class="card-bg rounded-xl p-6 hover:border-[#D4AF37] transition group block">
           <span class="text-sm font-extrabold gold-text block mb-3">03</span>
-          <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#E5C158] transition">Direct Price &amp; Viewing Desk</h3>
-          <p class="text-sm text-gray-400 leading-relaxed mb-4">
+          <h3 data-block-key="services.card3.title" class="text-xl font-bold text-white mb-2 group-hover:text-[#E5C158] transition">Direct Price &amp; Viewing Desk</h3>
+          <p data-block-key="services.card3.body" class="text-sm text-gray-400 leading-relaxed mb-4">
             Fast availability confirmation, live enquiries, and daily showroom visits.
           </p>
-          <span class="text-xs font-bold gold-text">Proceed to Contact &rarr;</span>
+          <span data-block-key="services.card3.link" class="text-xs font-bold gold-text">Proceed to Contact &rarr;</span>
         </a>
       </div>
     </div>
@@ -419,9 +437,9 @@
   <section id="business-lines" class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto border-b border-gray-800/80">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
       <div>
-        <p class="text-xs font-bold tracking-widest uppercase gold-text mb-2">OTHER BUSINESS LINES</p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2">Dedicated Divisions &amp; Products</h2>
-        <p class="text-sm text-gray-400 max-w-2xl">
+        <p data-block-key="biz.eyebrow" class="text-xs font-bold tracking-widest uppercase gold-text mb-2">OTHER BUSINESS LINES</p>
+        <h2 data-block-key="biz.title" class="text-3xl sm:text-4xl font-bold text-white mb-2">Dedicated Divisions &amp; Products</h2>
+        <p data-block-key="biz.subtitle" class="text-sm text-gray-400 max-w-2xl">
           Navigate product photos or short videos, review specifications, and reach the division manager directly for details and pricing.
         </p>
       </div>
@@ -437,13 +455,13 @@
   <section id="about" class="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <p class="text-xs font-bold tracking-widest uppercase gold-text mb-2">ABOUT US</p>
-        <h2 class="text-3xl font-bold text-white mb-4">ABM Kabara Motors Ltd.</h2>
-        <p class="text-gray-300 leading-relaxed mb-6">
+        <p data-block-key="about.eyebrow" class="text-xs font-bold tracking-widest uppercase gold-text mb-2">ABOUT US</p>
+        <h2 data-block-key="about.title" class="text-3xl font-bold text-white mb-4">ABM Kabara Motors Ltd.</h2>
+        <p data-block-key="about.description" class="text-gray-300 leading-relaxed mb-6">
           ABM Kabara Motors Ltd. is a trusted automotive dealership at 3 Olusegun Obasanjo Way, Kofar Nassarawa, Kano 700103, Kano, Nigeria, providing inspected Brand New, Tokunbo, and Nigerian Used vehicles alongside dedicated business divisions. We operate daily from 09:00 – 18:00 hrs with transparent listings, multi-angle photo &amp; video checks, and direct customer support.
         </p>
         <div class="card-bg rounded-xl p-5 space-y-2.5 text-sm">
-          <p class="text-gray-400"><strong class="text-white">Showroom Hours:</strong> Daily, 09:00 – 18:00 hrs</p>
+          <p data-block-key="about.hours" class="text-gray-400"><strong class="text-white">Showroom Hours:</strong> Daily, 09:00 – 18:00 hrs</p>
           <p class="text-gray-400">
             <strong class="text-white">Location:</strong> 3 Olusegun Obasanjo Way, Kofar Nassarawa, Kano 700103, Kano, Nigeria
             <a
@@ -455,7 +473,7 @@
               Get Directions &rarr;
             </a>
           </p>
-          <p class="text-gray-400"><strong class="text-white">Inspection Policy:</strong> Multi-angle gallery &amp; video viewing, enlarged inspection &amp; engine checks</p>
+          <p data-block-key="about.policy" class="text-gray-400"><strong class="text-white">Inspection Policy:</strong> Multi-angle gallery &amp; video viewing, enlarged inspection &amp; engine checks</p>
           <p class="text-gray-400"><strong class="text-white">Primary WhatsApp Line:</strong> <span id="aboutWhatsappSummary">+234 816 686 2712</span></p>
         </div>
       </div>
@@ -463,8 +481,8 @@
       <div id="contact">
         <div class="flex items-center justify-between gap-2 mb-6">
           <div>
-            <p class="text-xs font-bold tracking-widest uppercase gold-text mb-1">GET IN TOUCH</p>
-            <h2 class="text-3xl font-bold text-white">Contact Showroom &amp; Live Socials</h2>
+            <p data-block-key="contact.eyebrow" class="text-xs font-bold tracking-widest uppercase gold-text mb-1">GET IN TOUCH</p>
+            <h2 data-block-key="contact.title" class="text-3xl font-bold text-white">Contact Showroom &amp; Live Socials</h2>
           </div>
           <button id="contactSectionEditSocialsBtn" type="button" onclick="openSocialEditor()" class="hidden px-3 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer">
             Edit Contacts
@@ -564,24 +582,12 @@
   <!-- FOOTER & LEGAL LINKS -->
   <footer class="py-3 px-4 border-t border-gray-800/80 bg-[#0b0d10]/95 text-xs">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span class="font-medium text-center sm:text-left">
-        <span class="royal-gold-title">&copy; 2026 ABM</span>
-        <span class="text-white">Kabara</span>
-        <span class="royal-gold-title">Motors</span>
-        <span class="text-white">Ltd.</span>
-        <span class="royal-gold-title">All rights reserved.</span>
-      </span>
+      <span data-block-key="bottomBanner.copyright" class="font-medium text-center sm:text-left"><span class="royal-gold-title">&copy; 2026 ABM</span> <span class="text-white">Kabara</span> <span class="royal-gold-title">Motors</span> <span class="text-white">Ltd.</span> <span class="royal-gold-title">All rights reserved.</span></span>
 
       <div class="flex flex-wrap items-center justify-center gap-4 text-gray-400">
-        <button type="button" onclick="openLegalModal('terms')" class="hover:text-[#E5C158] underline cursor-pointer">
-          Terms of Sales
-        </button>
-        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-[#E5C158] underline cursor-pointer">
-          Privacy Policy
-        </button>
-        <button type="button" onclick="openLegalModal('duty')" class="hover:text-[#E5C158] underline cursor-pointer">
-          Custom Duty &amp; Documentation Guarantee
-        </button>
+        <button type="button" data-block-key="bottomBanner.legal1" onclick="openLegalModal('terms')" class="hover:text-[#E5C158] underline cursor-pointer">Terms of Sales</button>
+        <button type="button" data-block-key="bottomBanner.legal2" onclick="openLegalModal('privacy')" class="hover:text-[#E5C158] underline cursor-pointer">Privacy Policy</button>
+        <button type="button" data-block-key="bottomBanner.legal3" onclick="openLegalModal('duty')" class="hover:text-[#E5C158] underline cursor-pointer">Custom Duty &amp; Documentation Guarantee</button>
       </div>
 
       <div class="inline-flex flex-wrap items-center justify-center gap-2">
@@ -1169,6 +1175,42 @@
       </div>
     </form>
   </div>
+
+  <!-- DEDICATED PAGE & BANNER TEXT EDITOR VIEW (SEPARATE FROM MAIN ADMIN PAGE) -->
+  <div id="pageTextEditorView" class="fixed inset-0 z-50 hidden bg-[#0b0d10] overflow-y-auto">
+    <div class="sticky top-0 z-20 bg-[#0b0d10]/95 backdrop-blur border-b border-gray-800 px-4 sm:px-6 py-4">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold tracking-widest uppercase gold-text">SEPARATE CONTENT WORKSPACE</p>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Page &amp; Banner Text Editor</h2>
+          <p class="text-xs text-gray-400">Edit spelling, copy, and formatting across top banner, page sections, and bottom banner. Changes save only when you click Save.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="pageTextSectionFilter" onchange="renderPageTextEditorList()" class="bg-[#0e1116] border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-200 gold-focus cursor-pointer">
+            <option value="all">All Page &amp; Banner Blocks</option>
+            <option value="topBanner">Top Banner &amp; Navigation</option>
+            <option value="hero">Hero Banner</option>
+            <option value="inventory">Inventory Header</option>
+            <option value="services">Services Section</option>
+            <option value="biz">Business Lines Header</option>
+            <option value="about">About &amp; Contact</option>
+            <option value="bottomBanner">Bottom Banner &amp; Footer</option>
+          </select>
+          <button type="button" onclick="saveAllEditedBlocks()" class="gold-bg font-bold px-4 py-2 rounded-lg text-xs cursor-pointer">
+            Save All Open Edits
+          </button>
+          <button type="button" onclick="closePageTextEditorView()" class="px-3.5 py-2 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-gray-200 border border-gray-700 text-xs font-bold cursor-pointer">
+            &larr; Back to Admin Showroom
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-4">
+      <div id="pageTextEditorBlocksContainer" class="space-y-4"></div>
+    </div>
+  </div>
+
 <script>
     const DEFAULT_STAFF_PASSCODE = "abm2026";
     const STORAGE_KEY = "abm_kabara_motors_data_v1";
@@ -1508,6 +1550,7 @@
       },
       primaryWhatsapp: "2348166862712",
       legalPages: normalizeLegalPages(null),
+      pageBlocks: {},
       bodyTypes: [...DEFAULT_BODY_TYPES],
       fuelTypes: [...DEFAULT_FUEL_TYPES],
       trimTypes: [...DEFAULT_TRIMS],
@@ -1772,6 +1815,7 @@
         analytics: normalizedAnalytics,
         primaryWhatsapp: parsed.primaryWhatsapp || DEFAULT_DATA.primaryWhatsapp,
         legalPages: normalizeLegalPages(parsed.legalPages),
+        pageBlocks: parsed.pageBlocks && typeof parsed.pageBlocks === "object" ? { ...parsed.pageBlocks } : {},
         bodyTypes,
         fuelTypes,
         trimTypes,
@@ -1903,6 +1947,7 @@
           applyFilters();
           renderBusinessLines();
           renderSocials();
+          applySavedPageBlocks();
           setCloudStatus(true);
         } else {
           await pushToSupabase(appData);
@@ -2154,6 +2199,7 @@
       const toggleMoreBtn = document.getElementById("toggleMoreFiltersBtn");
 
       const staffButtonIds = [
+        "openPageTextEditorBtn",
         "analyticsDashboardBtn",
         "editSocialsBtn",
         "resetStorageBtn",
@@ -2195,6 +2241,8 @@
       applyFilters();
       renderBusinessLines();
       renderSocials();
+      applySavedPageBlocks();
+      if (!isStaff) closePageTextEditorView();
       if (activeLegalPolicyKey && !document.getElementById("legalModal")?.classList.contains("hidden")) {
         renderLegalModalReadView(activeLegalPolicyKey);
       }
@@ -4875,6 +4923,267 @@
         toggleAuthModal();
       }
     });
+
+
+    // DEDICATED SEPARATE PAGE & BANNER TEXT EDITOR (OPT-IN AFTER ADMIN LOGIN)
+    const PAGE_BLOCK_CATALOG = [
+      { key: "topBanner.brand", group: "topBanner", label: "Top Banner — Brand Name" },
+      { key: "topBanner.nav1", group: "topBanner", label: "Top Banner — Nav Link 1 (Inventory)" },
+      { key: "topBanner.nav2", group: "topBanner", label: "Top Banner — Nav Link 2 (Services)" },
+      { key: "topBanner.nav3", group: "topBanner", label: "Top Banner — Nav Link 3 (Business Lines)" },
+      { key: "topBanner.nav4", group: "topBanner", label: "Top Banner — Nav Link 4 (About)" },
+      { key: "topBanner.nav5", group: "topBanner", label: "Top Banner — Nav Link 5 (Contact)" },
+
+      { key: "hero.eyebrow", group: "hero", label: "Hero Banner — Top Tagline" },
+      { key: "hero.title", group: "hero", label: "Hero Banner — Main Headline" },
+      { key: "hero.subtitle", group: "hero", label: "Hero Banner — Subtitle Description" },
+      { key: "hero.ctaPrimary", group: "hero", label: "Hero Banner — Primary Button Label" },
+      { key: "hero.ctaSecondary", group: "hero", label: "Hero Banner — Secondary Button Label" },
+      { key: "hero.stat1.title", group: "hero", label: "Hero Highlight 1 — Heading" },
+      { key: "hero.stat1.sub", group: "hero", label: "Hero Highlight 1 — Subtext" },
+      { key: "hero.stat2.title", group: "hero", label: "Hero Highlight 2 — Heading" },
+      { key: "hero.stat2.sub", group: "hero", label: "Hero Highlight 2 — Subtext" },
+      { key: "hero.stat3.title", group: "hero", label: "Hero Highlight 3 — Heading" },
+      { key: "hero.stat3.sub", group: "hero", label: "Hero Highlight 3 — Subtext" },
+
+      { key: "inventory.eyebrow", group: "inventory", label: "Inventory Section — Eyebrow" },
+      { key: "inventory.title", group: "inventory", label: "Inventory Section — Heading" },
+      { key: "inventory.subtitle", group: "inventory", label: "Inventory Section — Instructions" },
+
+      { key: "services.eyebrow", group: "services", label: "Services Section — Eyebrow" },
+      { key: "services.title", group: "services", label: "Services Section — Heading" },
+      { key: "services.subtitle", group: "services", label: "Services Section — Subtitle" },
+      { key: "services.card1.title", group: "services", label: "Service Card 01 — Heading" },
+      { key: "services.card1.body", group: "services", label: "Service Card 01 — Description" },
+      { key: "services.card1.link", group: "services", label: "Service Card 01 — Action Link Text" },
+      { key: "services.card2.title", group: "services", label: "Service Card 02 — Heading" },
+      { key: "services.card2.body", group: "services", label: "Service Card 02 — Description" },
+      { key: "services.card2.link", group: "services", label: "Service Card 02 — Action Link Text" },
+      { key: "services.card3.title", group: "services", label: "Service Card 03 — Heading" },
+      { key: "services.card3.body", group: "services", label: "Service Card 03 — Description" },
+      { key: "services.card3.link", group: "services", label: "Service Card 03 — Action Link Text" },
+
+      { key: "biz.eyebrow", group: "biz", label: "Business Lines Section — Eyebrow" },
+      { key: "biz.title", group: "biz", label: "Business Lines Section — Heading" },
+      { key: "biz.subtitle", group: "biz", label: "Business Lines Section — Subtitle" },
+
+      { key: "about.eyebrow", group: "about", label: "About Section — Eyebrow" },
+      { key: "about.title", group: "about", label: "About Section — Company Heading" },
+      { key: "about.description", group: "about", label: "About Section — Company Overview" },
+      { key: "about.hours", group: "about", label: "About Card — Showroom Hours" },
+      { key: "about.policy", group: "about", label: "About Card — Inspection Policy" },
+      { key: "contact.eyebrow", group: "about", label: "Contact Section — Eyebrow" },
+      { key: "contact.title", group: "about", label: "Contact Section — Heading" },
+
+      { key: "bottomBanner.copyright", group: "bottomBanner", label: "Bottom Banner — Copyright Notice" },
+      { key: "bottomBanner.legal1", group: "bottomBanner", label: "Bottom Banner — Legal Link 1 Label" },
+      { key: "bottomBanner.legal2", group: "bottomBanner", label: "Bottom Banner — Legal Link 2 Label" },
+      { key: "bottomBanner.legal3", group: "bottomBanner", label: "Bottom Banner — Legal Link 3 Label" }
+    ];
+
+    const editorDraftSnapshots = new Map();
+
+    function sanitizeBlockHtml(rawHtml) {
+      const container = document.createElement("div");
+      container.innerHTML = String(rawHtml || "");
+      container.querySelectorAll("script, style, iframe, object, embed, link, meta").forEach((node) => node.remove());
+      container.querySelectorAll("*").forEach((el) => {
+        Array.from(el.attributes).forEach((attr) => {
+          const name = attr.name.toLowerCase();
+          const val = String(attr.value || "").trim().toLowerCase();
+          if (name.startsWith("on") || val.startsWith("javascript:")) {
+            el.removeAttribute(attr.name);
+          }
+        });
+      });
+      return container.innerHTML.trim();
+    }
+
+    function applySavedPageBlocks() {
+      if (!appData.pageBlocks || typeof appData.pageBlocks !== "object") {
+        appData.pageBlocks = {};
+      }
+      document.querySelectorAll("[data-block-key]").forEach((el) => {
+        const key = el.getAttribute("data-block-key");
+        if (!key) return;
+        if (!el.dataset.defaultHtml) {
+          el.dataset.defaultHtml = el.innerHTML.trim();
+        }
+        if (Object.prototype.hasOwnProperty.call(appData.pageBlocks, key)) {
+          el.innerHTML = sanitizeBlockHtml(appData.pageBlocks[key]);
+        } else {
+          el.innerHTML = el.dataset.defaultHtml;
+        }
+      });
+      const editorView = document.getElementById("pageTextEditorView");
+      if (editorView && !editorView.classList.contains("hidden")) {
+        renderPageTextEditorList();
+      }
+    }
+
+    function openPageTextEditorView() {
+      if (!isStaff) return;
+      applySavedPageBlocks();
+      renderPageTextEditorList();
+      document.getElementById("pageTextEditorView")?.classList.remove("hidden");
+    }
+
+    function closePageTextEditorView() {
+      editorDraftSnapshots.clear();
+      document.getElementById("pageTextEditorView")?.classList.add("hidden");
+    }
+
+    function renderPageTextEditorList() {
+      const container = document.getElementById("pageTextEditorBlocksContainer");
+      if (!container) return;
+      const selectedGroup = document.getElementById("pageTextSectionFilter")?.value || "all";
+      const items = selectedGroup === "all"
+        ? PAGE_BLOCK_CATALOG
+        : PAGE_BLOCK_CATALOG.filter((item) => item.group === selectedGroup);
+
+      container.innerHTML = items.map((item) => {
+        const targetEl = document.querySelector(`[data-block-key="${item.key}"]`);
+        const currentHtml = targetEl ? targetEl.innerHTML.trim() : "";
+        const isCustomized = Object.prototype.hasOwnProperty.call(appData.pageBlocks || {}, item.key);
+        return `
+          <div class="card-bg rounded-xl p-4 sm:p-5 border border-gray-800 space-y-3" data-editor-card="${escapeHtml(item.key)}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider gold-text">${escapeHtml(item.label)}</span>
+                ${isCustomized
+                  ? '<span class="px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-700/50 text-[10px] font-semibold">Saved Custom</span>'
+                  : '<span class="px-2 py-0.5 rounded-full bg-gray-800 text-gray-400 text-[10px] font-semibold">Default</span>'}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5" data-card-toolbar="${escapeHtml(item.key)}">
+                <button type="button" onclick="startEditingBlockCard('${escapeHtml(item.key)}')" data-btn="edit" class="px-3 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold cursor-pointer">
+                  Edit
+                </button>
+                <button type="button" onmousedown="event.preventDefault(); applyEditorFormat('bold')" data-btn="fmt" class="hidden px-2.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-white border border-gray-700 text-xs font-bold cursor-pointer" title="Bold">
+                  B
+                </button>
+                <button type="button" onmousedown="event.preventDefault(); applyEditorFormat('italic')" data-btn="fmt" class="hidden px-2.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-white border border-gray-700 text-xs italic font-bold cursor-pointer" title="Italic">
+                  I
+                </button>
+                <button type="button" onmousedown="event.preventDefault(); applyEditorFormat('underline')" data-btn="fmt" class="hidden px-2.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-white border border-gray-700 text-xs underline font-bold cursor-pointer" title="Underline">
+                  U
+                </button>
+                <button type="button" onmousedown="event.preventDefault(); applyEditorFormat('removeFormat')" data-btn="fmt" class="hidden px-2.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-gray-300 border border-gray-700 text-xs cursor-pointer" title="Clear Formatting">
+                  Clear Format
+                </button>
+                <button type="button" onclick="saveBlockCard('${escapeHtml(item.key)}')" data-btn="save" class="hidden px-3 py-1.5 rounded-lg gold-bg text-xs font-bold cursor-pointer">
+                  Save
+                </button>
+                <button type="button" onclick="cancelBlockCard('${escapeHtml(item.key)}')" data-btn="cancel" class="hidden px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold cursor-pointer">
+                  Cancel
+                </button>
+                ${isCustomized ? `
+                  <button type="button" onclick="restoreDefaultBlock('${escapeHtml(item.key)}')" class="px-2.5 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-semibold cursor-pointer">
+                    Restore Default
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+
+            <div
+              data-editor-field="${escapeHtml(item.key)}"
+              contenteditable="false"
+              class="block-rich-input bg-[#0b0d10] border border-gray-800 rounded-lg px-3.5 py-2.5 text-sm text-gray-100"
+            >${sanitizeBlockHtml(currentHtml)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function applyEditorFormat(command) {
+      document.execCommand(command, false, null);
+    }
+
+    function setEditorCardMode(key, editing) {
+      const card = document.querySelector(`[data-editor-card="${key}"]`);
+      const field = document.querySelector(`[data-editor-field="${key}"]`);
+      const toolbar = document.querySelector(`[data-card-toolbar="${key}"]`);
+      if (!card || !field || !toolbar) return;
+
+      field.setAttribute("contenteditable", editing ? "true" : "false");
+      card.classList.toggle("border-[#D4AF37]", editing);
+      card.classList.toggle("border-gray-800", !editing);
+      field.classList.toggle("border-[#D4AF37]/70", editing);
+
+      toolbar.querySelector('[data-btn="edit"]')?.classList.toggle("hidden", editing);
+      toolbar.querySelectorAll('[data-btn="fmt"]').forEach((b) => b.classList.toggle("hidden", !editing));
+      toolbar.querySelector('[data-btn="save"]')?.classList.toggle("hidden", !editing);
+      toolbar.querySelector('[data-btn="cancel"]')?.classList.toggle("hidden", !editing);
+
+      if (editing) {
+        editorDraftSnapshots.set(key, field.innerHTML);
+        field.focus();
+      } else {
+        editorDraftSnapshots.delete(key);
+      }
+    }
+
+    function startEditingBlockCard(key) {
+      if (!isStaff) return;
+      setEditorCardMode(key, true);
+    }
+
+    function saveBlockCard(key) {
+      if (!isStaff) return;
+      const field = document.querySelector(`[data-editor-field="${key}"]`);
+      if (!field) return;
+      const cleaned = sanitizeBlockHtml(field.innerHTML);
+      if (!appData.pageBlocks || typeof appData.pageBlocks !== "object") {
+        appData.pageBlocks = {};
+      }
+      appData.pageBlocks[key] = cleaned;
+      saveAppData();
+      applySavedPageBlocks();
+      setEditorCardMode(key, false);
+    }
+
+    function saveAllEditedBlocks() {
+      if (!isStaff) return;
+      let changed = false;
+      document.querySelectorAll('[data-editor-field][contenteditable="true"]').forEach((field) => {
+        const key = field.getAttribute("data-editor-field");
+        if (!key) return;
+        const cleaned = sanitizeBlockHtml(field.innerHTML);
+        if (!appData.pageBlocks || typeof appData.pageBlocks !== "object") {
+          appData.pageBlocks = {};
+        }
+        appData.pageBlocks[key] = cleaned;
+        changed = true;
+      });
+      if (changed) {
+        saveAppData();
+        applySavedPageBlocks();
+      }
+    }
+
+    function cancelBlockCard(key) {
+      const field = document.querySelector(`[data-editor-field="${key}"]`);
+      if (field && editorDraftSnapshots.has(key)) {
+        field.innerHTML = editorDraftSnapshots.get(key);
+      }
+      setEditorCardMode(key, false);
+    }
+
+    function restoreDefaultBlock(key) {
+      if (!isStaff) return;
+      if (appData.pageBlocks && Object.prototype.hasOwnProperty.call(appData.pageBlocks, key)) {
+        delete appData.pageBlocks[key];
+        saveAppData();
+        applySavedPageBlocks();
+      }
+    }
+
+    function resetAnalyticsMultiSelects() {
+      analyticsSelectionState.makes = [];
+      analyticsSelectionState.models = [];
+      analyticsSelectionState.prices = [];
+      analyticsSelectionState.biz = [];
+      renderAnalyticsDashboard();
+    }
 
     // INITIALIZATION
     syncContactsSummary();
