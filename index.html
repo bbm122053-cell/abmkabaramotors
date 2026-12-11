@@ -3992,33 +3992,117 @@
       event.target.value = "";
     }
 
+    let draggedPreviewState = { containerId: null, fromIndex: -1 };
+
     function renderEditorPhotoPreviews(containerId, list) {
       const box = document.getElementById(containerId);
       if (!box) return;
-      box.innerHTML = list.map((src, idx) => {
+      if (!list.length) {
+        box.innerHTML = "";
+        return;
+      }
+      const helperHint = list.length > 1
+        ? `<p class="w-full text-[11px] text-gray-400">Drag &amp; drop thumbnails or use &lsaquo; / &rsaquo; arrows to rearrange order (#1 is the main cover photo).</p>`
+        : `<p class="w-full text-[11px] text-gray-400">#1 is the main cover photo.</p>`;
+
+      box.innerHTML = helperHint + list.map((src, idx) => {
         const isVid = isVideoSource(src);
+        const isCover = idx === 0;
         return `
-          <div class="relative w-24 h-16 rounded-lg overflow-hidden border border-gray-700 bg-black flex items-center justify-center">
+          <div
+            draggable="true"
+            ondragstart="onTempPhotoDragStart(event, '${containerId}', ${idx})"
+            ondragover="onTempPhotoDragOver(event)"
+            ondrop="onTempPhotoDrop(event, '${containerId}', ${idx})"
+            ondragend="onTempPhotoDragEnd(event)"
+            title="Drag to reorder or use arrows below"
+            class="relative w-28 h-20 rounded-lg overflow-hidden border ${isCover ? "border-[#D4AF37]" : "border-gray-700"} bg-black flex items-center justify-center cursor-move select-none group"
+          >
             ${isVid ? `
-              <video src="${escapeHtml(src)}" muted playsinline class="w-full h-full object-cover"></video>
-              <span class="absolute bottom-0.5 left-0.5 px-1 rounded bg-black/80 text-[9px] font-bold text-[#E5C158]">VID</span>
+              <video src="${escapeHtml(src)}" muted playsinline class="w-full h-full object-cover pointer-events-none"></video>
             ` : `
-              <img src="${escapeHtml(src)}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" />
+              <img src="${escapeHtml(src)}" alt="Preview ${idx + 1}" class="w-full h-full object-cover pointer-events-none" />
             `}
-            <button type="button" onclick="removeTempPhoto('${containerId}', ${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-black/80 text-white text-xs leading-none cursor-pointer">&times;</button>
+            <span class="absolute top-0.5 left-0.5 px-1.5 py-0.5 rounded bg-black/85 text-[9px] font-extrabold ${isCover ? "text-[#E5C158] border border-[#D4AF37]/50" : "text-gray-200"}">
+              ${isCover ? "#1 COVER" : `#${idx + 1}`}${isVid ? " • VID" : ""}
+            </span>
+            <button type="button" onclick="removeTempPhoto('${containerId}', ${idx})" title="Remove item" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-black/85 hover:bg-red-700 text-white text-xs leading-none cursor-pointer">&times;</button>
+            ${list.length > 1 ? `
+              <div class="absolute bottom-0.5 inset-x-0.5 flex items-center justify-between px-0.5">
+                <button
+                  type="button"
+                  onclick="moveTempPhoto('${containerId}', ${idx}, -1)"
+                  ${idx === 0 ? "disabled" : ""}
+                  title="Move earlier"
+                  class="w-5 h-5 rounded bg-black/85 hover:bg-[#D4AF37] text-white hover:text-black disabled:opacity-30 disabled:pointer-events-none text-xs font-bold leading-none flex items-center justify-center cursor-pointer"
+                >&lsaquo;</button>
+                <button
+                  type="button"
+                  onclick="moveTempPhoto('${containerId}', ${idx}, 1)"
+                  ${idx === list.length - 1 ? "disabled" : ""}
+                  title="Move later"
+                  class="w-5 h-5 rounded bg-black/85 hover:bg-[#D4AF37] text-white hover:text-black disabled:opacity-30 disabled:pointer-events-none text-xs font-bold leading-none flex items-center justify-center cursor-pointer"
+                >&rsaquo;</button>
+              </div>
+            ` : ""}
           </div>
         `;
       }).join("");
     }
 
-    function removeTempPhoto(containerId, index) {
-      if (containerId === "vehPhotoPreviewList") {
-        editorPhotosTemp.splice(index, 1);
-        renderEditorPhotoPreviews("vehPhotoPreviewList", editorPhotosTemp);
-      } else if (containerId === "bizPhotoPreviewList") {
-        bizPhotosTemp.splice(index, 1);
-        renderEditorPhotoPreviews("bizPhotoPreviewList", bizPhotosTemp);
+    function getTempPhotoArray(containerId) {
+      if (containerId === "vehPhotoPreviewList") return editorPhotosTemp;
+      if (containerId === "bizPhotoPreviewList") return bizPhotosTemp;
+      return null;
+    }
+
+    function reorderTempPhoto(containerId, fromIndex, toIndex) {
+      const arr = getTempPhotoArray(containerId);
+      if (!arr) return;
+      if (fromIndex < 0 || fromIndex >= arr.length || toIndex < 0 || toIndex >= arr.length || fromIndex === toIndex) return;
+      const [moved] = arr.splice(fromIndex, 1);
+      arr.splice(toIndex, 0, moved);
+      renderEditorPhotoPreviews(containerId, arr);
+    }
+
+    function moveTempPhoto(containerId, index, delta) {
+      reorderTempPhoto(containerId, index, index + delta);
+    }
+
+    function onTempPhotoDragStart(event, containerId, index) {
+      draggedPreviewState = { containerId, fromIndex: index };
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", String(index));
       }
+      event.currentTarget?.classList.add("opacity-50");
+    }
+
+    function onTempPhotoDragOver(event) {
+      event.preventDefault();
+      if (event.dataTransfer) {
+        event.dataTransfer.dropEffect = "move";
+      }
+    }
+
+    function onTempPhotoDrop(event, containerId, targetIndex) {
+      event.preventDefault();
+      if (draggedPreviewState.containerId === containerId && draggedPreviewState.fromIndex !== -1) {
+        reorderTempPhoto(containerId, draggedPreviewState.fromIndex, targetIndex);
+      }
+      draggedPreviewState = { containerId: null, fromIndex: -1 };
+    }
+
+    function onTempPhotoDragEnd(event) {
+      event.currentTarget?.classList.remove("opacity-50");
+      draggedPreviewState = { containerId: null, fromIndex: -1 };
+    }
+
+    function removeTempPhoto(containerId, index) {
+      const arr = getTempPhotoArray(containerId);
+      if (!arr) return;
+      arr.splice(index, 1);
+      renderEditorPhotoPreviews(containerId, arr);
     }
 
     function saveVehicleForm(event) {
@@ -5323,122 +5407,4 @@
       try {
         range.surroundContents(span);
       } catch (e) {
-        const frag = range.extractContents();
-        span.appendChild(frag);
-        range.insertNode(span);
-      }
-      sel.removeAllRanges();
-      const newRange = document.createRange();
-      newRange.selectNodeContents(span);
-      sel.addRange(newRange);
-    }
-
-    function applyBlockFontFamily(key, fontFamily) {
-      applyInlineCssToSelection(key, "fontFamily", fontFamily);
-    }
-
-    function applyBlockFontSize(key, fontSize) {
-      applyInlineCssToSelection(key, "fontSize", fontSize);
-    }
-
-    function applyBlockColor(key, colorHex) {
-      applyInlineCssToSelection(key, "color", colorHex);
-    }
-
-    function setEditorCardMode(key, editing) {
-      const card = document.querySelector(`[data-editor-card="${key}"]`);
-      const field = document.querySelector(`[data-editor-field="${key}"]`);
-      const toolbar = document.querySelector(`[data-card-toolbar="${key}"]`);
-      if (!card || !field || !toolbar) return;
-
-      field.setAttribute("contenteditable", editing ? "true" : "false");
-      card.classList.toggle("border-[#D4AF37]", editing);
-      card.classList.toggle("border-gray-800", !editing);
-      field.classList.toggle("border-[#D4AF37]/70", editing);
-
-      toolbar.querySelector('[data-btn="edit"]')?.classList.toggle("hidden", editing);
-      toolbar.querySelectorAll('[data-btn="fmt"]').forEach((b) => b.classList.toggle("hidden", !editing));
-      toolbar.querySelector('[data-btn="save"]')?.classList.toggle("hidden", !editing);
-      toolbar.querySelector('[data-btn="cancel"]')?.classList.toggle("hidden", !editing);
-
-      if (editing) {
-        editorDraftSnapshots.set(key, field.innerHTML);
-        field.focus();
-      } else {
-        editorDraftSnapshots.delete(key);
-      }
-    }
-
-    function startEditingBlockCard(key) {
-      if (!isStaff) return;
-      setEditorCardMode(key, true);
-    }
-
-    function saveBlockCard(key) {
-      if (!isStaff) return;
-      const field = document.querySelector(`[data-editor-field="${key}"]`);
-      if (!field) return;
-      const cleaned = sanitizeBlockHtml(field.innerHTML);
-      if (!appData.pageBlocks || typeof appData.pageBlocks !== "object") {
-        appData.pageBlocks = {};
-      }
-      appData.pageBlocks[key] = cleaned;
-      saveAppData();
-      applySavedPageBlocks();
-      setEditorCardMode(key, false);
-    }
-
-    function saveAllEditedBlocks() {
-      if (!isStaff) return;
-      let changed = false;
-      document.querySelectorAll('[data-editor-field][contenteditable="true"]').forEach((field) => {
-        const key = field.getAttribute("data-editor-field");
-        if (!key) return;
-        const cleaned = sanitizeBlockHtml(field.innerHTML);
-        if (!appData.pageBlocks || typeof appData.pageBlocks !== "object") {
-          appData.pageBlocks = {};
-        }
-        appData.pageBlocks[key] = cleaned;
-        changed = true;
-      });
-      if (changed) {
-        saveAppData();
-        applySavedPageBlocks();
-      }
-    }
-
-    function cancelBlockCard(key) {
-      const field = document.querySelector(`[data-editor-field="${key}"]`);
-      if (field && editorDraftSnapshots.has(key)) {
-        field.innerHTML = editorDraftSnapshots.get(key);
-      }
-      setEditorCardMode(key, false);
-    }
-
-    function restoreDefaultBlock(key) {
-      if (!isStaff) return;
-      if (appData.pageBlocks && Object.prototype.hasOwnProperty.call(appData.pageBlocks, key)) {
-        delete appData.pageBlocks[key];
-        saveAppData();
-        applySavedPageBlocks();
-      }
-    }
-
-    function resetAnalyticsMultiSelects() {
-      analyticsSelectionState.makes = [];
-      analyticsSelectionState.models = [];
-      analyticsSelectionState.prices = [];
-      analyticsSelectionState.biz = [];
-      renderAnalyticsDashboard();
-    }
-
-    // INITIALIZATION
-    syncCurrencyToggleUI();
-    syncContactsSummary();
-    setContactMapMode("2d");
-    syncStaffUI();
-    pullFromSupabase();
-  </script>
-</body>
-</html>
-
+        const frag = range.extractConten
