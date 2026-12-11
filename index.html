@@ -5407,4 +5407,122 @@
       try {
         range.surroundContents(span);
       } catch (e) {
-        const frag = range.extractConten
+        const frag = range.extractContents();
+        span.appendChild(frag);
+        range.insertNode(span);
+      }
+      sel.removeAllRanges();
+      const newRange = document.createRange();
+      newRange.selectNodeContents(span);
+      sel.addRange(newRange);
+    }
+
+    function applyBlockFontFamily(key, fontFamily) {
+      applyInlineCssToSelection(key, "fontFamily", fontFamily);
+    }
+
+    function applyBlockFontSize(key, fontSize) {
+      applyInlineCssToSelection(key, "fontSize", fontSize);
+    }
+
+    function applyBlockColor(key, colorHex) {
+      applyInlineCssToSelection(key, "color", colorHex);
+    }
+
+    function setEditorCardMode(key, editing) {
+      const card = document.querySelector(`[data-editor-card="${key}"]`);
+      const field = document.querySelector(`[data-editor-field="${key}"]`);
+      const toolbar = document.querySelector(`[data-card-toolbar="${key}"]`);
+      if (!card || !field || !toolbar) return;
+
+      field.setAttribute("contenteditable", editing ? "true" : "false");
+      card.classList.toggle("border-[#D4AF37]", editing);
+      card.classList.toggle("border-gray-800", !editing);
+      field.classList.toggle("border-[#D4AF37]/70", editing);
+
+      toolbar.querySelector('[data-btn="edit"]')?.classList.toggle("hidden", editing);
+      toolbar.querySelectorAll('[data-btn="fmt"]').forEach((b) => b.classList.toggle("hidden", !editing));
+      toolbar.querySelector('[data-btn="save"]')?.classList.toggle("hidden", !editing);
+      toolbar.querySelector('[data-btn="cancel"]')?.classList.toggle("hidden", !editing);
+
+      if (editing) {
+        editorDraftSnapshots.set(key, field.innerHTML);
+        field.focus();
+      } else {
+        editorDraftSnapshots.delete(key);
+      }
+    }
+
+    function startEditingBlockCard(key) {
+      if (!isStaff) return;
+      setEditorCardMode(key, true);
+    }
+
+    function saveBlockCard(key) {
+      if (!isStaff) return;
+      const field = document.querySelector(`[data-editor-field="${key}"]`);
+      if (!field) return;
+      const cleaned = sanitizeBlockHtml(field.innerHTML);
+      if (!appData.pageBlocks || typeof appData.pageBlocks !== "object") {
+        appData.pageBlocks = {};
+      }
+      appData.pageBlocks[key] = cleaned;
+      saveAppData();
+      applySavedPageBlocks();
+      setEditorCardMode(key, false);
+    }
+
+    function saveAllEditedBlocks() {
+      if (!isStaff) return;
+      let changed = false;
+      document.querySelectorAll('[data-editor-field][contenteditable="true"]').forEach((field) => {
+        const key = field.getAttribute("data-editor-field");
+        if (!key) return;
+        const cleaned = sanitizeBlockHtml(field.innerHTML);
+        if (!appData.pageBlocks || typeof appData.pageBlocks !== "object") {
+          appData.pageBlocks = {};
+        }
+        appData.pageBlocks[key] = cleaned;
+        changed = true;
+      });
+      if (changed) {
+        saveAppData();
+        applySavedPageBlocks();
+      }
+    }
+
+    function cancelBlockCard(key) {
+      const field = document.querySelector(`[data-editor-field="${key}"]`);
+      if (field && editorDraftSnapshots.has(key)) {
+        field.innerHTML = editorDraftSnapshots.get(key);
+      }
+      setEditorCardMode(key, false);
+    }
+
+    function restoreDefaultBlock(key) {
+      if (!isStaff) return;
+      if (appData.pageBlocks && Object.prototype.hasOwnProperty.call(appData.pageBlocks, key)) {
+        delete appData.pageBlocks[key];
+        saveAppData();
+        applySavedPageBlocks();
+      }
+    }
+
+    function resetAnalyticsMultiSelects() {
+      analyticsSelectionState.makes = [];
+      analyticsSelectionState.models = [];
+      analyticsSelectionState.prices = [];
+      analyticsSelectionState.biz = [];
+      renderAnalyticsDashboard();
+    }
+
+    // INITIALIZATION
+    syncCurrencyToggleUI();
+    syncContactsSummary();
+    setContactMapMode("2d");
+    syncStaffUI();
+    pullFromSupabase();
+  </script>
+</body>
+</html>
+
