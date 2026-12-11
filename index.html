@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --royal-gold: #D4AF37;
@@ -79,6 +79,10 @@
     [data-block-key] u {
       text-decoration: underline;
     }
+    [data-block-key] span,
+    [data-block-key] font {
+      line-height: inherit;
+    }
     .block-rich-input {
       min-height: 2.75rem;
       line-height: 1.55;
@@ -137,16 +141,16 @@
         </a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-6 border-t border-gray-800">
-        <div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 max-w-3xl mx-auto pt-6 border-t border-gray-800 divide-y sm:divide-y-0 sm:divide-x divide-gray-800">
+        <div class="py-3 sm:py-0 sm:px-4">
           <span data-block-key="hero.stat1.title" class="font-bold royal-gold-title block">Brand New &amp; Tokunbo</span>
           <span data-block-key="hero.stat1.sub" class="text-sm text-gray-400">Zero mileage &amp; foreign used</span>
         </div>
-        <div>
+        <div class="py-3 sm:py-0 sm:px-4">
           <span data-block-key="hero.stat2.title" class="font-bold royal-gold-title block">Nigerian Used</span>
           <span data-block-key="hero.stat2.sub" class="text-sm text-gray-400">Every budget</span>
         </div>
-        <div>
+        <div class="py-3 sm:py-0 sm:px-4">
           <span data-block-key="hero.stat3.title" class="font-bold royal-gold-title block">Open Daily</span>
           <span data-block-key="hero.stat3.sub" class="text-sm text-gray-400">09:00 – 18:00 hrs</span>
         </div>
@@ -242,13 +246,13 @@
 
         <div id="filterCard-priceRange" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <label for="priceRangeSelect" class="text-[11px] font-bold tracking-wider uppercase gold-text">Price Range (₦)</label>
+            <label for="priceRangeSelect" id="priceRangeFilterTitle" class="text-[11px] font-bold tracking-wider uppercase gold-text">Price Range (₦)</label>
             <div class="flex items-center gap-1.5">
               <span class="text-[11px] text-gray-400" id="activePriceRangeLabel">All</span>
               <button type="button" data-remove-filter="priceRange" onclick="removeFilterOption('priceRange')" class="hidden text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Remove</button>
             </div>
           </div>
-          <select id="priceRangeSelect" onchange="onFilterDropdownChange('priceRange', this.value)" class="clean-dropdown"></select>
+          <select id="priceRangeSelect" onchange="onPriceRangeDropdownChange(this.value)" class="clean-dropdown"></select>
         </div>
 
         <div id="filterCard-year" class="bg-[#0e1116] border border-gray-800/90 rounded-xl p-3.5 space-y-2">
@@ -571,8 +575,8 @@
             <div class="flex items-center justify-between gap-2 mb-1">
               <h3 class="text-base font-bold text-white">Live Social Media &amp; Manager Handles</h3>
             </div>
-            <p class="text-xs text-gray-400 mb-4">Click any icon card to open our live social handle or WhatsApp manager line.</p>
-            <div id="liveSocialHandlesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm"></div>
+            <p class="text-xs text-gray-400 mb-4">Tap or hover any icon to open our live social handle or WhatsApp manager line.</p>
+            <div id="liveSocialHandlesGrid" class="flex flex-nowrap sm:flex-wrap items-center gap-3 overflow-x-auto pb-1"></div>
           </div>
         </div>
       </div>
@@ -1971,6 +1975,99 @@
     let appData = loadAppData();
     let isStaff = sessionStorage.getItem(STAFF_SESSION_KEY) === "true";
 
+    const CURRENCY_CONFIG = {
+      NGN: { code: "NGN", symbol: "₦", name: "Nigerian Naira", ngnPerUnit: 1 },
+      USD: { code: "USD", symbol: "$", name: "US Dollar", ngnPerUnit: 1380 },
+      GBP: { code: "GBP", symbol: "£", name: "British Pound", ngnPerUnit: 1770 },
+      EUR: { code: "EUR", symbol: "€", name: "Euro", ngnPerUnit: 1500 }
+    };
+    const CURRENCY_SESSION_KEY = "abm_kabara_display_currency_v1";
+    let currentDisplayCurrency = sessionStorage.getItem(CURRENCY_SESSION_KEY) || "NGN";
+    if (!CURRENCY_CONFIG[currentDisplayCurrency]) currentDisplayCurrency = "NGN";
+
+    function formatConvertedAmount(ngnMillions, currencyCode) {
+      const cfg = CURRENCY_CONFIG[currencyCode] || CURRENCY_CONFIG.NGN;
+      if (currencyCode === "NGN") {
+        return `₦${ngnMillions}M`;
+      }
+      const totalNgn = ngnMillions * 1_000_000;
+      const converted = totalNgn / cfg.ngnPerUnit;
+      const rounded = converted >= 10000
+        ? Math.round(converted / 500) * 500
+        : Math.round(converted / 100) * 100;
+      return `${cfg.symbol}${rounded.toLocaleString("en-US")}`;
+    }
+
+    function formatPriceRangeDisplay(rawRange, currencyCode = currentDisplayCurrency) {
+      const clean = String(rawRange || "").trim();
+      if (!clean) return "";
+      const cfg = CURRENCY_CONFIG[currencyCode] || CURRENCY_CONFIG.NGN;
+      if (currencyCode === "NGN") return clean;
+
+      // Handle ranges like "₦5M – ₦10M" or "₦50M+"
+      const plusMatch = clean.match(/₦\s*([\d.]+)\s*M\s*\+/i);
+      if (plusMatch) {
+        const minM = parseFloat(plusMatch[1]);
+        if (!Number.isNaN(minM)) {
+          return `${formatConvertedAmount(minM, currencyCode)}+ (est.)`;
+        }
+      }
+
+      const rangeMatch = clean.match(/₦\s*([\d.]+)\s*M\s*[–-]\s*₦?\s*([\d.]+)\s*M/i);
+      if (rangeMatch) {
+        const lowM = parseFloat(rangeMatch[1]);
+        const highM = parseFloat(rangeMatch[2]);
+        if (!Number.isNaN(lowM) && !Number.isNaN(highM)) {
+          return `${formatConvertedAmount(lowM, currencyCode)} – ${formatConvertedAmount(highM, currencyCode)} (est.)`;
+        }
+      }
+
+      return `${clean} (${cfg.code} est. on enquiry)`;
+    }
+
+    function syncCurrencyToggleUI() {
+      const cfg = CURRENCY_CONFIG[currentDisplayCurrency] || CURRENCY_CONFIG.NGN;
+      const titleEl = document.getElementById("priceRangeFilterTitle");
+      if (titleEl) {
+        titleEl.textContent = currentDisplayCurrency === "NGN"
+          ? "Price Range (₦)"
+          : `Price Range (${cfg.symbol} Est.)`;
+      }
+      document.querySelectorAll("[data-currency-btn]").forEach((btn) => {
+        const code = btn.getAttribute("data-currency-btn");
+        if (code === currentDisplayCurrency) {
+          btn.className = "px-2 py-0.5 rounded-md text-[11px] font-bold gold-bg transition cursor-pointer";
+        } else {
+          btn.className = "px-2 py-0.5 rounded-md text-[11px] font-bold text-gray-300 hover:text-white transition cursor-pointer";
+        }
+      });
+    }
+
+    function setDisplayCurrency(currencyCode) {
+      if (!CURRENCY_CONFIG[currencyCode]) return;
+      currentDisplayCurrency = currencyCode;
+      try {
+        sessionStorage.setItem(CURRENCY_SESSION_KEY, currencyCode);
+      } catch (e) {}
+      syncCurrencyToggleUI();
+      renderFilterDropdowns();
+      applyFilters();
+      if (!document.getElementById("lightboxModal")?.classList.contains("hidden") && lightboxState.vehicleId) {
+        openVehicleLightbox(lightboxState.vehicleId, lightboxState.index);
+      }
+    }
+
+    function onPriceRangeDropdownChange(rawVal) {
+      const val = String(rawVal || "");
+      if (val.startsWith("__currency:")) {
+        const nextCode = val.split(":")[1];
+        setDisplayCurrency(nextCode);
+        return;
+      }
+      onFilterDropdownChange("priceRange", val);
+    }
+
+
     const selectedFilters = {
       condition: "All",
       make: "All",
@@ -2350,26 +2447,47 @@
       if (contactBtn) contactBtn.href = buildWhatsappLink(digits, "Hello ABM Kabara Motors, I would like to enquire about your vehicles.");
     }
 
+    function getSocialBottomLabel(label, handle, url) {
+      const text = `${label || ""} ${handle || ""} ${url || ""}`.toLowerCase();
+      if (text.includes("whatsapp") || text.includes("whasapp") || text.includes("wa.me")) {
+        const numMatch = String(label || "").match(/(\d+)/);
+        return numMatch ? `WA ${numMatch[1]}` : "WA 1";
+      }
+      return "";
+    }
+
     function renderSocials() {
       const grid = document.getElementById("liveSocialHandlesGrid");
       if (!grid) return;
 
       const entries = appData.socials || [];
       if (!entries.length) {
-        grid.innerHTML = `<p class="text-xs text-gray-400 col-span-full">No social or manager handles configured yet.</p>`;
+        grid.innerHTML = `<p class="text-xs text-gray-400">No social or manager handles configured yet.</p>`;
         return;
       }
 
       grid.innerHTML = entries.map((item) => {
         const href = (item.url || "").trim() || "#";
         const tagText = normalizeSocialLabel(item.label);
+        const handleText = (item.handle || href).trim();
+        const tooltip = `${tagText}: ${handleText}`;
+        const waBottomLabel = getSocialBottomLabel(tagText, item.handle, href);
         return `
-          <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="bg-[#0e1116] hover:bg-[#171c24] border border-gray-800 hover:border-[#D4AF37]/60 rounded-xl p-4 transition flex flex-col items-center text-center gap-2 group">
-            <div class="w-11 h-11 rounded-full bg-[#151a22] border border-gray-800 group-hover:border-[#D4AF37]/50 flex items-center justify-center">
+          <a
+            href="${escapeHtml(href)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="${escapeHtml(tooltip)}"
+            aria-label="${escapeHtml(tooltip)}"
+            class="shrink-0 flex flex-col items-center gap-1.5 group"
+          >
+            <span class="w-12 h-12 rounded-full bg-[#0e1116] group-hover:bg-[#171c24] border border-gray-800 group-hover:border-[#D4AF37]/70 flex items-center justify-center transition transform group-hover:-translate-y-0.5">
               ${getSocialIconSvg(tagText, item.handle, href)}
-            </div>
-            <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">${escapeHtml(tagText)}</span>
-            <span class="text-xs font-semibold text-gray-200 group-hover:text-white break-all">${escapeHtml(item.handle || href)}</span>
+            </span>
+            ${waBottomLabel
+              ? `<span class="px-1.5 py-0.5 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 text-[9px] font-extrabold leading-none tracking-tight">${escapeHtml(waBottomLabel)}</span>`
+              : `<span class="h-[15px] block"></span>`
+            }
           </a>
         `;
       }).join("");
@@ -2631,7 +2749,7 @@
       } else {
         const cfg = FILTER_CONFIG.find((item) => item.key === key);
         const activeLabel = cfg ? document.getElementById(cfg.labelId) : null;
-        if (activeLabel) activeLabel.textContent = selectedFilters[key];
+        if (activeLabel) activeLabel.textContent = (key === "priceRange" && selectedFilters[key] !== "All") ? formatPriceRangeDisplay(selectedFilters[key]) : selectedFilters[key];
       }
       applyFilters();
     }
@@ -2649,15 +2767,37 @@
         const resolvedVal = hasCurrent ? currentVal : "All";
         selectedFilters[cfg.key] = resolvedVal;
 
-        if (activeLabel) activeLabel.textContent = resolvedVal;
+        if (activeLabel) activeLabel.textContent = (cfg.key === "priceRange" && resolvedVal !== "All") ? formatPriceRangeDisplay(resolvedVal) : resolvedVal;
 
-        const allOptionHtml = `<option value="All"${resolvedVal === "All" ? " selected" : ""}>${escapeHtml(cfg.allLabel)}</option>`;
-        const itemOptionsHtml = fieldValues.map((opt) => {
-          const isSelected = String(resolvedVal).toLowerCase() === opt.toLowerCase();
-          return `<option value="${escapeHtml(opt)}"${isSelected ? " selected" : ""}>${escapeHtml(opt)}</option>`;
-        }).join("");
+        if (cfg.key === "priceRange") {
+          const currCfg = CURRENCY_CONFIG[currentDisplayCurrency] || CURRENCY_CONFIG.NGN;
+          const allLabelText = currentDisplayCurrency === "NGN"
+            ? "All Price Ranges (NGN ₦)"
+            : `All Price Ranges (${currCfg.code} ${currCfg.symbol})`;
+          const allOptionHtml = `<option value="All"${resolvedVal === "All" ? " selected" : ""}>${escapeHtml(allLabelText)}</option>`;
+          const currencySwitcherOpts = Object.values(CURRENCY_CONFIG).map((c) => {
+            const activeMark = c.code === currentDisplayCurrency ? " ✓" : "";
+            return `<option value="__currency:${escapeHtml(c.code)}">Currency: ${escapeHtml(c.code)} (${escapeHtml(c.symbol)})${activeMark}</option>`;
+          }).join("");
+          const rangeOpts = fieldValues.map((opt) => {
+            const isSelected = String(resolvedVal).toLowerCase() === opt.toLowerCase();
+            const displayOpt = formatPriceRangeDisplay(opt);
+            return `<option value="${escapeHtml(opt)}"${isSelected ? " selected" : ""}>${escapeHtml(displayOpt)}</option>`;
+          }).join("");
 
-        select.innerHTML = allOptionHtml + itemOptionsHtml;
+          select.innerHTML =
+            allOptionHtml +
+            `<optgroup label="Switch Currency">${currencySwitcherOpts}</optgroup>` +
+            `<optgroup label="Price Brackets (${escapeHtml(currCfg.code)})">${rangeOpts}</optgroup>`;
+        } else {
+          const allOptionHtml = `<option value="All"${resolvedVal === "All" ? " selected" : ""}>${escapeHtml(cfg.allLabel)}</option>`;
+          const itemOptionsHtml = fieldValues.map((opt) => {
+            const isSelected = String(resolvedVal).toLowerCase() === opt.toLowerCase();
+            return `<option value="${escapeHtml(opt)}"${isSelected ? " selected" : ""}>${escapeHtml(opt)}</option>`;
+          }).join("");
+
+          select.innerHTML = allOptionHtml + itemOptionsHtml;
+        }
       });
     }
 
@@ -2806,7 +2946,8 @@
         const chassisLabel = String(v.chassis || "").trim();
         const mileageLabel = String(v.mileage || "").trim();
         const colorLabel = String(v.color || "").trim();
-        const priceRangeLabel = String(v.priceRange || "").trim();
+        const rawPriceRange = String(v.priceRange || "").trim();
+        const priceRangeLabel = formatPriceRangeDisplay(rawPriceRange);
         const title = `${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}`;
         const isSold = String(v.status || "").trim().toLowerCase() === "sold";
         const waUrl = buildVehicleWhatsappUrl(v);
@@ -4190,7 +4331,7 @@
       const chassisLabel = String(v.chassis || "").trim();
       const mileageLabel = String(v.mileage || "").trim();
       const colorLabel = String(v.color || "").trim();
-      const priceRangeLabel = String(v.priceRange || "").trim();
+      const priceRangeLabel = formatPriceRangeDisplay(String(v.priceRange || "").trim());
       const metaParts = [
         bodyLabel, v.transmission, v.fuel,
         engineLabel ? `Engine: ${engineLabel}` : "",
@@ -4203,6 +4344,7 @@
       ].filter(Boolean);
 
       lightboxState = {
+        vehicleId: v.id,
         photos,
         index: startIndex % photos.length,
         badge: `${v.condition} • ${v.status}`,
@@ -5067,6 +5209,69 @@
                 <button type="button" onmousedown="event.preventDefault(); applyEditorFormat('underline')" data-btn="fmt" class="hidden px-2.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-white border border-gray-700 text-xs underline font-bold cursor-pointer" title="Underline">
                   U
                 </button>
+                <select
+                  aria-label="Font Family"
+                  data-btn="fmt"
+                  onmousedown="event.stopPropagation()"
+                  onchange="applyBlockFontFamily('${escapeHtml(item.key)}', this.value); this.selectedIndex = 0;"
+                  class="hidden bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-gray-700 rounded-lg px-2 py-1.5 text-xs font-semibold cursor-pointer"
+                  title="Font Type"
+                >
+                  <option value="">Font Type</option>
+                  <option value="Inter, sans-serif">Inter (Default)</option>
+                  <option value="Poppins, sans-serif">Poppins</option>
+                  <option value="Montserrat, sans-serif">Montserrat</option>
+                  <option value="Plus Jakarta Sans, sans-serif">Plus Jakarta Sans</option>
+                  <option value="DM Sans, sans-serif">DM Sans</option>
+                  <option value="Roboto, sans-serif">Roboto</option>
+                  <option value="Lato, sans-serif">Lato</option>
+                  <option value="Playfair Display, serif">Playfair Display</option>
+                  <option value="Oswald, sans-serif">Oswald</option>
+                  <option value="Georgia, serif">Georgia</option>
+                  <option value="Arial, sans-serif">Arial</option>
+                </select>
+                <select
+                  aria-label="Font Size"
+                  data-btn="fmt"
+                  onmousedown="event.stopPropagation()"
+                  onchange="applyBlockFontSize('${escapeHtml(item.key)}', this.value); this.selectedIndex = 0;"
+                  class="hidden bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-gray-700 rounded-lg px-2 py-1.5 text-xs font-semibold cursor-pointer"
+                  title="Font Size"
+                >
+                  <option value="">Size</option>
+                  <option value="12px">12px</option>
+                  <option value="14px">14px</option>
+                  <option value="16px">16px</option>
+                  <option value="18px">18px</option>
+                  <option value="20px">20px</option>
+                  <option value="24px">24px</option>
+                  <option value="28px">28px</option>
+                  <option value="32px">32px</option>
+                  <option value="36px">36px</option>
+                  <option value="44px">44px</option>
+                  <option value="52px">52px</option>
+                </select>
+                <div data-btn="fmt" class="hidden inline-flex items-center gap-1 bg-[#1b212b] border border-gray-700 rounded-lg px-2 py-1" title="Text Color & Brand Palette">
+                  <input
+                    type="color"
+                    aria-label="Custom Color"
+                    value="#E5C158"
+                    onmousedown="event.stopPropagation()"
+                    oninput="applyBlockColor('${escapeHtml(item.key)}', this.value)"
+                    onchange="applyBlockColor('${escapeHtml(item.key)}', this.value)"
+                    class="w-5 h-5 rounded cursor-pointer bg-transparent border-0 p-0"
+                  />
+                  <button type="button" onmousedown="event.preventDefault(); applyBlockColor('${escapeHtml(item.key)}', '#D4AF37')" class="w-4 h-4 rounded-full border border-white/25 cursor-pointer" style="background:#D4AF37" title="Royal Gold (#D4AF37)"></button>
+                  <button type="button" onmousedown="event.preventDefault(); applyBlockColor('${escapeHtml(item.key)}', '#E5C158')" class="w-4 h-4 rounded-full border border-white/25 cursor-pointer" style="background:#E5C158" title="Bright Gold (#E5C158)"></button>
+                  <button type="button" onmousedown="event.preventDefault(); applyBlockColor('${escapeHtml(item.key)}', '#EAB308')" class="w-4 h-4 rounded-full border border-white/25 cursor-pointer" style="background:#EAB308" title="Amber Gold (#EAB308)"></button>
+                  <button type="button" onmousedown="event.preventDefault(); applyBlockColor('${escapeHtml(item.key)}', '#FFFFFF')" class="w-4 h-4 rounded-full border border-white/25 cursor-pointer" style="background:#FFFFFF" title="Pure White (#FFFFFF)"></button>
+                  <button type="button" onmousedown="event.preventDefault(); applyBlockColor('${escapeHtml(item.key)}', '#D1D5DB')" class="w-4 h-4 rounded-full border border-white/25 cursor-pointer" style="background:#D1D5DB" title="Light Grey (#D1D5DB)"></button>
+                  <button type="button" onmousedown="event.preventDefault(); applyBlockColor('${escapeHtml(item.key)}', '#9CA3AF')" class="w-4 h-4 rounded-full border border-white/25 cursor-pointer" style="background:#9CA3AF" title="Muted Grey (#9CA3AF)"></button>
+                  <button type="button" onmousedown="event.preventDefault(); applyBlockColor('${escapeHtml(item.key)}', '#111827')" class="w-4 h-4 rounded-full border border-white/40 cursor-pointer" style="background:#111827" title="Dark Charcoal (#111827)"></button>
+                  <button type="button" onmousedown="event.preventDefault(); applyBlockColor('${escapeHtml(item.key)}', '#10B981')" class="w-4 h-4 rounded-full border border-white/25 cursor-pointer" style="background:#10B981" title="Emerald (#10B981)"></button>
+                  <button type="button" onmousedown="event.preventDefault(); applyBlockColor('${escapeHtml(item.key)}', '#38BDF8')" class="w-4 h-4 rounded-full border border-white/25 cursor-pointer" style="background:#38BDF8" title="Sky Blue (#38BDF8)"></button>
+                  <button type="button" onmousedown="event.preventDefault(); applyBlockColor('${escapeHtml(item.key)}', '#EF4444')" class="w-4 h-4 rounded-full border border-white/25 cursor-pointer" style="background:#EF4444" title="Crimson Red (#EF4444)"></button>
+                </div>
                 <button type="button" onmousedown="event.preventDefault(); applyEditorFormat('removeFormat')" data-btn="fmt" class="hidden px-2.5 py-1.5 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-gray-300 border border-gray-700 text-xs cursor-pointer" title="Clear Formatting">
                   Clear Format
                 </button>
@@ -5096,6 +5301,48 @@
 
     function applyEditorFormat(command) {
       document.execCommand(command, false, null);
+    }
+
+    function applyInlineCssToSelection(key, cssProp, cssVal) {
+      if (!cssVal) return;
+      const field = document.querySelector(`[data-editor-field="${key}"]`);
+      if (!field) return;
+      field.focus();
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return;
+      const range = sel.getRangeAt(0);
+      if (!field.contains(range.commonAncestorContainer)) return;
+
+      if (range.collapsed) {
+        field.style[cssProp] = cssVal;
+        return;
+      }
+
+      const span = document.createElement("span");
+      span.style[cssProp] = cssVal;
+      try {
+        range.surroundContents(span);
+      } catch (e) {
+        const frag = range.extractContents();
+        span.appendChild(frag);
+        range.insertNode(span);
+      }
+      sel.removeAllRanges();
+      const newRange = document.createRange();
+      newRange.selectNodeContents(span);
+      sel.addRange(newRange);
+    }
+
+    function applyBlockFontFamily(key, fontFamily) {
+      applyInlineCssToSelection(key, "fontFamily", fontFamily);
+    }
+
+    function applyBlockFontSize(key, fontSize) {
+      applyInlineCssToSelection(key, "fontSize", fontSize);
+    }
+
+    function applyBlockColor(key, colorHex) {
+      applyInlineCssToSelection(key, "color", colorHex);
     }
 
     function setEditorCardMode(key, editing) {
@@ -5186,6 +5433,7 @@
     }
 
     // INITIALIZATION
+    syncCurrencyToggleUI();
     syncContactsSummary();
     setContactMapMode("2d");
     syncStaffUI();
