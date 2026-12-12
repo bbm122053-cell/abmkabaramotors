@@ -854,10 +854,16 @@
 
         <div>
           <label for="vehStatus" class="block text-xs font-semibold text-gray-300 mb-1">Status *</label>
-          <select id="vehStatus" required class="clean-dropdown">
+          <select id="vehStatus" required onchange="toggleVehEtaField()" class="clean-dropdown">
             <option value="Available">Available</option>
+            <option value="Upcoming / In Transit">Upcoming / In Transit</option>
             <option value="Sold">Sold</option>
           </select>
+        </div>
+
+        <div id="vehEtaFieldWrap" class="hidden">
+          <label for="vehEta" class="block text-xs font-semibold text-gray-300 mb-1">Expected Arrival / ETA (Optional)</label>
+          <input id="vehEta" type="text" placeholder="e.g. Late Dec 2026 or Jan 2027" class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white gold-focus" />
         </div>
       </div>
 
@@ -1979,11 +1985,71 @@
       NGN: { code: "NGN", symbol: "₦", name: "Nigerian Naira", ngnPerUnit: 1 },
       USD: { code: "USD", symbol: "$", name: "US Dollar", ngnPerUnit: 1380 },
       GBP: { code: "GBP", symbol: "£", name: "British Pound", ngnPerUnit: 1770 },
-      EUR: { code: "EUR", symbol: "€", name: "Euro", ngnPerUnit: 1500 }
+      EUR: { code: "EUR", symbol: "€", name: "Euro", ngnPerUnit: 1500 },
+      CFA: { code: "CFA", symbol: "CFA ", name: "CFA Franc (XOF/XAF)", ngnPerUnit: 2.3 },
+      JPY: { code: "JPY", symbol: "¥", name: "Japanese Yen", ngnPerUnit: 9.2 },
+      CNY: { code: "CNY", symbol: "CN¥", name: "Chinese Yuan", ngnPerUnit: 192 }
     };
     const CURRENCY_SESSION_KEY = "abm_kabara_display_currency_v1";
+    const FX_CACHE_KEY = "abm_kabara_fx_rates_v1";
     let currentDisplayCurrency = sessionStorage.getItem(CURRENCY_SESSION_KEY) || "NGN";
     if (!CURRENCY_CONFIG[currentDisplayCurrency]) currentDisplayCurrency = "NGN";
+
+    function applyFxRateMap(rates) {
+      if (!rates || typeof rates !== "object") return false;
+      const mapCodeToRateKey = {
+        USD: "USD",
+        GBP: "GBP",
+        EUR: "EUR",
+        CFA: "XOF",
+        JPY: "JPY",
+        CNY: "CNY"
+      };
+      let updatedAny = false;
+      Object.entries(mapCodeToRateKey).forEach(([currCode, apiCode]) => {
+        const unitsPerNgn = Number(rates[apiCode] ?? rates[currCode]);
+        if (unitsPerNgn > 0 && CURRENCY_CONFIG[currCode]) {
+          CURRENCY_CONFIG[currCode].ngnPerUnit = 1 / unitsPerNgn;
+          updatedAny = true;
+        }
+      });
+      return updatedAny;
+    }
+
+    function loadCachedFxRates() {
+      try {
+        const raw = localStorage.getItem(FX_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.rates && (Date.now() - Number(parsed.ts || 0)) < 24 * 60 * 60 * 1000) {
+          applyFxRateMap(parsed.rates);
+        }
+      } catch (e) {}
+    }
+
+    async function refreshLiveFxRates() {
+      loadCachedFxRates();
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/NGN", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.result === "success" && data.rates && applyFxRateMap(data.rates)) {
+          try {
+            localStorage.setItem(FX_CACHE_KEY, JSON.stringify({ ts: Date.now(), rates: data.rates }));
+          } catch (e) {}
+          syncCurrencyToggleUI();
+          renderFilterDropdowns();
+          applyFilters();
+          if (!document.getElementById("lightboxModal")?.classList.contains("hidden") && lightboxState.vehicleId) {
+            openVehicleLightbox(lightboxState.vehicleId, lightboxState.index);
+          }
+        }
+      } catch (err) {
+        // Keep cached or fallback rates silently
+      }
+    }
+
+    loadCachedFxRates();
 
     function formatConvertedAmount(ngnMillions, currencyCode) {
       const cfg = CURRENCY_CONFIG[currencyCode] || CURRENCY_CONFIG.NGN;
@@ -1992,9 +2058,11 @@
       }
       const totalNgn = ngnMillions * 1_000_000;
       const converted = totalNgn / cfg.ngnPerUnit;
-      const rounded = converted >= 10000
-        ? Math.round(converted / 500) * 500
-        : Math.round(converted / 100) * 100;
+      const rounded = converted >= 100000
+        ? Math.round(converted / 1000) * 1000
+        : (converted >= 10000
+          ? Math.round(converted / 500) * 500
+          : Math.round(converted / 100) * 100);
       return `${cfg.symbol}${rounded.toLocaleString("en-US")}`;
     }
 
@@ -2144,7 +2212,11 @@
         v.mileage,
         v.priceRange
       ].filter(Boolean).join(" • ");
-      const msg = `Hello ABM Kabara Motors, I am interested in ${title} (${specs}). Please share price & availability details.`;
+      const etaText = String(v.eta || v.expectedArrival || "").trim();
+      const isUpcoming = String(v.status || "").toLowerCase().includes("upcoming") || String(v.status || "").toLowerCase().includes("transit");
+      const msg = isUpcoming
+        ? `Hello ABM Kabara Motors, I am interested in upcoming ${title}${etaText ? ` (ETA: ${etaText})` : ""} (${specs}). Please share reservation & arrival details.`
+        : `Hello ABM Kabara Motors, I am interested in ${title} (${specs}). Please share price & availability details.`;
       return buildWhatsappLink(appData.primaryWhatsapp, msg);
     }
 
@@ -2667,6 +2739,14 @@
         return Array.from(modelSet).filter(Boolean).sort((a, b) => a.localeCompare(b));
       }
 
+      if (field === "status") {
+        const statusSet = new Set(["Available", "Upcoming / In Transit", "Sold"]);
+        appData.vehicles.forEach((v) => {
+          if (v.status) statusSet.add(String(v.status).trim());
+        });
+        return Array.from(statusSet);
+      }
+
       const vals = appData.vehicles
         .map((v) => String(v[field] ?? "").trim())
         .filter(Boolean);
@@ -2949,11 +3029,18 @@
         const rawPriceRange = String(v.priceRange || "").trim();
         const priceRangeLabel = formatPriceRangeDisplay(rawPriceRange);
         const title = `${v.year} ${v.make} ${v.model}${trimLabel ? ` ${trimLabel}` : ""}`;
-        const isSold = String(v.status || "").trim().toLowerCase() === "sold";
+        const rawStatus = String(v.status || "Available").trim();
+        const statusLower = rawStatus.toLowerCase();
+        const isSold = statusLower === "sold";
+        const isUpcoming = statusLower.includes("upcoming") || statusLower.includes("transit");
+        const etaLabel = String(v.eta || v.expectedArrival || "").trim();
         const waUrl = buildVehicleWhatsappUrl(v);
         const statusBadgeClass = isSold
           ? "bg-red-600 text-white font-extrabold uppercase tracking-wider shadow-md border border-red-400/50"
-          : "bg-emerald-950/90 text-emerald-300 font-semibold border border-emerald-600/40";
+          : (isUpcoming
+            ? "bg-amber-950/90 text-amber-300 font-semibold border border-amber-500/50"
+            : "bg-emerald-950/90 text-emerald-300 font-semibold border border-emerald-600/40");
+        const badgeText = isSold ? "SOLD" : (isUpcoming ? (etaLabel ? `${rawStatus} • ${etaLabel}` : rawStatus) : rawStatus);
 
         return `
           <article class="card-bg rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D4AF37]/60 transition ${isSold ? "opacity-90" : ""}">
@@ -2980,7 +3067,7 @@
                   ${escapeHtml(v.condition)}
                 </span>
                 <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] ${statusBadgeClass}">
-                  ${escapeHtml(isSold ? "SOLD" : v.status)}
+                  ${escapeHtml(badgeText)}
                 </span>
                 ${photos.length > 1 ? `
                   <button type="button" onclick="stepVehiclePhoto('${escapeHtml(v.id)}', -1, event)" aria-label="Previous vehicle media" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black flex items-center justify-center font-bold cursor-pointer">&lsaquo;</button>
@@ -3014,7 +3101,7 @@
             <div class="px-5 pb-5 pt-2 space-y-2.5">
               <div class="flex flex-wrap items-center gap-2">
                 <a href="${waUrl}" onclick="trackVehicleWhatsappClick('${escapeHtml(v.id)}')" target="_blank" rel="noopener noreferrer" class="gold-bg font-bold px-3.5 py-2 rounded-lg text-xs transition">
-                  ${isSold ? "Enquire Similar on WhatsApp" : "Price Enquiry"}
+                  ${isSold ? "Enquire Similar on WhatsApp" : (isUpcoming ? "Reserve / Enquire Arrival" : "Price Enquiry")}
                 </a>
               </div>
               ${isStaff ? `
@@ -3950,6 +4037,9 @@
       populateEditorColorDropdown(veh ? veh.color : "");
       populateEditorPriceRangeDropdown(veh ? veh.priceRange : "");
       setDropdownValue("vehStatus", veh?.status, "Available");
+      const etaInput = document.getElementById("vehEta");
+      if (etaInput) etaInput.value = veh ? String(veh.eta || veh.expectedArrival || "").trim() : "";
+      toggleVehEtaField();
       document.getElementById("vehPhotoUrls").value = "";
       document.getElementById("vehPhotoFiles").value = "";
       if (statusEl) statusEl.textContent = "";
@@ -4175,6 +4265,7 @@
         color: savedColor,
         priceRange: savedPriceRange,
         status: document.getElementById("vehStatus").value.trim() || "Available",
+        eta: (document.getElementById("vehEta")?.value || "").trim(),
         photos: combinedPhotos.length ? combinedPhotos : [createPlaceholderPhoto(`${year} ${savedMake || make} ${model}`)]
       };
 
@@ -5516,8 +5607,17 @@
       renderAnalyticsDashboard();
     }
 
+    function toggleVehEtaField() {
+      const st = String(document.getElementById("vehStatus")?.value || "").toLowerCase();
+      const wrap = document.getElementById("vehEtaFieldWrap");
+      if (wrap) {
+        wrap.classList.toggle("hidden", !(st.includes("upcoming") || st.includes("transit")));
+      }
+    }
+
     // INITIALIZATION
     syncCurrencyToggleUI();
+    refreshLiveFxRates();
     syncContactsSummary();
     setContactMapMode("2d");
     syncStaffUI();
