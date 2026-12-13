@@ -609,8 +609,8 @@
   </footer>
 
   <!-- LEGAL INFO MODAL (CUSTOMERS VIEW; MANAGERS EDIT/POST) -->
-  <div id="legalModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto" onclick="if(event.target.id==='legalModal') closeLegalModal()">
-    <div class="card-bg rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden p-5 sm:p-6 border border-[#D4AF37]/40 shadow-2xl">
+  <div id="legalModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-start justify-center p-4 sm:p-6 overflow-y-auto" onclick="if(event.target.id==='legalModal') closeLegalModal()">
+    <div class="card-bg rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden p-5 sm:p-6 my-auto border border-[#D4AF37]/40 shadow-2xl">
       <div class="flex items-center justify-between border-b border-gray-800 pb-3 gap-3 shrink-0">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">ABM KABARA MOTORS LTD.</span>
@@ -661,8 +661,8 @@
   </div>
 
   <!-- MANAGER PASSCODE EDITOR MODAL -->
-  <div id="passcodeModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target.id==='passcodeModal') closePasscodeModal()">
-    <form id="passcodeForm" onsubmit="saveNewManagerPasscode(event)" class="card-bg rounded-2xl max-w-md w-full p-6 space-y-4 border border-[#D4AF37]/40">
+  <div id="passcodeModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-start justify-center p-4 sm:p-6 overflow-y-auto" onclick="if(event.target.id==='passcodeModal') closePasscodeModal()">
+    <form id="passcodeForm" onsubmit="saveNewManagerPasscode(event)" class="card-bg rounded-2xl max-w-md w-full p-6 space-y-4 my-auto border border-[#D4AF37]/40">
       <div class="flex items-center justify-between border-b border-gray-800 pb-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">BOTTOM BANNER SECURITY</span>
@@ -689,8 +689,8 @@
   </div>
 
   <!-- VEHICLE EDITOR MODAL (STAFF / MANAGER) -->
-  <div id="vehicleEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <form id="vehicleEditorForm" onsubmit="saveVehicleForm(event)" class="card-bg rounded-2xl max-w-2xl w-full p-6 space-y-4 my-8 border border-[#D4AF37]/40">
+  <div id="vehicleEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-start justify-center p-4 sm:p-6 overflow-y-auto">
+    <form id="vehicleEditorForm" onsubmit="saveVehicleForm(event)" class="card-bg rounded-2xl max-w-2xl w-full p-6 space-y-4 my-auto border border-[#D4AF37]/40">
       <div class="flex items-center justify-between border-b border-gray-800 pb-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">SHOWROOM INVENTORY EDITOR</span>
@@ -890,8 +890,8 @@
   </div>
 
   <!-- BUSINESS LINE EDITOR MODAL (STAFF / MANAGER) -->
-  <div id="businessLineEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <form id="businessLineForm" onsubmit="saveBusinessLineForm(event)" class="card-bg rounded-2xl max-w-xl w-full p-6 space-y-4 my-8 border border-[#D4AF37]/40">
+  <div id="businessLineEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-start justify-center p-4 sm:p-6 overflow-y-auto">
+    <form id="businessLineForm" onsubmit="saveBusinessLineForm(event)" class="card-bg rounded-2xl max-w-xl w-full p-6 space-y-4 my-auto border border-[#D4AF37]/40">
       <div class="flex items-center justify-between border-b border-gray-800 pb-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">BUSINESS LINE EDITOR</span>
@@ -944,8 +944,8 @@
   </div>
 
   <!-- SOCIAL MEDIA & MANAGER CONTACTS EDITOR MODAL -->
-  <div id="socialEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="card-bg rounded-2xl max-w-2xl w-full p-6 space-y-4 my-8 border border-[#D4AF37]/40">
+  <div id="socialEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-start justify-center p-4 sm:p-6 overflow-y-auto">
+    <div class="card-bg rounded-2xl max-w-2xl w-full p-6 space-y-4 my-auto border border-[#D4AF37]/40">
       <div class="flex items-center justify-between border-b border-gray-800 pb-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">SOCIAL &amp; MANAGER CONTACTS EDITOR</span>
@@ -978,8 +978,8 @@
   </div>
 
   <!-- ENLARGED IMAGE & SHORT VIDEO LIGHTBOX MODAL (VISITORS & STAFF) -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleLightboxBackdrop(event)">
-    <div id="lightboxCard" class="card-bg rounded-2xl max-w-4xl w-full overflow-hidden border border-[#D4AF37]/40 flex flex-col max-h-[95vh]">
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-start justify-center p-4 sm:p-6 overflow-y-auto" onclick="handleLightboxBackdrop(event)">
+    <div id="lightboxCard" class="card-bg rounded-2xl max-w-4xl w-full overflow-hidden my-auto border border-[#D4AF37]/40 flex flex-col max-h-[95vh]">
       <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-gray-800 bg-[#0e1116]">
         <div>
           <span id="lightboxBadge" class="text-[11px] font-bold uppercase tracking-wider gold-text block"></span>
@@ -1020,8 +1020,8 @@
   </div>
 
   <!-- ADMIN SEARCH ANALYTICS DASHBOARD MODAL (STAFF / MANAGER) -->
-  <div id="analyticsModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target.id==='analyticsModal') closeAnalyticsModal()">
-    <div class="card-bg rounded-2xl max-w-5xl w-full p-6 space-y-5 my-8 border border-[#D4AF37]/40">
+  <div id="analyticsModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-start justify-center p-4 sm:p-6 overflow-y-auto" onclick="if(event.target.id==='analyticsModal') closeAnalyticsModal()">
+    <div class="card-bg rounded-2xl max-w-5xl w-full p-6 space-y-5 my-auto border border-[#D4AF37]/40">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-800 pb-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider gold-text block">ADMIN ANALYTICS DASHBOARD</span>
@@ -1170,8 +1170,8 @@
   </div>
 
   <!-- STAFF / MANAGER AUTHORIZED LOGIN MODAL -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <form id="authForm" onsubmit="loginStaff(event)" class="card-bg rounded-xl max-w-md w-full p-6 space-y-4 border border-[#D4AF37]/40">
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-start justify-center p-4 sm:p-6 overflow-y-auto">
+    <form id="authForm" onsubmit="loginStaff(event)" class="card-bg rounded-xl max-w-md w-full p-6 space-y-4 my-auto border border-[#D4AF37]/40">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-white">Authorized Manager / Staff Login</h3>
         <button type="button" onclick="toggleAuthModal()" class="text-gray-400 hover:text-white text-xl cursor-pointer">&times;</button>
@@ -3040,7 +3040,7 @@
         const statusBadgeClass = isSold
           ? "bg-red-600 text-white font-extrabold uppercase tracking-wider shadow-md border border-red-400/50"
           : (isUpcoming
-            ? "bg-amber-950/90 text-amber-300 font-semibold border border-amber-500/50"
+            ? "bg-blue-600 text-white font-semibold border border-blue-400/50"
             : "bg-emerald-950/90 text-emerald-300 font-semibold border border-emerald-600/40");
         const badgeText = isSold ? "SOLD" : (isUpcoming ? (etaLabel ? `${rawStatus} • ${etaLabel}` : rawStatus) : rawStatus);
 
@@ -3065,8 +3065,8 @@
                     onerror="this.src='${escapeHtml(createPlaceholderPhoto(title))}'"
                   />
                 `}
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 text-[#E5C158] text-[11px] font-bold uppercase tracking-wider">
-                  ${escapeHtml(v.condition)}
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 text-[#E5C158] text-[11px] font-bold capitalize tracking-wide">
+                  ${escapeHtml(String(v.condition || "").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()))}
                 </span>
                 <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] ${statusBadgeClass}">
                   ${escapeHtml(badgeText)}
