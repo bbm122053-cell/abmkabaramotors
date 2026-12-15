@@ -620,7 +620,7 @@
       </div>
 
       <div id="legalModalReadView" class="flex flex-col flex-1 min-h-0 pt-4">
-        <div id="legalModalBody" class="flex-1 min-h-0 overflow-y-auto pr-2 text-sm text-gray-300 space-y-3 leading-relaxed"></div>
+        <div id="legalModalBody" class="flex-1 min-h-0 overflow-y-auto pr-2 text-sm text-gray-300 space-y-3 leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5 [&_b]:text-white [&_strong]:text-white [&_h4]:text-base [&_h4]:font-bold [&_h4]:text-[#E5C158] [&_h4]:pt-2"></div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 mt-4 border-t border-gray-800 shrink-0">
           <button id="editLegalPolicyBtn" type="button" onclick="enterLegalEditMode()" class="hidden px-3.5 py-2 rounded-lg bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-[#D4AF37]/40 text-xs font-bold transition cursor-pointer">
             Edit / Post Policy
@@ -636,11 +636,27 @@
             <input id="legalEditTitleInput" type="text" required class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2 text-sm text-white font-semibold gold-focus" />
           </div>
           <div>
-            <div class="flex items-center justify-between mb-1">
-              <label for="legalEditParagraphsInput" class="block text-xs font-semibold text-gray-300">Policy Text / New Post</label>
-              <span class="text-[11px] text-gray-400">Separate paragraphs with a blank line</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label for="legalEditRichInput" class="block text-xs font-semibold text-gray-300">Policy Content</label>
+              <span class="text-[11px] text-gray-400">Supports bullets, numbering, and text formatting</span>
             </div>
-            <textarea id="legalEditParagraphsInput" rows="7" required class="w-full bg-[#0b0d10] border border-gray-700 rounded-lg px-3.5 py-2.5 text-sm text-gray-200 leading-relaxed gold-focus"></textarea>
+            <div class="flex flex-wrap items-center gap-1.5 bg-[#0e1116] border border-gray-700 border-b-0 rounded-t-lg px-2.5 py-2">
+              <button type="button" onmousedown="event.preventDefault(); formatLegalRichText('bold')" class="px-2.5 py-1 rounded bg-[#1b212b] hover:bg-[#252d3a] text-white border border-gray-700 text-xs font-bold cursor-pointer" title="Bold">B</button>
+              <button type="button" onmousedown="event.preventDefault(); formatLegalRichText('italic')" class="px-2.5 py-1 rounded bg-[#1b212b] hover:bg-[#252d3a] text-white border border-gray-700 text-xs italic font-bold cursor-pointer" title="Italic">I</button>
+              <button type="button" onmousedown="event.preventDefault(); formatLegalRichText('underline')" class="px-2.5 py-1 rounded bg-[#1b212b] hover:bg-[#252d3a] text-white border border-gray-700 text-xs underline font-bold cursor-pointer" title="Underline">U</button>
+              <span class="text-gray-700 mx-0.5">|</span>
+              <button type="button" onmousedown="event.preventDefault(); formatLegalRichText('insertUnorderedList')" class="px-2.5 py-1 rounded bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-gray-700 text-xs font-semibold cursor-pointer" title="Bullet List">&bull; Bullets</button>
+              <button type="button" onmousedown="event.preventDefault(); formatLegalRichText('insertOrderedList')" class="px-2.5 py-1 rounded bg-[#1b212b] hover:bg-[#252d3a] text-[#E5C158] border border-gray-700 text-xs font-semibold cursor-pointer" title="Numbered List">1. Numbered</button>
+              <button type="button" onmousedown="event.preventDefault(); formatLegalHeading()" class="px-2.5 py-1 rounded bg-[#1b212b] hover:bg-[#252d3a] text-gray-200 border border-gray-700 text-xs font-semibold cursor-pointer" title="Section Heading">Heading</button>
+              <button type="button" onmousedown="event.preventDefault(); formatLegalRichText('removeFormat')" class="px-2.5 py-1 rounded bg-[#1b212b] hover:bg-[#252d3a] text-gray-400 border border-gray-700 text-xs cursor-pointer ml-auto" title="Clear Formatting">Clear Format</button>
+            </div>
+            <div
+              id="legalEditRichInput"
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="true"
+              class="w-full min-h-[240px] bg-[#0b0d10] border border-gray-700 rounded-b-lg px-3.5 py-3 text-sm text-gray-200 leading-relaxed gold-focus outline-none space-y-2.5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5 [&_b]:text-white [&_strong]:text-white [&_h4]:text-base [&_h4]:font-bold [&_h4]:text-[#E5C158] [&_h4]:pt-1"
+            ></div>
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 mt-4 border-t border-gray-800 shrink-0">
@@ -1275,6 +1291,7 @@
     const DEFAULT_LEGAL_PAGES = {
       terms: {
         title: "Terms of Sales",
+        html: `<p>All vehicles listed on ABM Kabara Motors Ltd. are subject to prior sale and physical inspection at our showroom (3 Olusegun Obasanjo Way, Kofar Nassarawa, Kano 700103, Kano, Nigeria).</p><p>Price guides shown on listings are indicative and negotiable upon confirmation with our sales team. Vehicles are sold on an inspected basis unless a written pre-delivery agreement states otherwise.</p>`,
         paragraphs: [
           "All vehicles listed on ABM Kabara Motors Ltd. are subject to prior sale and physical inspection at our showroom (3 Olusegun Obasanjo Way, Kofar Nassarawa, Kano 700103, Kano, Nigeria).",
           "Price guides shown on listings are indicative and negotiable upon confirmation with our sales team. Vehicles are sold on an inspected basis unless a written pre-delivery agreement states otherwise."
@@ -1282,6 +1299,7 @@
       },
       privacy: {
         title: "Privacy Policy",
+        html: `<p>ABM Kabara Motors Ltd. respects your privacy. Details shared via WhatsApp or showroom enquiries are used solely to respond to vehicle availability, inspection requests, and customer support.</p><p>We do not sell or rent customer contact details to third-party marketers.</p>`,
         paragraphs: [
           "ABM Kabara Motors Ltd. respects your privacy. Details shared via WhatsApp or showroom enquiries are used solely to respond to vehicle availability, inspection requests, and customer support.",
           "We do not sell or rent customer contact details to third-party marketers."
@@ -1289,12 +1307,65 @@
       },
       duty: {
         title: "Custom Duty & Documentation Guarantee",
+        html: `<p>We guarantee transparent, verifiable customs clearance and accompanying vehicle documentation for qualifying imported units sold through ABM Kabara Motors Ltd.</p><p>Buyers may request documentation verification before completing payment at our Kano showroom.</p>`,
         paragraphs: [
           "We guarantee transparent, verifiable customs clearance and accompanying vehicle documentation for qualifying imported units sold through ABM Kabara Motors Ltd.",
           "Buyers may request documentation verification before completing payment at our Kano showroom."
         ]
       }
     };
+
+    function sanitizeLegalHtml(rawHtml) {
+      const container = document.createElement("div");
+      container.innerHTML = String(rawHtml || "");
+      container.querySelectorAll("script, style, iframe, object, embed, link, meta").forEach((node) => node.remove());
+      container.querySelectorAll("*").forEach((el) => {
+        Array.from(el.attributes).forEach((attr) => {
+          const name = attr.name.toLowerCase();
+          const val = String(attr.value || "").trim().toLowerCase();
+          if (name.startsWith("on") || val.startsWith("javascript:")) {
+            el.removeAttribute(attr.name);
+          }
+        });
+      });
+      return container.innerHTML.trim();
+    }
+
+    function paragraphsToLegalHtml(paragraphs) {
+      return (Array.isArray(paragraphs) ? paragraphs : [])
+        .map((p) => {
+          const lines = String(p || "").split(/\n+/).map((l) => l.trim()).filter(Boolean);
+          if (!lines.length) return "";
+          const isBulletGroup = lines.every((l) => /^[•\-\*]\s+/.test(l));
+          if (isBulletGroup) {
+            return `<ul>${lines.map((l) => `<li>${escapeHtml(l.replace(/^[•\-\*]\s+/, ""))}</li>`).join("")}</ul>`;
+          }
+          return `<p>${lines.map((l) => escapeHtml(l)).join("<br>")}</p>`;
+        })
+        .filter(Boolean)
+        .join("");
+    }
+
+    function legalHtmlToParagraphs(html) {
+      const container = document.createElement("div");
+      container.innerHTML = sanitizeLegalHtml(html);
+      const blocks = Array.from(container.children);
+      if (!blocks.length) {
+        const plain = (container.textContent || "").trim();
+        return plain ? [plain] : [];
+      }
+      return blocks
+        .map((el) => {
+          if (el.tagName === "UL" || el.tagName === "OL") {
+            return Array.from(el.querySelectorAll("li"))
+              .map((li) => `• ${(li.textContent || "").trim()}`)
+              .filter((t) => t !== "•")
+              .join("\n");
+          }
+          return (el.textContent || "").trim();
+        })
+        .filter(Boolean);
+    }
 
     function normalizeLegalPages(rawPages) {
       const source = rawPages && typeof rawPages === "object" ? rawPages : {};
@@ -1304,22 +1375,24 @@
         const item = source[key];
         if (item && typeof item === "object") {
           const cleanTitle = String(item.title || "").trim() || def.title;
+          let cleanHtml = "";
           let cleanParagraphs = [];
-          if (Array.isArray(item.paragraphs)) {
+          if (typeof item.html === "string" && item.html.trim()) {
+            cleanHtml = sanitizeLegalHtml(item.html);
+            cleanParagraphs = legalHtmlToParagraphs(cleanHtml);
+          } else if (Array.isArray(item.paragraphs) && item.paragraphs.length) {
             cleanParagraphs = item.paragraphs.map((p) => String(p || "").trim()).filter(Boolean);
-          } else if (typeof item.html === "string" && item.html.trim()) {
-            const matches = Array.from(item.html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi))
-              .map((m) => m[1].replace(/<[^>]+>/g, "").trim())
-              .filter(Boolean);
-            cleanParagraphs = matches.length ? matches : [item.html.replace(/<[^>]+>/g, "").trim()].filter(Boolean);
+            cleanHtml = paragraphsToLegalHtml(cleanParagraphs);
           }
           result[key] = {
             title: cleanTitle,
+            html: cleanHtml || def.html,
             paragraphs: cleanParagraphs.length ? cleanParagraphs : [...def.paragraphs]
           };
         } else {
           result[key] = {
             title: def.title,
+            html: def.html,
             paragraphs: [...def.paragraphs]
           };
         }
@@ -1337,7 +1410,28 @@
       if (!appData.legalPages[key]) {
         appData.legalPages[key] = structuredClone(DEFAULT_LEGAL_PAGES[key]);
       }
+      if (!appData.legalPages[key].html) {
+        appData.legalPages[key].html = paragraphsToLegalHtml(appData.legalPages[key].paragraphs || []);
+      }
       return appData.legalPages[key];
+    }
+
+    function formatLegalRichText(command, value = null) {
+      const editor = document.getElementById("legalEditRichInput");
+      if (!editor) return;
+      editor.focus();
+      document.execCommand(command, false, value);
+    }
+
+    function formatLegalHeading() {
+      const editor = document.getElementById("legalEditRichInput");
+      if (!editor) return;
+      editor.focus();
+      const sel = window.getSelection();
+      const currentBlock = sel && sel.anchorNode
+        ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement)?.closest("h4")
+        : null;
+      document.execCommand("formatBlock", false, currentBlock ? "P" : "H4");
     }
 
     function renderLegalModalReadView(key) {
@@ -1346,7 +1440,7 @@
       document.getElementById("legalModalTitle").textContent = page.title;
       const bodyEl = document.getElementById("legalModalBody");
       if (bodyEl) {
-        bodyEl.innerHTML = page.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        bodyEl.innerHTML = sanitizeLegalHtml(page.html || paragraphsToLegalHtml(page.paragraphs));
       }
       const editBtn = document.getElementById("editLegalPolicyBtn");
       if (editBtn) {
@@ -1368,9 +1462,13 @@
       const page = getLegalPolicyEntry(activeLegalPolicyKey);
       if (!page) return;
       document.getElementById("legalEditTitleInput").value = page.title;
-      document.getElementById("legalEditParagraphsInput").value = page.paragraphs.join("\n\n");
+      const richEditor = document.getElementById("legalEditRichInput");
+      if (richEditor) {
+        richEditor.innerHTML = sanitizeLegalHtml(page.html || paragraphsToLegalHtml(page.paragraphs));
+      }
       document.getElementById("legalModalReadView")?.classList.add("hidden");
       document.getElementById("legalModalEditForm")?.classList.remove("hidden");
+      setTimeout(() => richEditor?.focus(), 30);
     }
 
     function cancelLegalEditMode() {
@@ -1385,20 +1483,19 @@
       if (!def) return;
 
       const rawTitle = String(document.getElementById("legalEditTitleInput")?.value || "").trim();
-      const rawBody = String(document.getElementById("legalEditParagraphsInput")?.value || "");
-      const paragraphs = rawBody
-        .split(/\n\s*\n+/)
-        .map((chunk) => chunk.replace(/\s*\n\s*/g, " ").trim())
-        .filter(Boolean);
+      const richEditor = document.getElementById("legalEditRichInput");
+      const cleanedHtml = sanitizeLegalHtml(richEditor?.innerHTML || "");
+      const plainTextCheck = (richEditor?.textContent || "").trim();
 
-      if (!paragraphs.length) return;
+      if (!plainTextCheck) return;
 
       if (!appData.legalPages || typeof appData.legalPages !== "object") {
         appData.legalPages = normalizeLegalPages(null);
       }
       appData.legalPages[activeLegalPolicyKey] = {
         title: rawTitle || def.title,
-        paragraphs
+        html: cleanedHtml,
+        paragraphs: legalHtmlToParagraphs(cleanedHtml)
       };
 
       saveAppData();
@@ -1415,6 +1512,7 @@
       }
       appData.legalPages[activeLegalPolicyKey] = {
         title: def.title,
+        html: def.html,
         paragraphs: [...def.paragraphs]
       };
 
